@@ -1,0 +1,13 @@
+/* File: public/css/tabler-style.css */
+/* Kita tambahkan beberapa override atau custom jika perlu */
+/* Untuk saat ini, kita bisa kosongkan atau masukkan custom CSS jika dibutuhkan */
+/* Semua styling utama akan datang melalui CDN di index.html */
+body {
+    /* Contoh custom styling tambahan opsional */
+    font-family: var(--tblr-font-sans-serif);
+}
+
+.dashboard-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
