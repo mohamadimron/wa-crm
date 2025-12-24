@@ -290,16 +290,24 @@
                 </li>
               </ul>
 
-              <div class="my-2 my-md-0 flex-grow-1 flex-md-grow-0">
-                <form action="." method="get">
-                  <div class="input-icon">
-                    <span class="input-icon-addon">
-                      <!-- Download SVG icon from http://tabler-icons.io/i/search -->
-                      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><circle cx="10" cy="10" r="7" /><line x1="21" y1="21" x2="15" y2="15" /></svg>
-                    </span>
-                    <input type="text" value="" class="form-control" placeholder="Cari pelanggan atau pesan…" aria-label="Search in website">
-                  </div>
-                </form>
+              <div class="d-flex align-items-center">
+                <div class="me-3">
+                  <a href="#" class="nav-link d-flex lh-1 text-reset p-0" id="whatsapp-status" data-bs-toggle="modal" data-bs-target="#barcodeModal">
+                    <span class="badge badge-outline text-red">Not Connected</span>
+                   
+                  </a>
+                </div>
+                <div class="flex-grow-1">
+                  <form action="." method="get">
+                    <div class="input-icon">
+                      <span class="input-icon-addon">
+                        <!-- Download SVG icon from http://tabler-icons.io/i/search -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><circle cx="10" cy="10" r="7" /><line x1="21" y1="21" x2="15" y2="15" /></svg>
+                      </span>
+                      <input type="text" value="" class="form-control" placeholder="Cari pelanggan atau pesan…" aria-label="Search in website">
+                    </div>
+                  </form>
+                </div>
               </div>
             </div>
           </div>
@@ -327,12 +335,12 @@
                     <div class="row align-items-center">
                       <div class="col-auto position-relative">
                         <span class="avatar avatar-sm" style="background-image: url(https://picsum.photos/id/1005/100/100)"></span>
-                        <span class="unread-badge">3</span>
+                        <span class="badge badge-outline text-green position-absolute top-0 start-100 translate-middle rounded-pill">10</span>
                       </div>
                       <div class="col">
                         <div class="d-flex align-items-center">
                           <strong>Budi Santoso</strong>
-                          <span class="badge bg-red ms-2" style="font-size: 0.6rem;">Baru</span>
+                          <span class="badge badge-outline text-red ms-2" style="font-size: 0.6rem;">Baru</span>
                           <span class="float-end text-muted" style="font-size: 0.8rem;">10:30</span>
                         </div>
                         <div class="text-truncate text-muted" style="font-size: 0.85rem;">Terima kasih sudah membantu saya kemarin...</div>
@@ -344,12 +352,12 @@
                     <div class="row align-items-center">
                       <div class="col-auto position-relative">
                         <span class="avatar avatar-sm" style="background-image: url(https://picsum.photos/id/1011/100/100)"></span>
-                        <span class="badge bg-success position-absolute top-0 start-100 translate-middle rounded-pill">1</span>
+                        <span class="badge badge-outline text-green position-absolute top-0 start-100 translate-middle rounded-pill">1</span>
                       </div>
                       <div class="col">
                         <div class="d-flex align-items-center">
                           <strong>Warung Sembako</strong>
-                          <span class="badge bg-green ms-2" style="font-size: 0.6rem;">Repeat</span>
+                          <span class="badge badge-outline text-green ms-2" style="font-size: 0.6rem;">Repeat</span>
                           <span class="float-end text-muted" style="font-size: 0.8rem;">09:45</span>
                         </div>
                         <div class="text-truncate text-muted" style="font-size: 0.85rem;">Saya ingin memesan 10 karung beras...</div>
@@ -361,11 +369,12 @@
                     <div class="row align-items-center">
                       <div class="col-auto position-relative">
                         <span class="avatar avatar-sm" style="background-image: url(https://picsum.photos/id/1025/100/100)"></span>
+                        <span class="badge badge-outline text-green position-absolute top-0 start-100 translate-middle rounded-pill">5</span>
                       </div>
                       <div class="col">
                         <div class="d-flex align-items-center">
                           <strong>Toko Elektronik</strong>
-                          <span class="badge bg-yellow ms-2" style="font-size: 0.6rem;">Reseller</span>
+                          <span class="badge badge-outline text-yellow ms-2" style="font-size: 0.6rem;">Reseller</span>
                           <span class="float-end text-muted" style="font-size: 0.8rem;">08:22</span>
                         </div>
                         <div class="text-truncate text-muted" style="font-size: 0.85rem;">Apakah barangnya ready untuk diambil...</div>
@@ -377,11 +386,12 @@
                     <div class="row align-items-center">
                       <div class="col-auto position-relative">
                         <span class="avatar avatar-sm" style="background-image: url(https://picsum.photos/id/1039/100/100)"></span>
+                        <span class="badge badge-outline text-green position-absolute top-0 start-100 translate-middle rounded-pill">7</span>
                       </div>
                       <div class="col">
                         <div class="d-flex align-items-center">
                           <strong>Ibu Siti</strong>
-                          <span class="badge bg-green ms-2" style="font-size: 0.6rem;">Repeat</span>
+                          <span class="badge badge-outline text-green ms-2" style="font-size: 0.6rem;">Repeat</span>
                           <span class="float-end text-muted" style="font-size: 0.8rem;">Kemarin</span>
                         </div>
                         <div class="text-truncate text-muted" style="font-size: 0.85rem;">Barang sudah saya terima dengan baik...</div>
@@ -397,7 +407,7 @@
                       <div class="col">
                         <div class="d-flex align-items-center">
                           <strong>Ahmad Jaya</strong>
-                          <span class="badge bg-red ms-2" style="font-size: 0.6rem;">Baru</span>
+                          <span class="badge badge-outline text-red ms-2" style="font-size: 0.6rem;">Baru</span>
                           <span class="float-end text-muted" style="font-size: 0.8rem;">Kemarin</span>
                         </div>
                         <div class="text-truncate text-muted" style="font-size: 0.85rem;">Apakah bisa COD untuk pesanan saya?</div>
@@ -413,7 +423,7 @@
                       <div class="col">
                         <div class="d-flex align-items-center">
                           <strong>Rumah Makan Padang</strong>
-                          <span class="badge bg-yellow ms-2" style="font-size: 0.6rem;">Reseller</span>
+                          <span class="badge badge-outline text-yellow ms-2" style="font-size: 0.6rem;">Reseller</span>
                           <span class="float-end text-muted" style="font-size: 0.8rem;">2 hari lalu</span>
                         </div>
                         <div class="text-truncate text-muted" style="font-size: 0.85rem;">Terima kasih atas layanannya...</div>
@@ -530,7 +540,7 @@
                     <h3 class="mb-0">Budi Santoso</h3>
                     <div class="text-muted">+62 812-3456-7890</div>
                     <div class="mt-2">
-                      <span class="customer-status status-new">Baru</span>
+                      <span class="badge badge-outline text-red">Baru</span>
                     </div>
                   </div>
 
@@ -628,9 +638,82 @@
         </div>
       </footer>
     </div>
-    
+
+    <!-- Barcode Scanner Modal -->
+    <div class="modal modal-blur fade" id="barcodeModal" tabindex="-1" role="dialog" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Scan WhatsApp QR Code</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="text-center mb-4">
+              <div class="mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-lg text-whatsapp-accent" width="64" height="64" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                  <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                  <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                  <path d="M12 9v4l2 2" />
+                </svg>
+              </div>
+              <p class="text-muted">Buka WhatsApp di ponsel Anda, ketuk <strong>Menu</strong> atau <strong>Setelan</strong> dan pilih <strong>Perangkat Tertaut</strong>.</p>
+              <p class="text-muted">Kemudian arahkan kamera ponsel Anda ke kode QR ini.</p>
+            </div>
+
+            <div class="text-center p-4 border rounded bg-gray-50 mb-3">
+              <div class="d-inline-block bg-white p-3 rounded">
+                <!-- QR Code placeholder -->
+                <div class="qr-placeholder d-flex flex-column align-items-center justify-content-center" style="width: 200px; height: 200px; background-color: white; border: 1px solid #ddd;">
+                  <div class="qr-pattern mb-2">
+                    <div class="qr-dot bg-dark" style="width: 20px; height: 20px;"></div>
+                    <div class="qr-dot bg-dark" style="width: 20px; height: 20px;"></div>
+                    <div class="qr-dot bg-dark" style="width: 20px; height: 20px;"></div>
+                  </div>
+                  <div class="qr-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon text-whatsapp-accent" width="48" height="48" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+                      <path d="M8 14v-4a4 4 0 0 1 8 0v4" />
+                      <path d="M10 9l4 0" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert alert-info">
+              <svg xmlns="http://www.w3.org/2000/svg" class="icon alert-icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                <circle cx="12" cy="12" r="9" />
+                <line x1="12" y1="8" x2="12.01" y2="8" />
+                <polyline points="11 12 12 12 12 16 13 16" />
+              </svg>
+              <div>Harap pastikan koneksi internet Anda stabil selama proses scan.</div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-link" data-bs-dismiss="modal">Batal</button>
+            <button type="button" class="btn btn-primary" id="connectBtn">Mulai Scan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Tabler Core -->
     <script src="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/js/tabler.min.js"></script>
     <script src="/js/main.js"></script>
+    <script>
+      // WhatsApp status functionality
+      document.getElementById('connectBtn').addEventListener('click', function() {
+        // Update status to connected
+        document.querySelector('#whatsapp-status .badge').textContent = 'Connected';
+        document.querySelector('#whatsapp-status .badge').className = 'badge badge-outline text-green';
+        document.querySelector('#whatsapp-status .icon').className = 'icon text-green';
+
+        // Close modal
+        var modal = bootstrap.Modal.getInstance(document.getElementById('barcodeModal'));
+        modal.hide();
+      });
+    </script>
   </body>
 </html>

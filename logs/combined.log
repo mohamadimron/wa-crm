@@ -895,3 +895,18 @@
 {"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-24T05:30:04.812Z"}
 {"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-24T05:54:03.044Z"}
 {"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-24T05:54:39.535Z"}
+{"level":"info","message":"Server is running on port 3000","service":"dashboard-app","timestamp":"2025-12-24T06:37:52.242Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-24T06:37:52.247Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-24T06:37:52.251Z"}
+{"level":"info","message":"Server is running on port 3000","service":"dashboard-app","timestamp":"2025-12-24T06:51:05.501Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-24T06:51:05.506Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-24T06:51:05.512Z"}
+{"level":"info","message":"Server is running on port 3000","service":"dashboard-app","timestamp":"2025-12-24T07:01:22.576Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-24T07:01:22.581Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-24T07:01:22.586Z"}
+{"level":"info","message":"Server is running on port 3000","service":"dashboard-app","timestamp":"2025-12-24T07:06:41.322Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-24T07:06:41.328Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-24T07:06:41.332Z"}
+{"level":"info","message":"Server is running on port 3000","service":"dashboard-app","timestamp":"2025-12-24T07:36:25.334Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-24T07:36:25.339Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-24T07:36:25.343Z"}
