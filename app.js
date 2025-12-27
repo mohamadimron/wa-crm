@@ -4,10 +4,28 @@ const socketIo = require('socket.io');
 const path = require('path');
 const sqlite3 = require('sqlite3').verbose();
 const winston = require('winston');
+const { Client, LocalAuth } = require('whatsapp-web.js');
 
 const app = express();
 const server = http.createServer(app);
 const io = socketIo(server);
+
+// Inisialisasi WhatsApp client
+const whatsappClient = new Client({
+  authStrategy: new LocalAuth(),
+  puppeteer: {
+    headless: true,
+    args: [
+      '--no-sandbox',
+      '--disable-setuid-sandbox',
+      '--disable-dev-shm-usage',
+      '--disable-accelerated-2d-canvas',
+      '--no-first-run',
+      '--no-zygote',
+      '--disable-gpu'
+    ]
+  }
+});
 
 // Route untuk favicon agar tidak menghasilkan error 404
 app.get('/favicon.ico', (req, res) => {
@@ -79,6 +97,51 @@ io.on('connection', (socket) => {
 
   socket.on('disconnect', () => {
     logger.info('Client disconnected from Socket.IO');
+  });
+
+  // Event untuk memulai proses login WhatsApp
+  socket.on('start_whatsapp_login', () => {
+    logger.info('Starting WhatsApp login process');
+
+    // Kirim event ke client bahwa proses login dimulai
+    socket.emit('whatsapp_login_started');
+
+    // Hapus event listener sebelumnya untuk mencegah penumpukan
+    whatsappClient.removeAllListeners();
+
+    // Event ketika QR code siap
+    whatsappClient.on('qr', (qr) => {
+      logger.info('QR Code received');
+      socket.emit('whatsapp_qr', qr);
+    });
+
+    // Event ketika client siap
+    whatsappClient.on('ready', () => {
+      logger.info('WhatsApp client is ready');
+      socket.emit('whatsapp_connected');
+    });
+
+    // Event ketika autentikasi gagal
+    whatsappClient.on('auth_failure', (msg) => {
+      logger.error('WhatsApp authentication failed:', msg);
+      socket.emit('whatsapp_auth_failure', msg);
+    });
+
+    // Event ketika terputus
+    whatsappClient.on('disconnected', (reason) => {
+      logger.info('WhatsApp client disconnected:', reason);
+      socket.emit('whatsapp_disconnected', reason);
+    });
+
+    // Mulai proses login
+    whatsappClient.initialize();
+  });
+
+  // Event untuk menghentikan proses WhatsApp
+  socket.on('stop_whatsapp', () => {
+    logger.info('Stopping WhatsApp client');
+    whatsappClient.destroy();
+    socket.emit('whatsapp_stopped');
   });
 
   // Contoh event untuk logging dari client-side

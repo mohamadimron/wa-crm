@@ -293,7 +293,7 @@
               <div class="d-flex align-items-center">
                 <div class="me-3">
                   <a href="#" class="nav-link d-flex lh-1 text-reset p-0" id="whatsapp-status" data-bs-toggle="modal" data-bs-target="#barcodeModal">
-                    <span class="badge badge-outline text-red">Not Connected</span>
+                    <span class="badge badge-outline text-red">Scan barcode</span>
                    
                   </a>
                 </div>
@@ -660,22 +660,25 @@
               <p class="text-muted">Kemudian arahkan kamera ponsel Anda ke kode QR ini.</p>
             </div>
 
-            <div class="text-center p-4 border rounded bg-gray-50 mb-3">
-              <div class="d-inline-block bg-white p-3 rounded">
-                <!-- QR Code placeholder -->
-                <div class="qr-placeholder d-flex flex-column align-items-center justify-content-center" style="width: 200px; height: 200px; background-color: white; border: 1px solid #ddd;">
-                  <div class="qr-pattern mb-2">
-                    <div class="qr-dot bg-dark" style="width: 20px; height: 20px;"></div>
-                    <div class="qr-dot bg-dark" style="width: 20px; height: 20px;"></div>
-                    <div class="qr-dot bg-dark" style="width: 20px; height: 20px;"></div>
-                  </div>
-                  <div class="qr-center">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="icon text-whatsapp-accent" width="48" height="48" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                      <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
-                      <path d="M8 14v-4a4 4 0 0 1 8 0v4" />
-                      <path d="M10 9l4 0" />
-                    </svg>
+            <div id="qr-container">
+              <!-- QR Code akan ditampilkan di sini secara dinamis -->
+              <div class="text-center p-4 border rounded bg-gray-50 mb-3">
+                <div class="d-inline-block bg-white p-3 rounded">
+                  <!-- QR Code placeholder -->
+                  <div class="qr-placeholder d-flex flex-column align-items-center justify-content-center" style="width: 200px; height: 200px; background-color: white; border: 1px solid #ddd;">
+                    <div class="qr-pattern mb-2">
+                      <div class="qr-dot bg-dark" style="width: 20px; height: 20px;"></div>
+                      <div class="qr-dot bg-dark" style="width: 20px; height: 20px;"></div>
+                      <div class="qr-dot bg-dark" style="width: 20px; height: 20px;"></div>
+                    </div>
+                    <div class="qr-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon text-whatsapp-accent" width="48" height="48" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+                        <path d="M8 14v-4a4 4 0 0 1 8 0v4" />
+                        <path d="M10 9l4 0" />
+                      </svg>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -692,6 +695,7 @@
             </div>
           </div>
           <div class="modal-footer">
+            <button type="button" class="btn btn-danger" id="disconnectBtn">Putuskan</button>
             <button type="button" class="btn btn-link" data-bs-dismiss="modal">Batal</button>
             <button type="button" class="btn btn-primary" id="connectBtn">Mulai Scan</button>
           </div>
@@ -704,26 +708,6 @@
     <!-- Socket.IO Client -->
     <script src="/socket.io/socket.io.js"></script>
     <script src="/js/main.js"></script>
-    <script>
-      // WhatsApp status functionality
-      document.getElementById('connectBtn').addEventListener('click', function() {
-        // Update status to connected
-        const badgeElement = document.querySelector('#whatsapp-status .badge');
-        const iconElement = document.querySelector('#whatsapp-status .icon');
-
-        if (badgeElement) {
-          badgeElement.textContent = 'Connected';
-          badgeElement.className = 'badge badge-outline text-green';
-        }
-
-        if (iconElement) {
-          iconElement.className = 'icon text-green';
-        }
-
-        // Close modal
-        var modal = bootstrap.Modal.getInstance(document.getElementById('barcodeModal'));
-        modal.hide();
-      });
-    </script>
+    <!-- Tidak perlu script inline lagi karena sudah ditangani oleh main.js -->
   </body>
 </html>
