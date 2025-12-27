@@ -910,3 +910,22 @@
 {"level":"info","message":"Server is running on port 3000","service":"dashboard-app","timestamp":"2025-12-24T07:36:25.334Z"}
 {"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-24T07:36:25.339Z"}
 {"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-24T07:36:25.343Z"}
+{"level":"info","message":"Server is running on port 3000","service":"dashboard-app","timestamp":"2025-12-27T14:27:52.158Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-27T14:27:52.164Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-27T14:27:52.167Z"}
+{"level":"info","message":"Server is running on port 3000","service":"dashboard-app","timestamp":"2025-12-27T14:34:45.517Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-27T14:34:45.523Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-27T14:34:45.525Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-27T14:35:07.930Z"}
+{"level":"info","message":"Server is running on port 3000","service":"dashboard-app","timestamp":"2025-12-27T14:36:05.491Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-27T14:36:05.497Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-27T14:36:05.502Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-27T14:36:10.158Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-27T14:37:26.456Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-27T14:37:26.568Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-27T14:38:20.671Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-27T14:38:20.789Z"}
+{"level":"info","message":"Server is running on port 3000","service":"dashboard-app","timestamp":"2025-12-27T14:39:12.368Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-27T14:39:12.373Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-27T14:39:12.377Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-27T14:39:14.759Z"}

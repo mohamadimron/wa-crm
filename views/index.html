@@ -701,14 +701,24 @@
 
     <!-- Tabler Core -->
     <script src="https://cdn.jsdelivr.net/npm/@tabler/core@latest/dist/js/tabler.min.js"></script>
+    <!-- Socket.IO Client -->
+    <script src="/socket.io/socket.io.js"></script>
     <script src="/js/main.js"></script>
     <script>
       // WhatsApp status functionality
       document.getElementById('connectBtn').addEventListener('click', function() {
         // Update status to connected
-        document.querySelector('#whatsapp-status .badge').textContent = 'Connected';
-        document.querySelector('#whatsapp-status .badge').className = 'badge badge-outline text-green';
-        document.querySelector('#whatsapp-status .icon').className = 'icon text-green';
+        const badgeElement = document.querySelector('#whatsapp-status .badge');
+        const iconElement = document.querySelector('#whatsapp-status .icon');
+
+        if (badgeElement) {
+          badgeElement.textContent = 'Connected';
+          badgeElement.className = 'badge badge-outline text-green';
+        }
+
+        if (iconElement) {
+          iconElement.className = 'icon text-green';
+        }
 
         // Close modal
         var modal = bootstrap.Modal.getInstance(document.getElementById('barcodeModal'));
