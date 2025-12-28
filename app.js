@@ -52,7 +52,7 @@ whatsappClient.on('auth_failure', (msg) => {
 
 // Inisialisasi WhatsApp client saat server dimulai
 // Ini akan memeriksa session yang sudah ada dan otomatis login jika memungkinkan
-whatsappClient.initialize();
+//whatsappClient.initialize();
 
 // Route untuk favicon agar tidak menghasilkan error 404
 app.get('/favicon.ico', (req, res) => {

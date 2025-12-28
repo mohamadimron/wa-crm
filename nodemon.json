@@ -1,0 +1,12 @@
+{
+  "watch": ["app.js", "src"],
+  "ignore": [
+    "session/**",
+    ".wwebjs_auth/**",
+    "node_modules/**",
+    "*.log",
+    "logs/**"
+  ],
+  "ext": "js,json",
+  "delay": "500"
+}
