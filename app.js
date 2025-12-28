@@ -10,6 +10,10 @@ const app = express();
 const server = http.createServer(app);
 const io = socketIo(server);
 
+// Status koneksi WhatsApp
+let whatsappConnected = false;
+let whatsappInitializing = false;
+
 // Inisialisasi WhatsApp client
 const whatsappClient = new Client({
   authStrategy: new LocalAuth(),
@@ -25,6 +29,25 @@ const whatsappClient = new Client({
       '--disable-gpu'
     ]
   }
+});
+
+// Cek status koneksi saat inisialisasi
+whatsappClient.on('ready', () => {
+  logger.info('WhatsApp client is ready');
+  whatsappConnected = true;
+  whatsappInitializing = false;
+});
+
+whatsappClient.on('disconnected', (reason) => {
+  logger.info('WhatsApp client disconnected:', reason);
+  whatsappConnected = false;
+  whatsappInitializing = false;
+});
+
+whatsappClient.on('auth_failure', (msg) => {
+  logger.error('WhatsApp authentication failed:', msg);
+  whatsappConnected = false;
+  whatsappInitializing = false;
 });
 
 // Route untuk favicon agar tidak menghasilkan error 404
@@ -95,13 +118,25 @@ app.get('*', (req, res) => {
 io.on('connection', (socket) => {
   logger.info('New client connected via Socket.IO');
 
+  // Kirim status koneksi saat klien terhubung
+  socket.emit('whatsapp_connection_status', {
+    connected: whatsappConnected,
+    initializing: whatsappInitializing
+  });
+
   socket.on('disconnect', () => {
     logger.info('Client disconnected from Socket.IO');
   });
 
   // Event untuk memulai proses login WhatsApp
   socket.on('start_whatsapp_login', () => {
+    if (whatsappConnected || whatsappInitializing) {
+      logger.info('WhatsApp is already connected or initializing');
+      return;
+    }
+
     logger.info('Starting WhatsApp login process');
+    whatsappInitializing = true;
 
     // Kirim event ke client bahwa proses login dimulai
     socket.emit('whatsapp_login_started');
@@ -118,18 +153,24 @@ io.on('connection', (socket) => {
     // Event ketika client siap
     whatsappClient.on('ready', () => {
       logger.info('WhatsApp client is ready');
+      whatsappConnected = true;
+      whatsappInitializing = false;
       socket.emit('whatsapp_connected');
     });
 
     // Event ketika autentikasi gagal
     whatsappClient.on('auth_failure', (msg) => {
       logger.error('WhatsApp authentication failed:', msg);
+      whatsappConnected = false;
+      whatsappInitializing = false;
       socket.emit('whatsapp_auth_failure', msg);
     });
 
     // Event ketika terputus
     whatsappClient.on('disconnected', (reason) => {
       logger.info('WhatsApp client disconnected:', reason);
+      whatsappConnected = false;
+      whatsappInitializing = false;
       socket.emit('whatsapp_disconnected', reason);
     });
 
@@ -141,6 +182,8 @@ io.on('connection', (socket) => {
   socket.on('stop_whatsapp', () => {
     logger.info('Stopping WhatsApp client');
     whatsappClient.destroy();
+    whatsappConnected = false;
+    whatsappInitializing = false;
     socket.emit('whatsapp_stopped');
   });
 

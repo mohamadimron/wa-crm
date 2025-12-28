@@ -18,34 +18,51 @@ socket.on('new_log', (logData) => {
 });
 
 // Tambahkan listener untuk event WhatsApp
+socket.on('whatsapp_connection_status', (status) => {
+    if (status.connected) {
+        updateWhatsAppStatus('Terhubung', 'text-green');
+        updateModalUI(true); // Update UI modal untuk menunjukkan status terhubung
+    } else if (status.initializing) {
+        updateWhatsAppStatus('Menyiapkan login...', 'text-yellow');
+        updateModalUI(false, true); // Update UI modal untuk menunjukkan sedang menginisialisasi
+    } else {
+        updateWhatsAppStatus('Tidak terhubung', 'text-red');
+        updateModalUI(false); // Update UI modal untuk menunjukkan status tidak terhubung
+    }
+});
+
 socket.on('whatsapp_login_started', () => {
     updateWhatsAppStatus('Menyiapkan login...', 'text-yellow');
-    showQRPlaceholder();
+    updateModalUI(false, true); // Update UI modal untuk menunjukkan sedang menginisialisasi
 });
 
 socket.on('whatsapp_qr', (qr) => {
     updateWhatsAppStatus('Silakan scan QR Code', 'text-yellow');
-    displayQRCode(qr);
+    // Hanya tampilkan QR code di container jika modal sedang terbuka
+    const modalElement = document.getElementById('barcodeModal');
+    if (modalElement && modalElement.classList.contains('show')) {
+        displayQRCode(qr);
+    }
 });
 
 socket.on('whatsapp_connected', () => {
     updateWhatsAppStatus('Terhubung', 'text-green');
-    hideQRCode();
+    updateModalUI(true); // Update UI modal untuk menunjukkan status terhubung
 });
 
 socket.on('whatsapp_auth_failure', (message) => {
     updateWhatsAppStatus('Gagal login: ' + message, 'text-red');
-    hideQRCode();
+    updateModalUI(false); // Update UI modal untuk menunjukkan status tidak terhubung
 });
 
 socket.on('whatsapp_disconnected', (reason) => {
     updateWhatsAppStatus('Terputus: ' + reason, 'text-red');
-    hideQRCode();
+    updateModalUI(false); // Update UI modal untuk menunjukkan status tidak terhubung
 });
 
 socket.on('whatsapp_stopped', () => {
     updateWhatsAppStatus('Tidak terhubung', 'text-red');
-    hideQRCode();
+    updateModalUI(false); // Update UI modal untuk menunjukkan status tidak terhubung
 });
 
 // Fungsi untuk memperbarui status WhatsApp
@@ -68,8 +85,21 @@ function showQRPlaceholder() {
     const qrContainer = document.getElementById('qr-container');
     if (qrContainer) {
         qrContainer.innerHTML = `
+            <div class="text-center mb-4">
+                <div class="mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-lg text-whatsapp-accent" width="64" height="64" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                        <path d="M12 9v4l2 2" />
+                    </svg>
+                </div>
+                <p class="text-muted">Buka WhatsApp di ponsel Anda, ketuk <strong>Menu</strong> atau <strong>Setelan</strong> dan pilih <strong>Perangkat Tertaut</strong>.</p>
+                <p class="text-muted">Kemudian arahkan kamera ponsel Anda ke kode QR ini.</p>
+            </div>
+
             <div class="text-center p-4 border rounded bg-gray-50 mb-3">
                 <div class="d-inline-block bg-white p-3 rounded">
+                    <!-- QR Code placeholder -->
                     <div class="qr-placeholder d-flex flex-column align-items-center justify-content-center" style="width: 200px; height: 200px; background-color: white; border: 1px solid #ddd;">
                         <div class="qr-pattern mb-2">
                             <div class="qr-dot bg-dark" style="width: 20px; height: 20px;"></div>
@@ -116,6 +146,107 @@ function hideQRCode() {
     }
 }
 
+// Fungsi untuk memperbarui UI modal sesuai status koneksi
+function updateModalUI(connected = false, initializing = false) {
+    const connectBtn = document.getElementById('connectBtn');
+    const disconnectBtn = document.getElementById('disconnectBtn');
+    const qrContainer = document.getElementById('qr-container');
+
+    if (connectBtn && disconnectBtn) {
+        if (connected) {
+            // Sembunyikan tombol "Mulai Scan" dan tampilkan tombol "Putuskan"
+            connectBtn.style.display = 'none';
+            disconnectBtn.style.display = 'inline-block';
+
+            // Tampilkan pesan bahwa sudah terhubung
+            if (qrContainer) {
+                qrContainer.innerHTML = `
+                    <div class="text-center">
+                        <div class="mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-lg text-green" width="64" height="64" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                                <path d="M9 12l2 2l4 -4" />
+                            </svg>
+                        </div>
+                        <h3 class="text-success">Terhubung ke WhatsApp</h3>
+                        <p class="text-muted">Perangkat Anda telah terhubung dengan aman ke WhatsApp.</p>
+                    </div>
+                `;
+            }
+        } else if (initializing) {
+            // Tampilkan tombol "Putuskan" dan sembunyikan tombol "Mulai Scan" saat menginisialisasi
+            connectBtn.style.display = 'none';
+            disconnectBtn.style.display = 'inline-block';
+
+            // Tampilkan pesan bahwa sedang menginisialisasi
+            if (qrContainer) {
+                qrContainer.innerHTML = `
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-lg text-yellow" width="64" height="64" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                                <path d="M12 8v4" />
+                                <path d="M12 16h.01" />
+                            </svg>
+                        </div>
+                        <h3 class="text-warning">Menyiapkan Koneksi</h3>
+                        <p class="text-muted">Sedang menyiapkan koneksi ke WhatsApp...</p>
+                        <div class="text-center mt-3">
+                            <div class="spinner-border text-warning" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        } else {
+            // Tampilkan tombol "Mulai Scan" dan sembunyikan tombol "Putuskan"
+            connectBtn.style.display = 'inline-block';
+            disconnectBtn.style.display = 'none';
+
+            // Kembalikan placeholder QR code
+            if (qrContainer) {
+                qrContainer.innerHTML = `
+                    <div class="text-center mb-4">
+                        <div class="mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-lg text-whatsapp-accent" width="64" height="64" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" />
+                                <path d="M12 9v4l2 2" />
+                            </svg>
+                        </div>
+                        <p class="text-muted">Buka WhatsApp di ponsel Anda, ketuk <strong>Menu</strong> atau <strong>Setelan</strong> dan pilih <strong>Perangkat Tertaut</strong>.</p>
+                        <p class="text-muted">Kemudian arahkan kamera ponsel Anda ke kode QR ini.</p>
+                    </div>
+
+                    <div class="text-center p-4 border rounded bg-gray-50 mb-3">
+                        <div class="d-inline-block bg-white p-3 rounded">
+                            <!-- QR Code placeholder -->
+                            <div class="qr-placeholder d-flex flex-column align-items-center justify-content-center" style="width: 200px; height: 200px; background-color: white; border: 1px solid #ddd;">
+                                <div class="qr-pattern mb-2">
+                                    <div class="qr-dot bg-dark" style="width: 20px; height: 20px;"></div>
+                                    <div class="qr-dot bg-dark" style="width: 20px; height: 20px;"></div>
+                                    <div class="qr-dot bg-dark" style="width: 20px; height: 20px;"></div>
+                                </div>
+                                <div class="qr-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="icon text-whatsapp-accent" width="48" height="48" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                                        <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" />
+                                        <path d="M8 14v-4a4 4 0 0 1 8 0v4" />
+                                        <path d="M10 9l4 0" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+    }
+}
+
 // Tunggu DOM selesai dimuat sebelum menginisialisasi elemen log
 document.addEventListener('DOMContentLoaded', function() {
     const logContainer = document.getElementById('log-output');
@@ -146,6 +277,11 @@ document.addEventListener('DOMContentLoaded', function() {
         disconnectBtn.addEventListener('click', function() {
             socket.emit('stop_whatsapp');
         });
+    }
+
+    // Pastikan tombol "Putuskan" disembunyikan secara default
+    if (disconnectBtn) {
+        disconnectBtn.style.display = 'none';
     }
 });
 
