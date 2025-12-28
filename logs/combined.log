@@ -1144,3 +1144,57 @@
 {"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:00:06.033Z"}
 {"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-28T13:00:14.577Z"}
 {"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-28T13:00:14.578Z"}
+{"level":"info","message":"Server is running on port 3000","service":"dashboard-app","timestamp":"2025-12-28T13:05:35.769Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-28T13:05:35.775Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-28T13:05:35.782Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:05:41.080Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:05:52.290Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:05:52.682Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-28T13:05:54.429Z"}
+{"level":"info","message":"WhatsApp not connected, starting initialization","service":"dashboard-app","timestamp":"2025-12-28T13:05:54.431Z"}
+{"level":"info","message":"QR Code received","service":"dashboard-app","timestamp":"2025-12-28T13:06:01.628Z"}
+{"level":"info","message":"QR Code received","service":"dashboard-app","timestamp":"2025-12-28T13:07:01.432Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-28T13:07:20.295Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-28T13:07:32.757Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-28T13:07:32.758Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:07:38.163Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:07:38.572Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-28T13:07:45.019Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-28T13:07:45.020Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-28T13:07:57.765Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-28T13:07:57.766Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-28T13:07:59.949Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-28T13:07:59.950Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:08:05.500Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:08:05.819Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:08:06.566Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:08:06.893Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-28T13:08:08.566Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-28T13:08:08.567Z"}
+{"level":"info","message":"Stopping WhatsApp client","service":"dashboard-app","timestamp":"2025-12-28T13:08:11.773Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:08:15.273Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:08:15.565Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-28T13:08:23.102Z"}
+{"level":"info","message":"WhatsApp not connected, starting initialization","service":"dashboard-app","timestamp":"2025-12-28T13:08:23.103Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-28T13:08:31.883Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:08:47.144Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:08:47.432Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:08:49.030Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:08:49.354Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-28T13:09:20.966Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-28T13:09:20.967Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-28T13:09:23.359Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-28T13:09:23.360Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-28T13:09:25.980Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-28T13:09:25.981Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-28T13:09:33.338Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-28T13:09:33.339Z"}
+{"level":"info","message":"Stopping WhatsApp client","service":"dashboard-app","timestamp":"2025-12-28T13:09:34.374Z"}
+{"level":"info","message":"Starting WhatsApp login process","service":"dashboard-app","timestamp":"2025-12-28T13:09:36.269Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-28T13:09:41.202Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:09:43.923Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:09:44.198Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:09:45.501Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:09:45.774Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-28T13:10:01.412Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-28T13:10:01.413Z"}

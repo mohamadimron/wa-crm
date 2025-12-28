@@ -16,7 +16,10 @@ let whatsappInitializing = false;
 
 // Inisialisasi WhatsApp client
 const whatsappClient = new Client({
-  authStrategy: new LocalAuth(),
+  authStrategy: new LocalAuth({
+     clientId: 'wa_crm_session',
+    dataPath: 'session'
+  }),
   puppeteer: {
     headless: true,
     args: [
