@@ -50,6 +50,10 @@ whatsappClient.on('auth_failure', (msg) => {
   whatsappInitializing = false;
 });
 
+// Inisialisasi WhatsApp client saat server dimulai
+// Ini akan memeriksa session yang sudah ada dan otomatis login jika memungkinkan
+whatsappClient.initialize();
+
 // Route untuk favicon agar tidak menghasilkan error 404
 app.get('/favicon.ico', (req, res) => {
   res.status(204).send(); // No Content
@@ -185,6 +189,70 @@ io.on('connection', (socket) => {
     whatsappConnected = false;
     whatsappInitializing = false;
     socket.emit('whatsapp_stopped');
+  });
+
+  // Event untuk cek session dan mulai proses jika diperlukan
+  socket.on('check_session_and_start', () => {
+    logger.info('Checking session and starting if needed');
+
+    // Kirim status koneksi saat ini
+    socket.emit('whatsapp_connection_status', {
+      connected: whatsappConnected,
+      initializing: whatsappInitializing
+    });
+
+    // Jika belum terhubung dan tidak sedang menginisialisasi, mulai proses
+    if (!whatsappConnected && !whatsappInitializing) {
+      logger.info('WhatsApp not connected, starting initialization');
+      whatsappInitializing = true;
+
+      // Kirim event ke client bahwa proses login dimulai
+      socket.emit('whatsapp_login_started');
+
+      // Hapus event listener sebelumnya untuk mencegah penumpukan
+      whatsappClient.removeAllListeners();
+
+      // Event ketika QR code siap
+      whatsappClient.on('qr', (qr) => {
+        logger.info('QR Code received');
+        socket.emit('whatsapp_qr', qr);
+      });
+
+      // Event ketika client siap
+      whatsappClient.on('ready', () => {
+        logger.info('WhatsApp client is ready');
+        whatsappConnected = true;
+        whatsappInitializing = false;
+        socket.emit('whatsapp_connected');
+      });
+
+      // Event ketika autentikasi gagal
+      whatsappClient.on('auth_failure', (msg) => {
+        logger.error('WhatsApp authentication failed:', msg);
+        whatsappConnected = false;
+        whatsappInitializing = false;
+        socket.emit('whatsapp_auth_failure', msg);
+      });
+
+      // Event ketika terputus
+      whatsappClient.on('disconnected', (reason) => {
+        logger.info('WhatsApp client disconnected:', reason);
+        whatsappConnected = false;
+        whatsappInitializing = false;
+        socket.emit('whatsapp_disconnected', reason);
+      });
+
+      // Mulai proses login
+      whatsappClient.initialize();
+    } else if (whatsappConnected) {
+      // Jika sudah terhubung, kirim status bahwa sudah terhubung
+      logger.info('WhatsApp already connected');
+      socket.emit('whatsapp_connected');
+    } else if (whatsappInitializing) {
+      // Jika sedang menginisialisasi, kirim status bahwa sedang menginisialisasi
+      logger.info('WhatsApp already initializing');
+      socket.emit('whatsapp_login_started');
+    }
   });
 
   // Contoh event untuk logging dari client-side

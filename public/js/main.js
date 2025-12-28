@@ -279,6 +279,18 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // Tambahkan event listener untuk whatsapp-status - saat diklik, cek session dan mulai proses jika diperlukan
+    const whatsappStatus = document.getElementById('whatsapp-status');
+    if (whatsappStatus) {
+        whatsappStatus.addEventListener('click', function(e) {
+            // Jangan cegah default behavior, biarkan modal terbuka
+            // Kita tetap ingin menampilkan modal untuk pengalaman pengguna yang baik
+
+            // Kirim event ke server untuk cek session dan mulai proses jika diperlukan
+            socket.emit('check_session_and_start');
+        });
+    }
+
     // Pastikan tombol "Putuskan" disembunyikan secara default
     if (disconnectBtn) {
         disconnectBtn.style.display = 'none';
