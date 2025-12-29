@@ -73,8 +73,30 @@ whatsappClient.on('ready', () => {
         logger.info('WhatsApp ready - initiating message history load...');
         const messages = await loadMessagesFromWhatsApp(null, 100);
         logger.info(`Completed loading ${messages.length} messages from WhatsApp history`);
+
+        // Kirim event ke semua klien bahwa pesan telah dimuat
+        io.emit('messages_loaded', {
+          success: true,
+          count: messages.length,
+          messages: messages.map(msg => ({
+            id: msg.id._serialized,
+            from: msg.from,
+            to: msg.to,
+            body: msg.body,
+            type: msg.type,
+            timestamp: msg.timestamp,
+            fromMe: msg.fromMe,
+            hasMedia: msg.hasMedia || false
+          }))
+        });
       } catch (error) {
         logger.error('Error loading message history:', error.message);
+
+        // Kirim event error ke klien
+        io.emit('messages_loaded', {
+          success: false,
+          error: error.message
+        });
       }
     }, 3000); // Delay 3 detik untuk memastikan koneksi benar-benar siap
   }
@@ -127,8 +149,10 @@ function setupMessageHandlers() {
         type: message.type,
         timestamp: message.timestamp,
         fromMe: message.fromMe,
+        is_sent: message.fromMe ? 1 : 0,
         hasMedia: message.hasMedia || false
       });
+      logger.info(`New message event emitted to all clients: ${message.id._serialized}`);
     } catch (error) {
       logger.error('Error handling received message:', error.message);
     }
@@ -147,6 +171,19 @@ function setupMessageHandlers() {
       if (message.fromMe) {
         logger.info(`Saving sent message from user: ${message.body}`);
         saveMessageToDatabase(message);
+
+        // Kirim pesan ke klien
+        io.emit('new_message', {
+          id: message.id._serialized,
+          from: message.from,
+          to: message.to,
+          body: message.body,
+          type: message.type,
+          timestamp: message.timestamp,
+          fromMe: message.fromMe,
+          is_sent: message.fromMe ? 1 : 0,
+          hasMedia: message.hasMedia || false
+        });
       }
     } catch (error) {
       logger.error('Error handling created message:', error.message);
@@ -256,6 +293,20 @@ async function saveMessageToDatabase(message) {
           reject(err);
         } else {
           logger.info(`Message ${message.id._serialized} successfully saved to database with ID: ${this.lastID}`);
+
+          // Kirim pesan ke semua klien socket setelah berhasil disimpan
+          io.emit('new_message', {
+            id: message.id._serialized,
+            from: message.from,
+            to: message.to,
+            body: message.body,
+            type: message.type,
+            timestamp: message.timestamp,
+            fromMe: message.fromMe,
+            is_sent: message.fromMe ? 1 : 0,
+            hasMedia: message.hasMedia || false
+          });
+
           resolve();
         }
       });

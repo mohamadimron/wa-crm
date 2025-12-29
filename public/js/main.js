@@ -65,6 +65,71 @@ socket.on('whatsapp_stopped', () => {
     updateModalUI(false); // Update UI modal untuk menunjukkan status tidak terhubung
 });
 
+// Tambahkan listener untuk pesan baru dari WhatsApp
+socket.on('new_message', (message) => {
+    console.log('Received new message from socket:', message);
+    // Tambahkan pesan baru ke UI
+    addMessageToChat(message);
+    // Update chat list jika perlu
+    updateChatListWithNewMessage(message);
+});
+
+// Tambahkan listener untuk pesan yang dimuat dari WhatsApp
+socket.on('messages_loaded', (data) => {
+    console.log('Messages loaded from WhatsApp:', data);
+    if (data.success) {
+        console.log('Displaying', data.messages.length, 'messages from WhatsApp');
+        // Tampilkan pesan-pesan yang dimuat ke UI
+        displayMessagesFromWhatsApp(data.messages);
+        // Juga update chat list
+        updateChatListFromMessages(data.messages);
+    } else {
+        console.error('Error loading messages:', data.error);
+    }
+});
+
+// Fungsi untuk update chat list dari pesan-pesan
+function updateChatListFromMessages(messages) {
+    console.log('Updating chat list from messages:', messages.length, 'messages');
+
+    // Urutkan pesan berdasarkan timestamp terbaru
+    messages.sort((a, b) => {
+        // Handle both Unix timestamp (number) and ISO string (from database)
+        const timeA = typeof a.timestamp === 'number' ? a.timestamp : new Date(a.timestamp).getTime() / 1000;
+        const timeB = typeof b.timestamp === 'number' ? b.timestamp : new Date(b.timestamp).getTime() / 1000;
+        return timeB - timeA;
+    });
+
+    // Buat daftar chat unik
+    const uniqueChats = new Map();
+    messages.forEach(message => {
+        const chatId = message.from || message.from_number;
+        if (!uniqueChats.has(chatId)) {
+            uniqueChats.set(chatId, message);
+        }
+    });
+
+    console.log('Unique chats found:', uniqueChats.size);
+
+    // Tampilkan chat list
+    const chatListContainer = document.querySelector('.chat-column');
+    if (chatListContainer) {
+        console.log('Found chat list container, checking for existing items...');
+        // Tambahkan setiap chat ke list jika belum ada
+        uniqueChats.forEach((message, chatId) => {
+            const existingItem = document.querySelector(`[data-chat-number="${chatId}"]`);
+            if (!existingItem) {
+                console.log('Creating new chat list item for:', chatId);
+                createNewChatListItem(message);
+            } else {
+                console.log('Chat list item already exists for:', chatId);
+            }
+        });
+    } else {
+        console.error('Chat list container not found!');
+    }
+}
+
 // Fungsi untuk memperbarui status WhatsApp
 function updateWhatsAppStatus(status, className) {
     const statusElement = document.querySelector('#whatsapp-status .badge');
@@ -78,6 +143,323 @@ function updateWhatsAppStatus(status, className) {
     if (iconElement) {
         iconElement.className = `icon ${className.replace('text-', '')}`;
     }
+}
+
+// Fungsi untuk menambahkan pesan baru ke chat UI
+function addMessageToChat(message) {
+    const chatContainer = document.getElementById('chat-container');
+    if (!chatContainer) {
+        console.error('Chat container not found');
+        return;
+    }
+
+    // Format timestamp - data dari socket menggunakan Unix timestamp, dari database menggunakan ISO string
+    let timestamp;
+    if (typeof message.timestamp === 'number') {
+        // Jika timestamp adalah number (dari socket), konversi dari Unix timestamp
+        timestamp = new Date(message.timestamp * 1000);
+    } else {
+        // Jika timestamp adalah string (dari database), buat Date object langsung
+        timestamp = new Date(message.timestamp);
+    }
+
+    const timeString = timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    // Buat elemen pesan sesuai dengan struktur UI
+    const messageElement = document.createElement('div');
+    // Gunakan fromMe dari socket atau is_sent dari database
+    const isSent = message.fromMe !== undefined ? message.fromMe : (message.is_sent === 1);
+    messageElement.className = isSent ? 'message-sent' : 'message-received';
+    messageElement.innerHTML = `
+        <div class="message-text">${message.body}</div>
+        <div class="message-time text-muted float-end" style="font-size: 0.7rem; margin-top: 3px;">${timeString}</div>
+    `;
+
+    // Tambahkan ke container
+    chatContainer.appendChild(messageElement);
+
+    // Scroll ke bawah
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+}
+
+// Fungsi untuk memperbarui chat list dengan pesan baru
+function updateChatListWithNewMessage(message) {
+    console.log('Updating chat list with new message:', message);
+
+    // Dapatkan nomor pengirim - gunakan from atau from_number tergantung sumber datanya
+    const senderNumber = message.from || message.from_number;
+    console.log('Sender number:', senderNumber);
+
+    const chatListItems = document.querySelectorAll('.chat-list-item');
+    console.log('Found', chatListItems.length, 'existing chat list items');
+
+    // Cari apakah chat sudah ada di list
+    let existingChatItem = null;
+    for (const item of chatListItems) {
+        const itemNumber = item.getAttribute('data-chat-number');
+        console.log('Checking item with number:', itemNumber);
+        if (itemNumber === senderNumber) {
+            existingChatItem = item;
+            console.log('Found existing chat item for:', senderNumber);
+            break;
+        }
+    }
+
+    if (existingChatItem) {
+        console.log('Updating existing chat item');
+        // Update pesan terakhir di chat list
+        const lastMessageElement = existingChatItem.querySelector('.text-truncate.text-muted');
+        if (lastMessageElement) {
+            lastMessageElement.textContent = message.body.substring(0, 50) + (message.body.length > 50 ? '...' : '');
+            console.log('Updated last message text:', message.body.substring(0, 50) + (message.body.length > 50 ? '...' : ''));
+        }
+
+        // Update timestamp - handle both Unix timestamp (number) and ISO string
+        const timestampElement = existingChatItem.querySelector('.float-end.text-muted');
+        if (timestampElement) {
+            let timestamp;
+            if (typeof message.timestamp === 'number') {
+                // Jika timestamp adalah number (dari socket), konversi dari Unix timestamp
+                timestamp = new Date(message.timestamp * 1000);
+            } else {
+                // Jika timestamp adalah string (dari database), buat Date object langsung
+                timestamp = new Date(message.timestamp);
+            }
+            const timeString = timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            timestampElement.textContent = timeString;
+            console.log('Updated timestamp:', timeString);
+        }
+
+        // Update unread count badge
+        const unreadBadge = existingChatItem.querySelector('.unread-count');
+        if (unreadBadge && !message.fromMe) { // Hanya tambah jika pesan dari orang lain
+            let currentCount = parseInt(unreadBadge.textContent) || 0;
+            unreadBadge.textContent = currentCount + 1;
+            console.log('Updated unread count to:', currentCount + 1);
+        }
+
+        // Pindahkan ke atas (jadi aktif)
+        const chatListContainer = document.querySelector('.chat-column');
+        if (chatListContainer) {
+            chatListContainer.insertBefore(existingChatItem, chatListContainer.firstChild);
+            console.log('Moved chat item to top');
+        }
+    } else {
+        console.log('Creating new chat list item for:', senderNumber);
+        // Buat item chat baru di list
+        createNewChatListItem(message);
+    }
+}
+
+// Fungsi untuk membuat item chat baru di list
+function createNewChatListItem(message) {
+    console.log('Creating new chat list item for message:', message);
+
+    const chatListContainer = document.querySelector('.chat-column');
+    if (!chatListContainer) {
+        console.error('Chat list container not found');
+        return;
+    }
+
+    // Format nomor WhatsApp (hapus kode negara dan tambahkan +)
+    // Gunakan from atau from_number tergantung sumber datanya
+    let senderNumber = message.from || message.from_number;
+    let formattedNumber = senderNumber;
+    if (formattedNumber.startsWith('62')) {
+        formattedNumber = '+' + formattedNumber;
+    } else if (formattedNumber.startsWith('0')) {
+        formattedNumber = '+62' + formattedNumber.substring(1);
+    }
+
+    console.log('Formatted number:', formattedNumber);
+
+    // Format timestamp - handle both Unix timestamp (number) and ISO string
+    let timestamp;
+    if (typeof message.timestamp === 'number') {
+        // Jika timestamp adalah number (dari socket), konversi dari Unix timestamp
+        timestamp = new Date(message.timestamp * 1000);
+    } else {
+        // Jika timestamp adalah string (dari database), buat Date object langsung
+        timestamp = new Date(message.timestamp);
+    }
+    const timeString = timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+    console.log('Formatted timestamp:', timeString);
+
+    // Buat elemen chat list item sesuai dengan struktur UI yang ada
+    const chatItem = document.createElement('div');
+    chatItem.className = 'chat-list-item';
+    chatItem.setAttribute('data-chat-number', senderNumber);
+
+    chatItem.innerHTML = `
+        <div class="row align-items-center">
+            <div class="col-auto position-relative">
+                <span class="avatar avatar-sm" style="background-image: url(https://ui-avatars.com/api/?name=${encodeURIComponent(formattedNumber)}&background=0D8ABC&color=fff)"></span>
+                <span class="badge badge-outline text-green position-absolute top-0 start-100 translate-middle rounded-pill unread-count">0</span>
+            </div>
+            <div class="col">
+                <div class="d-flex align-items-center">
+                    <strong>${formattedNumber}</strong>
+                    <span class="badge badge-outline text-red ms-2" style="font-size: 0.6rem;">Baru</span>
+                    <span class="float-end text-muted" style="font-size: 0.8rem;">${timeString}</span>
+                </div>
+                <div class="text-truncate text-muted" style="font-size: 0.85rem;">${message.body.substring(0, 50) + (message.body.length > 50 ? '...' : '')}</div>
+            </div>
+        </div>
+    `;
+
+    // Tambahkan event listener untuk klik
+    chatItem.addEventListener('click', function() {
+        console.log('Chat item clicked, sender:', senderNumber);
+        // Hapus kelas active dari semua item
+        document.querySelectorAll('.chat-list-item').forEach(item => {
+            item.classList.remove('active');
+        });
+
+        // Tambahkan kelas active ke item ini
+        this.classList.add('active');
+
+        // Tampilkan detail chat di tengah
+        showChatDetails(senderNumber, formattedNumber);
+
+        // Load messages untuk chat ini
+        loadMessagesForChat(senderNumber);
+    });
+
+    // Tambahkan ke awal dari container
+    chatListContainer.insertBefore(chatItem, chatListContainer.firstChild);
+    console.log('New chat item added to container');
+}
+
+// Fungsi untuk menampilkan detail chat
+function showChatDetails(chatId, chatName) {
+    const chatHeader = document.querySelector('.chat-header');
+    if (chatHeader) {
+        chatHeader.innerHTML = `
+            <div class="row align-items-center">
+                <div class="col-auto">
+                    <span class="avatar avatar-sm me-2" style="background-image: url(https://ui-avatars.com/api/?name=${encodeURIComponent(chatName)}&background=0D8ABC&color=fff)"></span>
+                </div>
+                <div class="col">
+                    <h3 class="card-title m-0">${chatName}</h3>
+                    <div class="text-muted" style="font-size: 0.8rem;">Online</div>
+                </div>
+                <div class="col-auto">
+                    <span class="customer-status status-new">Baru</span>
+                </div>
+            </div>
+        `;
+    }
+}
+
+// Fungsi untuk memuat pesan-pesan untuk chat tertentu
+function loadMessagesForChat(chatId) {
+    console.log('Loading messages for chat:', chatId);
+    // Load messages dari database untuk chat tertentu
+    fetch(`/api/messages?from=${encodeURIComponent(chatId)}&limit=50`)
+        .then(response => {
+            console.log('API response for chat messages:', response.status);
+            return response.json();
+        })
+        .then(data => {
+            console.log('Messages data for chat:', data);
+            if (data.success) {
+                console.log('Displaying', data.messages.length, 'messages in chat');
+                displayMessagesInChat(data.messages);
+            } else {
+                console.error('Error loading messages:', data.error);
+                // Tampilkan pesan kosong jika tidak ada pesan
+                const chatContainer = document.getElementById('chat-container');
+                if (chatContainer) {
+                    chatContainer.innerHTML = '<div class="text-center text-muted p-3">Tidak ada pesan dalam percakapan ini</div>';
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Error fetching messages:', error);
+            // Tampilkan pesan error jika terjadi kesalahan
+            const chatContainer = document.getElementById('chat-container');
+            if (chatContainer) {
+                chatContainer.innerHTML = '<div class="text-center text-danger p-3">Gagal memuat pesan</div>';
+            }
+        });
+}
+
+// Fungsi untuk menampilkan pesan-pesan di chat container
+function displayMessagesInChat(messages) {
+    console.log('Displaying messages in chat container:', messages.length, 'messages');
+
+    const chatContainer = document.getElementById('chat-container');
+    if (!chatContainer) {
+        console.error('Chat container not found');
+        return;
+    }
+
+    // Kosongkan container
+    chatContainer.innerHTML = '';
+
+    // Urutkan pesan berdasarkan timestamp
+    messages.sort((a, b) => {
+        // Handle both Unix timestamp (number) and ISO string (from database)
+        const timeA = typeof a.timestamp === 'number' ? a.timestamp : new Date(a.timestamp).getTime() / 1000;
+        const timeB = typeof b.timestamp === 'number' ? b.timestamp : new Date(b.timestamp).getTime() / 1000;
+        return timeA - timeB; // Urutkan dari terlama ke terbaru untuk ditampilkan
+    });
+
+    console.log('Sorted messages:', messages);
+
+    // Tambahkan setiap pesan ke container
+    messages.forEach(message => {
+        console.log('Processing message:', message);
+        // Konversi timestamp dari format database ke Date object
+        let timestamp;
+        if (typeof message.timestamp === 'number') {
+            // Jika timestamp adalah number (dari socket), konversi dari Unix timestamp
+            timestamp = new Date(message.timestamp * 1000);
+        } else {
+            // Jika timestamp adalah string (dari database), buat Date object langsung
+            timestamp = new Date(message.timestamp);
+        }
+        const timeString = timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        const messageElement = document.createElement('div');
+        // Gunakan is_sent field dari database untuk menentukan kelas
+        const isSent = message.is_sent === 1 || message.fromMe === true;
+        messageElement.className = isSent ? 'message-sent' : 'message-received';
+        messageElement.innerHTML = `
+            <div class="message-text">${message.body}</div>
+            <div class="message-time text-muted float-end" style="font-size: 0.7rem; margin-top: 3px;">${timeString}</div>
+        `;
+
+        chatContainer.appendChild(messageElement);
+        console.log('Added message element to container');
+    });
+
+    // Scroll ke bawah
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+    console.log('Scrolled to bottom of chat container');
+}
+
+// Fungsi untuk menampilkan pesan-pesan dari WhatsApp
+function displayMessagesFromWhatsApp(messages) {
+    // Urutkan pesan berdasarkan timestamp
+    messages.sort((a, b) => {
+        // Handle both Unix timestamp (number) and ISO string (from database)
+        const timeA = typeof a.timestamp === 'number' ? a.timestamp : new Date(a.timestamp).getTime() / 1000;
+        const timeB = typeof b.timestamp === 'number' ? b.timestamp : new Date(b.timestamp).getTime() / 1000;
+        return timeA - timeB;
+    });
+
+    // Update chat list dan tampilkan pesan
+    const processedChats = new Set();
+
+    messages.forEach(message => {
+        // Update chat list jika belum diproses
+        if (!processedChats.has(message.from)) {
+            createNewChatListItem(message);
+            processedChats.add(message.from);
+        }
+    });
 }
 
 // Fungsi untuk menampilkan placeholder QR Code
@@ -263,10 +645,19 @@ document.addEventListener('DOMContentLoaded', function() {
         pendingLogs = [];
     }
 
+    console.log('DOM loaded, initializing chat UI...');
+
+    // Muat pesan-pesan dari database saat halaman dimuat
+    setTimeout(() => {
+        console.log('Loading all messages from database...');
+        loadAllMessagesFromDatabase();
+    }, 1000); // Delay 1 detik untuk memastikan koneksi socket sudah siap
+
     // Tambahkan event listener untuk tombol connect
     const connectBtn = document.getElementById('connectBtn');
     if (connectBtn) {
         connectBtn.addEventListener('click', function() {
+            console.log('Connect button clicked');
             socket.emit('start_whatsapp_login');
         });
     }
@@ -275,6 +666,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const disconnectBtn = document.getElementById('disconnectBtn');
     if (disconnectBtn) {
         disconnectBtn.addEventListener('click', function() {
+            console.log('Disconnect button clicked');
             socket.emit('stop_whatsapp');
         });
     }
@@ -283,6 +675,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const whatsappStatus = document.getElementById('whatsapp-status');
     if (whatsappStatus) {
         whatsappStatus.addEventListener('click', function(e) {
+            console.log('WhatsApp status clicked');
             // Jangan cegah default behavior, biarkan modal terbuka
             // Kita tetap ingin menampilkan modal untuk pengalaman pengguna yang baik
 
@@ -296,6 +689,145 @@ document.addEventListener('DOMContentLoaded', function() {
         disconnectBtn.style.display = 'none';
     }
 });
+
+// Fungsi untuk memuat semua pesan dari database
+function loadAllMessagesFromDatabase() {
+    console.log('Fetching messages from database API...');
+    fetch('/api/messages?limit=100')
+        .then(response => {
+            console.log('API response received:', response.status);
+            return response.json();
+        })
+        .then(data => {
+            console.log('Messages data received:', data);
+            if (data.success) {
+                console.log('Displaying', data.messages.length, 'messages in UI');
+                // Tampilkan pesan-pesan di UI
+                displayAllMessages(data.messages);
+            } else {
+                console.error('Error loading messages from database:', data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error fetching messages from database:', error);
+        });
+}
+
+// Fungsi untuk menampilkan semua pesan di UI
+function displayAllMessages(messages) {
+    console.log('Displaying all messages in UI. Total messages:', messages.length);
+
+    if (!messages || messages.length === 0) {
+        console.log('No messages to display');
+        return;
+    }
+
+    // Urutkan pesan berdasarkan timestamp terbaru
+    messages.sort((a, b) => {
+        // Handle both Unix timestamp (number) and ISO string (from database)
+        const timeA = typeof a.timestamp === 'number' ? a.timestamp : new Date(a.timestamp).getTime() / 1000;
+        const timeB = typeof b.timestamp === 'number' ? b.timestamp : new Date(b.timestamp).getTime() / 1000;
+        return timeB - timeA;
+    });
+
+    // Buat daftar chat unik
+    const uniqueChats = new Map();
+    messages.forEach(message => {
+        const chatId = message.from_number;
+        if (!uniqueChats.has(chatId)) {
+            uniqueChats.set(chatId, message);
+        }
+    });
+
+    console.log('Unique chats found:', uniqueChats.size);
+
+    // Tampilkan chat list
+    const chatListContainer = document.querySelector('.chat-column');
+    if (chatListContainer) {
+        console.log('Found chat list container, clearing and adding messages...');
+        // Kosongkan container
+        chatListContainer.innerHTML = '';
+
+        // Tambahkan setiap chat ke list
+        uniqueChats.forEach((message, chatId) => {
+            console.log('Adding chat to list:', chatId);
+            // Format nomor WhatsApp
+            let formattedNumber = chatId;
+            if (formattedNumber.startsWith('62')) {
+                formattedNumber = '+' + formattedNumber;
+            } else if (formattedNumber.startsWith('0')) {
+                formattedNumber = '+62' + formattedNumber.substring(1);
+            }
+
+            // Ambil pesan terakhir dari chat ini
+            const lastMessage = messages
+                .filter(msg => msg.from_number === chatId)
+                .sort((a, b) => {
+                    const timeA = typeof a.timestamp === 'number' ? a.timestamp : new Date(a.timestamp).getTime() / 1000;
+                    const timeB = typeof b.timestamp === 'number' ? b.timestamp : new Date(b.timestamp).getTime() / 1000;
+                    return timeB - timeA;
+                })[0];
+
+            // Format timestamp
+            let timestamp;
+            if (typeof lastMessage.timestamp === 'number') {
+                // Jika timestamp adalah number (dari socket), konversi dari Unix timestamp
+                timestamp = new Date(lastMessage.timestamp * 1000);
+            } else {
+                // Jika timestamp adalah string (dari database), buat Date object langsung
+                timestamp = new Date(lastMessage.timestamp);
+            }
+            const timeString = timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+            // Buat elemen chat list item sesuai dengan struktur UI yang ada
+            const chatItem = document.createElement('div');
+            chatItem.className = 'chat-list-item';
+            chatItem.setAttribute('data-chat-number', chatId);
+
+            chatItem.innerHTML = `
+                <div class="row align-items-center">
+                    <div class="col-auto position-relative">
+                        <span class="avatar avatar-sm" style="background-image: url(https://ui-avatars.com/api/?name=${encodeURIComponent(formattedNumber)}&background=0D8ABC&color=fff)"></span>
+                        <span class="badge badge-outline text-green position-absolute top-0 start-100 translate-middle rounded-pill unread-count">0</span>
+                    </div>
+                    <div class="col">
+                        <div class="d-flex align-items-center">
+                            <strong>${formattedNumber}</strong>
+                            <span class="badge badge-outline text-red ms-2" style="font-size: 0.6rem;">Baru</span>
+                            <span class="float-end text-muted" style="font-size: 0.8rem;">${timeString}</span>
+                        </div>
+                        <div class="text-truncate text-muted" style="font-size: 0.85rem;">${lastMessage.body.substring(0, 50) + (lastMessage.body.length > 50 ? '...' : '')}</div>
+                    </div>
+                </div>
+            `;
+
+            // Tambahkan event listener untuk klik
+            chatItem.addEventListener('click', function() {
+                console.log('Chat item clicked:', chatId);
+                // Hapus kelas active dari semua item
+                document.querySelectorAll('.chat-list-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+
+                // Tambahkan kelas active ke item ini
+                this.classList.add('active');
+
+                // Tampilkan detail chat di tengah
+                showChatDetails(chatId, formattedNumber);
+
+                // Load messages untuk chat ini
+                loadMessagesForChat(chatId);
+            });
+
+            // Tambahkan ke container
+            chatListContainer.appendChild(chatItem);
+        });
+
+        console.log('All chat items added to container');
+    } else {
+        console.error('Chat list container not found!');
+    }
+}
 
 // Fungsi untuk menambahkan log secara aman
 function addLogEntry(logData) {
