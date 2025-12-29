@@ -1198,3 +1198,1077 @@
 {"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-28T13:09:45.774Z"}
 {"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-28T13:10:01.412Z"}
 {"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-28T13:10:01.413Z"}
+{"level":"info","message":"Server is running on port 3000","service":"dashboard-app","timestamp":"2025-12-29T07:42:39.972Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-29T07:42:39.977Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-29T07:42:39.984Z"}
+{"level":"info","message":"Server is running on port 4000","service":"dashboard-app","timestamp":"2025-12-29T07:44:21.756Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-29T07:44:21.761Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-29T07:44:21.770Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T07:44:25.153Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T07:44:25.543Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T07:44:28.614Z"}
+{"level":"info","message":"WhatsApp not connected, starting initialization","service":"dashboard-app","timestamp":"2025-12-29T07:44:28.616Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-29T07:44:33.671Z"}
+{"level":"info","message":"Server is running on port 4000","service":"dashboard-app","timestamp":"2025-12-29T07:59:41.804Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-29T07:59:41.811Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-29T07:59:41.815Z"}
+{"level":"info","message":"Messages table ready.","service":"dashboard-app","timestamp":"2025-12-29T07:59:41.821Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T07:59:42.319Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:00:07.550Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:00:07.635Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T08:00:10.268Z"}
+{"level":"info","message":"WhatsApp not connected, starting initialization","service":"dashboard-app","timestamp":"2025-12-29T08:00:10.270Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-29T08:00:15.543Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:01:37.848Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:01:38.008Z"}
+{"level":"info","message":"Server is running on port 4000","service":"dashboard-app","timestamp":"2025-12-29T08:04:26.402Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-29T08:04:26.407Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-29T08:04:26.415Z"}
+{"level":"info","message":"Messages table ready.","service":"dashboard-app","timestamp":"2025-12-29T08:04:26.416Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:04:28.771Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T08:04:30.173Z"}
+{"level":"info","message":"WhatsApp not connected, starting initialization","service":"dashboard-app","timestamp":"2025-12-29T08:04:30.175Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-29T08:04:35.848Z"}
+{"level":"info","message":"Server is running on port 4000","service":"dashboard-app","timestamp":"2025-12-29T08:08:13.724Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-29T08:08:13.738Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-29T08:08:13.747Z"}
+{"level":"info","message":"Messages table ready.","service":"dashboard-app","timestamp":"2025-12-29T08:08:13.747Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:08:14.298Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-29T08:08:19.216Z"}
+{"level":"info","message":"Setting up message handlers...","service":"dashboard-app","timestamp":"2025-12-29T08:08:19.217Z"}
+{"level":"info","message":"Message handlers set up successfully","service":"dashboard-app","timestamp":"2025-12-29T08:08:19.217Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:09:00.639Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:09:00.809Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T08:09:04.974Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-29T08:09:04.975Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T08:09:14.394Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-29T08:09:14.397Z"}
+{"level":"info","message":"Stopping WhatsApp client","service":"dashboard-app","timestamp":"2025-12-29T08:09:15.526Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T08:09:16.984Z"}
+{"level":"info","message":"WhatsApp not connected, starting initialization","service":"dashboard-app","timestamp":"2025-12-29T08:09:16.986Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-29T08:09:22.193Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:09:29.226Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:09:29.324Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:09:46.890Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:09:47.060Z"}
+{"level":"info","message":"Server is running on port 4000","service":"dashboard-app","timestamp":"2025-12-29T08:38:00.884Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-29T08:38:00.889Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-29T08:38:00.892Z"}
+{"level":"info","message":"Messages table ready.","service":"dashboard-app","timestamp":"2025-12-29T08:38:00.893Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:40:40.701Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T08:40:44.489Z"}
+{"level":"info","message":"WhatsApp not connected, starting initialization","service":"dashboard-app","timestamp":"2025-12-29T08:40:44.491Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-29T08:40:50.153Z"}
+{"level":"info","message":"Setting up message handlers...","service":"dashboard-app","timestamp":"2025-12-29T08:40:50.154Z"}
+{"level":"info","message":"Message handlers set up successfully","service":"dashboard-app","timestamp":"2025-12-29T08:40:50.155Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:41:09.178Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:41:09.335Z"}
+{"level":"info","message":"Server is running on port 4000","service":"dashboard-app","timestamp":"2025-12-29T08:42:26.454Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-29T08:42:26.459Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-29T08:42:26.463Z"}
+{"level":"info","message":"Messages table ready.","service":"dashboard-app","timestamp":"2025-12-29T08:42:26.463Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:42:29.896Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T08:42:32.327Z"}
+{"level":"info","message":"WhatsApp not connected, starting initialization","service":"dashboard-app","timestamp":"2025-12-29T08:42:32.329Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-29T08:42:37.349Z"}
+{"level":"info","message":"Setting up message handlers...","service":"dashboard-app","timestamp":"2025-12-29T08:42:37.350Z"}
+{"level":"info","message":"Message handlers set up successfully","service":"dashboard-app","timestamp":"2025-12-29T08:42:37.351Z"}
+{"level":"info","message":"Server is running on port 4000","service":"dashboard-app","timestamp":"2025-12-29T08:45:54.475Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-29T08:45:54.480Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-29T08:45:54.483Z"}
+{"level":"info","message":"Messages table ready.","service":"dashboard-app","timestamp":"2025-12-29T08:45:54.484Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:45:56.308Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:46:11.395Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:46:11.528Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T08:46:13.776Z"}
+{"level":"info","message":"WhatsApp not connected, starting initialization","service":"dashboard-app","timestamp":"2025-12-29T08:46:13.777Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-29T08:46:19.044Z"}
+{"level":"info","message":"Setting up message handlers...","service":"dashboard-app","timestamp":"2025-12-29T08:46:19.045Z"}
+{"level":"info","message":"Message handlers set up successfully","service":"dashboard-app","timestamp":"2025-12-29T08:46:19.045Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:46:30.813Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:46:30.960Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:47:36.636Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:47:36.745Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:49:11.794Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:49:13.335Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:50:23.404Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:50:24.327Z"}
+{"level":"info","message":"Server is running on port 4000","service":"dashboard-app","timestamp":"2025-12-29T08:51:51.809Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-29T08:51:51.814Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-29T08:51:51.818Z"}
+{"level":"info","message":"Messages table ready.","service":"dashboard-app","timestamp":"2025-12-29T08:51:51.818Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:51:53.307Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:51:54.389Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:51:54.470Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:52:02.794Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:52:02.895Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T08:52:08.100Z"}
+{"level":"info","message":"WhatsApp not connected, starting initialization","service":"dashboard-app","timestamp":"2025-12-29T08:52:08.102Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-29T08:52:13.313Z"}
+{"level":"info","message":"Setting up message handlers...","service":"dashboard-app","timestamp":"2025-12-29T08:52:13.314Z"}
+{"level":"info","message":"Message handlers set up successfully","service":"dashboard-app","timestamp":"2025-12-29T08:52:13.314Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:52:36.480Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T08:52:36.623Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T08:52:39.181Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-29T08:52:39.183Z"}
+{"level":"info","message":"Stopping WhatsApp client","service":"dashboard-app","timestamp":"2025-12-29T08:52:41.971Z"}
+{"level":"info","message":"Starting WhatsApp login process","service":"dashboard-app","timestamp":"2025-12-29T08:52:44.616Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-29T08:52:49.547Z"}
+{"level":"info","message":"Server is running on port 4000","service":"dashboard-app","timestamp":"2025-12-29T09:06:22.898Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-29T09:06:22.904Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-29T09:06:22.908Z"}
+{"level":"info","message":"Messages table ready.","service":"dashboard-app","timestamp":"2025-12-29T09:06:22.909Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:06:24.353Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:06:25.757Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:06:25.987Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T09:06:28.446Z"}
+{"level":"info","message":"WhatsApp not connected, starting initialization","service":"dashboard-app","timestamp":"2025-12-29T09:06:28.448Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-29T09:06:33.394Z"}
+{"level":"info","message":"Setting up message handlers...","service":"dashboard-app","timestamp":"2025-12-29T09:06:33.395Z"}
+{"level":"info","message":"Message handlers set up successfully","service":"dashboard-app","timestamp":"2025-12-29T09:06:33.396Z"}
+{"level":"info","message":"WhatsApp ready - initiating message history load...","service":"dashboard-app","timestamp":"2025-12-29T09:06:36.395Z"}
+{"level":"info","message":"Loading messages from WhatsApp, limit: 100","service":"dashboard-app","timestamp":"2025-12-29T09:06:36.396Z"}
+{"level":"info","message":"Loading messages from all chats","service":"dashboard-app","timestamp":"2025-12-29T09:06:36.396Z"}
+{"level":"info","message":"Loading messages from chat: 120363420802971186@g.us (Loker Pasar Modal (5))","service":"dashboard-app","timestamp":"2025-12-29T09:06:36.482Z"}
+{"level":"info","message":"Fetched 100 messages from chat 120363420802971186@g.us","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.266Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_AC572BB3696B32A6C04F52EC6DED301E_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.269Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_AC572BB3696B32A6C04F52EC6DED301E_6285177290044@c.us successfully saved to database with ID: 1","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.278Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1521448058_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.280Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1521448058_6285177290044@c.us successfully saved to database with ID: 2","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.292Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0D505B9D38001A91537_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.293Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0D505B9D38001A91537_119688491208786@lid successfully saved to database with ID: 3","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.301Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB05AD89BC4BF6A760D75_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.302Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB05AD89BC4BF6A760D75_119688491208786@lid successfully saved to database with ID: 4","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.310Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1014951222_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.311Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1014951222_6285177290044@c.us successfully saved to database with ID: 5","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.318Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_AC72D23D3DB88F5487363DD5CF8F1B29_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.319Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_AC72D23D3DB88F5487363DD5CF8F1B29_6285177290044@c.us successfully saved to database with ID: 6","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.324Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_3855453201_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.325Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_3855453201_6285177290044@c.us successfully saved to database with ID: 7","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.330Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_AC441B3194C56C73DFD48101220A74F2_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.331Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_AC441B3194C56C73DFD48101220A74F2_6285177290044@c.us successfully saved to database with ID: 8","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.336Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1772556366_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.337Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1772556366_6285177290044@c.us successfully saved to database with ID: 9","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.342Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB00AC85F72DE2C4A0B0F_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.343Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB00AC85F72DE2C4A0B0F_119688491208786@lid successfully saved to database with ID: 10","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.348Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3A30533986D921D33285_2079418495090@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.349Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3A30533986D921D33285_2079418495090@lid successfully saved to database with ID: 11","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.358Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1481288522_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.359Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1481288522_6285177290044@c.us successfully saved to database with ID: 12","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.364Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1780960657_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.365Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1780960657_6285177290044@c.us successfully saved to database with ID: 13","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.370Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2633418872_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.371Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2633418872_6285177290044@c.us successfully saved to database with ID: 14","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.377Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1205374290_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.378Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1205374290_6285177290044@c.us successfully saved to database with ID: 15","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.383Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_598590425_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.384Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_598590425_6285177290044@c.us successfully saved to database with ID: 16","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.389Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0FB52D045A3E88F7027_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.390Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0FB52D045A3E88F7027_119688491208786@lid successfully saved to database with ID: 17","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.397Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0086A33FC2D1D2F55CE_161950482858117@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.398Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0086A33FC2D1D2F55CE_161950482858117@lid successfully saved to database with ID: 18","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.403Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB067E9A335CE7D58F71B_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.404Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB067E9A335CE7D58F71B_119688491208786@lid successfully saved to database with ID: 19","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.409Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_903665268_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.410Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_903665268_6285177290044@c.us successfully saved to database with ID: 20","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.415Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2716611934_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.415Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2716611934_6285177290044@c.us successfully saved to database with ID: 21","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.422Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0F88D17D1FD40327129_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.423Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0F88D17D1FD40327129_119688491208786@lid successfully saved to database with ID: 22","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.430Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0812EC1480264A040CF_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.431Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0812EC1480264A040CF_119688491208786@lid successfully saved to database with ID: 23","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.437Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_237117729_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.438Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_237117729_6285177290044@c.us successfully saved to database with ID: 24","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.444Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_3944451387_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.445Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_3944451387_6285177290044@c.us successfully saved to database with ID: 25","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.449Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_AC749C82D7794166F889B0DAE733B2D6_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.450Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_AC749C82D7794166F889B0DAE733B2D6_6285177290044@c.us successfully saved to database with ID: 26","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.455Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2577075585_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.457Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2577075585_6285177290044@c.us successfully saved to database with ID: 27","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.461Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_AC32BE44C2CBF76D15C2EBB5DB74F98C_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.462Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_AC32BE44C2CBF76D15C2EBB5DB74F98C_6285177290044@c.us successfully saved to database with ID: 28","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.468Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1170279082_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.469Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1170279082_6285177290044@c.us successfully saved to database with ID: 29","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.474Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB054CB084C9E08221B02_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.475Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB054CB084C9E08221B02_119688491208786@lid successfully saved to database with ID: 30","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.480Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_264144007_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.481Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_264144007_6285177290044@c.us successfully saved to database with ID: 31","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.486Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2501962259_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.487Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2501962259_6285177290044@c.us successfully saved to database with ID: 32","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.491Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_ACE232BF8762C05D4B7AE654AC6C3C7F_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.492Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_ACE232BF8762C05D4B7AE654AC6C3C7F_6285177290044@c.us successfully saved to database with ID: 33","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.497Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1431517106_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.498Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1431517106_6285177290044@c.us successfully saved to database with ID: 34","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.503Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_AC0BB80A5EB1BD5F9706B37EF441C578_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.504Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_AC0BB80A5EB1BD5F9706B37EF441C578_6285177290044@c.us successfully saved to database with ID: 35","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.509Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1861741529_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.510Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1861741529_6285177290044@c.us successfully saved to database with ID: 36","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.516Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2986904428_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.516Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2986904428_6285177290044@c.us successfully saved to database with ID: 37","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.521Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0C515422AA3FD42629D_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.522Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0C515422AA3FD42629D_119688491208786@lid successfully saved to database with ID: 38","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.528Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB053BFC7460E2E3B223F_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.529Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB053BFC7460E2E3B223F_119688491208786@lid successfully saved to database with ID: 39","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.534Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB02EF2B898F568566E35_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.535Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB02EF2B898F568566E35_119688491208786@lid successfully saved to database with ID: 40","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.541Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB007A7FD102C75114AAB_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.542Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB007A7FD102C75114AAB_119688491208786@lid successfully saved to database with ID: 41","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.547Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0B1E1E02C2DB77D1590_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.550Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0B1E1E02C2DB77D1590_119688491208786@lid successfully saved to database with ID: 42","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.556Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB025906B9C3744173843_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.556Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB025906B9C3744173843_119688491208786@lid successfully saved to database with ID: 43","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.562Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_3406010081_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.563Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_3406010081_6285177290044@c.us successfully saved to database with ID: 44","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.568Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_552879988_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.569Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_552879988_6285177290044@c.us successfully saved to database with ID: 45","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.573Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB09AD2439ECE6E1B4A9E_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.574Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB09AD2439ECE6E1B4A9E_119688491208786@lid successfully saved to database with ID: 46","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.580Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0163EA9138889BBD426_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.581Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0163EA9138889BBD426_119688491208786@lid successfully saved to database with ID: 47","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.586Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0AEA301293A4989FDFC_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.587Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0AEA301293A4989FDFC_119688491208786@lid successfully saved to database with ID: 48","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.592Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0D99BE267D43E86A006_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.593Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0D99BE267D43E86A006_119688491208786@lid successfully saved to database with ID: 49","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.598Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2631637753_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.598Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2631637753_6285177290044@c.us successfully saved to database with ID: 50","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.604Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2A9185A696002310BAEE_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.606Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2A9185A696002310BAEE_119688491208786@lid successfully saved to database with ID: 51","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.615Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2AFA6AFA67D9AB6742D1_109246888808534@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.618Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2AFA6AFA67D9AB6742D1_109246888808534@lid successfully saved to database with ID: 52","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.626Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2ABCFA6AE74177CD70AE_109246888808534@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.627Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2ABCFA6AE74177CD70AE_109246888808534@lid successfully saved to database with ID: 53","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.633Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3A992D37F6B9F0374EA7_109246888808534@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.634Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3A992D37F6B9F0374EA7_109246888808534@lid successfully saved to database with ID: 54","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.640Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2155695126_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.641Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2155695126_6285177290044@c.us successfully saved to database with ID: 55","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.646Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0D3A3965B0178F10ED4_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.647Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0D3A3965B0178F10ED4_119688491208786@lid successfully saved to database with ID: 56","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.653Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0064C60DE0E954CD455_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.656Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0064C60DE0E954CD455_119688491208786@lid successfully saved to database with ID: 57","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.664Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB029C54AB3BF2204B27B_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.665Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB029C54AB3BF2204B27B_119688491208786@lid successfully saved to database with ID: 58","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.671Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB07C6E779C7E62C45CC5_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.672Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB07C6E779C7E62C45CC5_119688491208786@lid successfully saved to database with ID: 59","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.677Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0F912E70388D6483A46_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.678Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0F912E70388D6483A46_119688491208786@lid successfully saved to database with ID: 60","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.684Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1075732478_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.685Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1075732478_6285177290044@c.us successfully saved to database with ID: 61","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.691Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_AC923A4BDA4D0B8639142DEBE1DED02F_152273938329816@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.692Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_AC923A4BDA4D0B8639142DEBE1DED02F_152273938329816@lid successfully saved to database with ID: 62","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.698Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2AC8F16F65286B8E10A8_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.700Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2AC8F16F65286B8E10A8_119688491208786@lid successfully saved to database with ID: 63","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.708Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2A126822838B86165987_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.709Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2A126822838B86165987_119688491208786@lid successfully saved to database with ID: 64","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.715Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2A27BE74C10041569837_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.716Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2A27BE74C10041569837_119688491208786@lid successfully saved to database with ID: 65","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.722Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0CF791717A876C752F5_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.723Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0CF791717A876C752F5_119688491208786@lid successfully saved to database with ID: 66","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.728Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0530D9EF12954C3103A_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.729Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0530D9EF12954C3103A_119688491208786@lid successfully saved to database with ID: 67","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.733Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB02A9F8DDDBCC3C749A1_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.734Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB02A9F8DDDBCC3C749A1_119688491208786@lid successfully saved to database with ID: 68","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.739Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB054707C79E5F479891D_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.740Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB054707C79E5F479891D_119688491208786@lid successfully saved to database with ID: 69","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.745Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0E627678288A39847CC_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.746Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0E627678288A39847CC_119688491208786@lid successfully saved to database with ID: 70","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.751Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB05804F2918EFB388DED_268555882877107@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.752Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB05804F2918EFB388DED_268555882877107@lid successfully saved to database with ID: 71","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.757Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB04CB92733FE195F0EFB_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.758Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB04CB92733FE195F0EFB_119688491208786@lid successfully saved to database with ID: 72","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.763Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0AFCAA059858F4EBEC4_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.764Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0AFCAA059858F4EBEC4_119688491208786@lid successfully saved to database with ID: 73","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.769Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB044EB52373ABBACCE99_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.771Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB044EB52373ABBACCE99_119688491208786@lid successfully saved to database with ID: 74","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.778Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB04A3E0FB48670B7C4B4_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.780Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB04A3E0FB48670B7C4B4_119688491208786@lid successfully saved to database with ID: 75","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.788Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB03E68598F4479EA7C95_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.790Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB03E68598F4479EA7C95_119688491208786@lid successfully saved to database with ID: 76","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.796Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0D2792BA98BF2DA5F6F_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.797Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0D2792BA98BF2DA5F6F_119688491208786@lid successfully saved to database with ID: 77","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.803Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0FB368C284A93A67851_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.803Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0FB368C284A93A67851_119688491208786@lid successfully saved to database with ID: 78","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.809Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB06ED0A5185085D80767_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.810Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB06ED0A5185085D80767_119688491208786@lid successfully saved to database with ID: 79","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.815Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB09AF98B33816487F091_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.816Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB09AF98B33816487F091_119688491208786@lid successfully saved to database with ID: 80","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.822Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_ACBACD6692FF0491200863C87C958C53_161950482858117@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.823Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_ACBACD6692FF0491200863C87C958C53_161950482858117@lid successfully saved to database with ID: 81","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.829Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0CA95EE24A3959F01FC_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.830Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0CA95EE24A3959F01FC_119688491208786@lid successfully saved to database with ID: 82","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.839Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0489C3CF9A07A7F1EA3_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.840Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0489C3CF9A07A7F1EA3_119688491208786@lid successfully saved to database with ID: 83","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.846Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB09F9A298BC98F165658_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.847Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB09F9A298BC98F165658_119688491208786@lid successfully saved to database with ID: 84","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.853Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2AAB3D0A72E86E309D73_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.854Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2AAB3D0A72E86E309D73_119688491208786@lid successfully saved to database with ID: 85","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.860Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2604986319_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.861Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2604986319_6285177290044@c.us successfully saved to database with ID: 86","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.866Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB056422CA93B4DFF1AF3_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.867Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB056422CA93B4DFF1AF3_119688491208786@lid successfully saved to database with ID: 87","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.874Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0FA13209B101C9C4973_178696560353452@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.875Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0FA13209B101C9C4973_178696560353452@lid successfully saved to database with ID: 88","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.880Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB03FF26DE14ED02ADDE4_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.881Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB03FF26DE14ED02ADDE4_119688491208786@lid successfully saved to database with ID: 89","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.885Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0D0987ADB00FE888AB7_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.886Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0D0987ADB00FE888AB7_119688491208786@lid successfully saved to database with ID: 90","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.893Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0A956ED176A0B4CF58C_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.894Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0A956ED176A0B4CF58C_119688491208786@lid successfully saved to database with ID: 91","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.900Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2A840A291EBF103C4DAB_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.901Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2A840A291EBF103C4DAB_119688491208786@lid successfully saved to database with ID: 92","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.906Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2A4E8734B569438E1A54_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.907Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2A4E8734B569438E1A54_119688491208786@lid successfully saved to database with ID: 93","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.912Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0E817D8C5B961CEC9BD_161950482858117@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.913Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0E817D8C5B961CEC9BD_161950482858117@lid successfully saved to database with ID: 94","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.918Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB08EE566F204A24BFDFF_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.919Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB08EE566F204A24BFDFF_119688491208786@lid successfully saved to database with ID: 95","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.924Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB014957E6C16427B7A to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.925Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB014957E6C16427B7A successfully saved to database with ID: 96","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.931Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0BA82575DEFBA82EEB4_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.933Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0BA82575DEFBA82EEB4_119688491208786@lid successfully saved to database with ID: 97","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.941Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3090524041766979636_8817685332187@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.944Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3090524041766979636_8817685332187@lid successfully saved to database with ID: 98","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.951Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB07DB40A90ED71717693_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.953Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB07DB40A90ED71717693_119688491208786@lid successfully saved to database with ID: 99","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.961Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB01AF7B9C7B332F16D30_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.962Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB01AF7B9C7B332F16D30_119688491208786@lid successfully saved to database with ID: 100","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.968Z"}
+{"level":"info","message":"Loading messages from chat: 255516311855224@lid (imran)","service":"dashboard-app","timestamp":"2025-12-29T09:06:37.968Z"}
+{"level":"info","message":"Fetched 100 messages from chat 255516311855224@lid","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.379Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0B6ED6AC391FEA5F1F0 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.380Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0B6ED6AC391FEA5F1F0 successfully saved to database with ID: 101","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.388Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB01D9BB973B8802A0CD6 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.389Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB01D9BB973B8802A0CD6 successfully saved to database with ID: 102","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.394Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0B6FF644D9CCD956ED6 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.396Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0B6FF644D9CCD956ED6 successfully saved to database with ID: 103","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.406Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0F4B332FF106498E6C5 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.407Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0F4B332FF106498E6C5 successfully saved to database with ID: 104","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.414Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0DC6D273E4A76567ADC to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.415Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0DC6D273E4A76567ADC successfully saved to database with ID: 105","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.426Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0BA54FE1A0DD19592C8 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.427Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0BA54FE1A0DD19592C8 successfully saved to database with ID: 106","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.438Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB003001ACACA6312352B to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.439Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB003001ACACA6312352B successfully saved to database with ID: 107","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.444Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0B67034B0A5FB703718 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.445Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0B67034B0A5FB703718 successfully saved to database with ID: 108","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.450Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB04F48D0CCB0D11E3F06 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.451Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB04F48D0CCB0D11E3F06 successfully saved to database with ID: 109","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.457Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0E2B6C86EB8E06054FD to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.458Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0E2B6C86EB8E06054FD successfully saved to database with ID: 110","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.463Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0F028A08C314C7ABB17 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.464Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0F028A08C314C7ABB17 successfully saved to database with ID: 111","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.469Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB08B1FEE23AB130E6666 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.470Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB08B1FEE23AB130E6666 successfully saved to database with ID: 112","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.475Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB027EBAA8243E973A03C to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.476Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB027EBAA8243E973A03C successfully saved to database with ID: 113","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.481Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB01982D38F98BA5B2F36 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.482Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB01982D38F98BA5B2F36 successfully saved to database with ID: 114","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.487Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB06111FE19D9C3677B5D to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.488Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB06111FE19D9C3677B5D successfully saved to database with ID: 115","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.493Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0F944DB2B089D86EC8A to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.494Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0F944DB2B089D86EC8A successfully saved to database with ID: 116","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.500Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0FC882E186E43951F69 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.500Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0FC882E186E43951F69 successfully saved to database with ID: 117","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.505Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB086065551DC59687837 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.506Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB086065551DC59687837 successfully saved to database with ID: 118","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.513Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0BD98200344C134385E to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.514Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0BD98200344C134385E successfully saved to database with ID: 119","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.519Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0100AF5C0E499EE578B to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.520Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0100AF5C0E499EE578B successfully saved to database with ID: 120","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.526Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB053C31CAC09D7648B29 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.526Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB053C31CAC09D7648B29 successfully saved to database with ID: 121","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.532Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0541006CE71A216DBA3 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.532Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0541006CE71A216DBA3 successfully saved to database with ID: 122","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.538Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0A97652D1F14AC74FEC to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.539Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0A97652D1F14AC74FEC successfully saved to database with ID: 123","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.546Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB03909E2291E2D2C65E3 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.547Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB03909E2291E2D2C65E3 successfully saved to database with ID: 124","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.552Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB097BA95E5D2DA1BF3FE to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.553Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB097BA95E5D2DA1BF3FE successfully saved to database with ID: 125","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.558Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0D905CF73A304DB1BA2 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.559Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0D905CF73A304DB1BA2 successfully saved to database with ID: 126","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.564Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB042D3B1DE745B14759D to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.565Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB042D3B1DE745B14759D successfully saved to database with ID: 127","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.571Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0040F2AFD1CD77DD084 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.572Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0040F2AFD1CD77DD084 successfully saved to database with ID: 128","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.577Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0D1DE14C8BDCDD84C79 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.578Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0D1DE14C8BDCDD84C79 successfully saved to database with ID: 129","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.583Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB04499D4234321F0A477 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.584Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB04499D4234321F0A477 successfully saved to database with ID: 130","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.588Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0FAF50E349B9239CBA3 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.589Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0FAF50E349B9239CBA3 successfully saved to database with ID: 131","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.594Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0880D3B93D67E50B472 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.595Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0880D3B93D67E50B472 successfully saved to database with ID: 132","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.600Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0CA18BB0ECE710D6EDB to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.601Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0CA18BB0ECE710D6EDB successfully saved to database with ID: 133","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.606Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0C0F298F1A687828CA6 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.607Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0C0F298F1A687828CA6 successfully saved to database with ID: 134","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.615Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0EA0C64A963DDA705BB to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.615Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0EA0C64A963DDA705BB successfully saved to database with ID: 135","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.620Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB07D829EE7C207C990D9 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.621Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB07D829EE7C207C990D9 successfully saved to database with ID: 136","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.628Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB02468D594357F158E2E to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.631Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB02468D594357F158E2E successfully saved to database with ID: 137","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.638Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB06B9570E5B1C9E70C01 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.640Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB06B9570E5B1C9E70C01 successfully saved to database with ID: 138","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.648Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0BE33E731BE076E6917 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.650Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0BE33E731BE076E6917 successfully saved to database with ID: 139","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.662Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB011C567EDFC31773131 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.663Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB011C567EDFC31773131 successfully saved to database with ID: 140","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.671Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB03CE692DAB8995134EF to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.672Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB03CE692DAB8995134EF successfully saved to database with ID: 141","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.678Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB03A5EC627A1EA67AE8B to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.679Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB03A5EC627A1EA67AE8B successfully saved to database with ID: 142","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.689Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0E3675E7662E4D9612D to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.690Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0E3675E7662E4D9612D successfully saved to database with ID: 143","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.697Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB022BB39596501624814 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.698Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB022BB39596501624814 successfully saved to database with ID: 144","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.704Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0F2CB9164441D89BE9E to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.705Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0F2CB9164441D89BE9E successfully saved to database with ID: 145","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.712Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB01752A110D1B9F1B8EC to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.713Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB01752A110D1B9F1B8EC successfully saved to database with ID: 146","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.721Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB015D1705C9C3D791662 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.722Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB015D1705C9C3D791662 successfully saved to database with ID: 147","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.728Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB01C3660C37E46C4BE6A to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.729Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB01C3660C37E46C4BE6A successfully saved to database with ID: 148","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.734Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0062ABBAC726AB62DF4 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.735Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0062ABBAC726AB62DF4 successfully saved to database with ID: 149","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.740Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0A6A4549AE58DCE8228 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.741Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0A6A4549AE58DCE8228 successfully saved to database with ID: 150","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.747Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0B54CCF557D0C1A1737 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.747Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0B54CCF557D0C1A1737 successfully saved to database with ID: 151","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.754Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0458A8F08045D3BC55A to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.755Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0458A8F08045D3BC55A successfully saved to database with ID: 152","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.761Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0C46A74C4273948A245 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.762Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0C46A74C4273948A245 successfully saved to database with ID: 153","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.769Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB05954EBD25BB613C09D to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.770Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB05954EBD25BB613C09D successfully saved to database with ID: 154","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.777Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0EDBCEBF88B2EE89F18 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.778Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0EDBCEBF88B2EE89F18 successfully saved to database with ID: 155","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.787Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB01F5E2E9A01F9F9E967 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.788Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB01F5E2E9A01F9F9E967 successfully saved to database with ID: 156","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.796Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB00E36B4A088E8A45C99 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.798Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB00E36B4A088E8A45C99 successfully saved to database with ID: 157","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.809Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0D45B03C4D1DAB4B994 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.810Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0D45B03C4D1DAB4B994 successfully saved to database with ID: 158","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.824Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB06E994BBF62407696D1 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.826Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB06E994BBF62407696D1 successfully saved to database with ID: 159","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.833Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0679CEC864DCE350F72 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.834Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0679CEC864DCE350F72 successfully saved to database with ID: 160","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.839Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB092B140EC9A3B0D2C63 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.841Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB092B140EC9A3B0D2C63 successfully saved to database with ID: 161","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.847Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0D4DD739872ECC4CEF1 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.847Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0D4DD739872ECC4CEF1 successfully saved to database with ID: 162","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.852Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0DEA16303E3EC1048F1 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.854Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0DEA16303E3EC1048F1 successfully saved to database with ID: 163","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.859Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0E6A92A680A923EFF6B to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.861Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0E6A92A680A923EFF6B successfully saved to database with ID: 164","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.867Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_3EB0C52C028BB7868A4D79 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.868Z"}
+{"level":"info","message":"Message false_255516311855224@lid_3EB0C52C028BB7868A4D79 successfully saved to database with ID: 165","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.873Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_3EB0ACAE259627EE7B3323 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.874Z"}
+{"level":"info","message":"Message false_255516311855224@lid_3EB0ACAE259627EE7B3323 successfully saved to database with ID: 166","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.879Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB045870CF49559A9FED4 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.880Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB045870CF49559A9FED4 successfully saved to database with ID: 167","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.885Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0786EC7EB9AE8B0A166 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.886Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0786EC7EB9AE8B0A166 successfully saved to database with ID: 168","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.891Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB01E082105F72281C2DC to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.892Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB01E082105F72281C2DC successfully saved to database with ID: 169","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.897Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0E2C002649FAB8FD406 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.898Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0E2C002649FAB8FD406 successfully saved to database with ID: 170","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.903Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0DAA1526B0475078BA3 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.904Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0DAA1526B0475078BA3 successfully saved to database with ID: 171","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.909Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_3EB09DA7E8572C195B7C58 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.910Z"}
+{"level":"info","message":"Message false_255516311855224@lid_3EB09DA7E8572C195B7C58 successfully saved to database with ID: 172","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.915Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_3EB0AE1D63427C0E4C4084 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.916Z"}
+{"level":"info","message":"Message false_255516311855224@lid_3EB0AE1D63427C0E4C4084 successfully saved to database with ID: 173","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.922Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0E2F5C307871ACD14E8 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.923Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0E2F5C307871ACD14E8 successfully saved to database with ID: 174","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.929Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB06370E62F23C83C1786 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.930Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB06370E62F23C83C1786 successfully saved to database with ID: 175","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.935Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0D186B879EB6F3DE600 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.936Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0D186B879EB6F3DE600 successfully saved to database with ID: 176","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.942Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB035739F59FDD4E74A1D to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.943Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB035739F59FDD4E74A1D successfully saved to database with ID: 177","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.948Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB02C3201E6A7226D11F7 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.949Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB02C3201E6A7226D11F7 successfully saved to database with ID: 178","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.954Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0E4609AC416DF240737 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.955Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0E4609AC416DF240737 successfully saved to database with ID: 179","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.961Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0CF69E586148149B84A to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.962Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0CF69E586148149B84A successfully saved to database with ID: 180","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.967Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB074FAC084AB71312CD4 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.968Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB074FAC084AB71312CD4 successfully saved to database with ID: 181","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.973Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0B397575562E82EC6C2 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.974Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0B397575562E82EC6C2 successfully saved to database with ID: 182","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.979Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB06389B0EE10C935446D to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.980Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB06389B0EE10C935446D successfully saved to database with ID: 183","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.985Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0954CD2982CE2ADAA21 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.986Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0954CD2982CE2ADAA21 successfully saved to database with ID: 184","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.992Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0ED9B562AA371FE565C to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.993Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0ED9B562AA371FE565C successfully saved to database with ID: 185","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.998Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB040C69AAC0664D92624 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:38.999Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB040C69AAC0664D92624 successfully saved to database with ID: 186","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.004Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0503BE09698622D17FD to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.005Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0503BE09698622D17FD successfully saved to database with ID: 187","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.011Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_AC54B6A22B6D59EBCAC095F361FBA898 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.012Z"}
+{"level":"info","message":"Message true_255516311855224@lid_AC54B6A22B6D59EBCAC095F361FBA898 successfully saved to database with ID: 188","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.017Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_ACB7C574EBF5AC3620E8B6FDAF925524 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.018Z"}
+{"level":"info","message":"Message false_255516311855224@lid_ACB7C574EBF5AC3620E8B6FDAF925524 successfully saved to database with ID: 189","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.023Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_AC80CC777FD93DABC8F45A91D57EAC47 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.025Z"}
+{"level":"info","message":"Message false_255516311855224@lid_AC80CC777FD93DABC8F45A91D57EAC47 successfully saved to database with ID: 190","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.031Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_ACE2AB44BC813AF072FCCAAA9FD2D8FD to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.032Z"}
+{"level":"info","message":"Message false_255516311855224@lid_ACE2AB44BC813AF072FCCAAA9FD2D8FD successfully saved to database with ID: 191","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.037Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_ACF63DB8E6D1229C391F920C705A18EA to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.037Z"}
+{"level":"info","message":"Message false_255516311855224@lid_ACF63DB8E6D1229C391F920C705A18EA successfully saved to database with ID: 192","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.043Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_AC5B23E007290D335EED32448CAF1C7E to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.044Z"}
+{"level":"info","message":"Message true_255516311855224@lid_AC5B23E007290D335EED32448CAF1C7E successfully saved to database with ID: 193","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.053Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_AC7699A1FADCCF03F611C63A594DE019 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.055Z"}
+{"level":"info","message":"Message false_255516311855224@lid_AC7699A1FADCCF03F611C63A594DE019 successfully saved to database with ID: 194","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.062Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_ACAD958B5563A331417536FF80D192C1 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.064Z"}
+{"level":"info","message":"Message false_255516311855224@lid_ACAD958B5563A331417536FF80D192C1 successfully saved to database with ID: 195","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.071Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_AC375829455C0D8BE5691C3E80B45688 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.074Z"}
+{"level":"info","message":"Message false_255516311855224@lid_AC375829455C0D8BE5691C3E80B45688 successfully saved to database with ID: 196","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.081Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_AC90FD4FFF8FC3BA34DC140435B75C83 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.082Z"}
+{"level":"info","message":"Message false_255516311855224@lid_AC90FD4FFF8FC3BA34DC140435B75C83 successfully saved to database with ID: 197","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.088Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_AC544E782511BB9E921FE4C605C91D56 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.089Z"}
+{"level":"info","message":"Message false_255516311855224@lid_AC544E782511BB9E921FE4C605C91D56 successfully saved to database with ID: 198","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.095Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_3EB0D486E1ADAB246C872F to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.097Z"}
+{"level":"info","message":"Message false_255516311855224@lid_3EB0D486E1ADAB246C872F successfully saved to database with ID: 199","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.102Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_3EB00D9009BEC69CE3A7B4 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.104Z"}
+{"level":"info","message":"Message false_255516311855224@lid_3EB00D9009BEC69CE3A7B4 successfully saved to database with ID: 200","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.109Z"}
+{"level":"info","message":"Loading messages from chat: 277137344962784@lid (Ahmad Tukang)","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.110Z"}
+{"level":"info","message":"Fetched 3 messages from chat 277137344962784@lid","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.137Z"}
+{"level":"info","message":"Saving new message true_277137344962784@lid_AC97708B97A564D85BD418F77C805F2E to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.139Z"}
+{"level":"info","message":"Message true_277137344962784@lid_AC97708B97A564D85BD418F77C805F2E successfully saved to database with ID: 201","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.144Z"}
+{"level":"info","message":"Saving new message true_277137344962784@lid_AC87708D4EB75A6115731F97790FBDD9 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.145Z"}
+{"level":"info","message":"Message true_277137344962784@lid_AC87708D4EB75A6115731F97790FBDD9 successfully saved to database with ID: 202","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.153Z"}
+{"level":"info","message":"Saving new message true_277137344962784@lid_ACA2B8F57D390750F998626B80A0C9C4 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.154Z"}
+{"level":"info","message":"Message true_277137344962784@lid_ACA2B8F57D390750F998626B80A0C9C4 successfully saved to database with ID: 203","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.160Z"}
+{"level":"info","message":"Loading messages from chat: 10845530681372@lid (+62 851-7729-0044)","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.160Z"}
+{"level":"info","message":"Fetched 3 messages from chat 10845530681372@lid","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.177Z"}
+{"level":"info","message":"Saving new message true_10845530681372@lid_ACFD3B8A0A017A31F37AEB6FF7CA17F7_out to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.177Z"}
+{"level":"info","message":"Message true_10845530681372@lid_ACFD3B8A0A017A31F37AEB6FF7CA17F7_out successfully saved to database with ID: 204","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.183Z"}
+{"level":"info","message":"Saving new message true_10845530681372@lid_3EB0C95029CC8DCEBEF871_out to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.184Z"}
+{"level":"info","message":"Message true_10845530681372@lid_3EB0C95029CC8DCEBEF871_out successfully saved to database with ID: 205","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.189Z"}
+{"level":"info","message":"Saving new message true_10845530681372@lid_ACF66A49A78571783E99C9C2A34A5723_out to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.190Z"}
+{"level":"info","message":"Message true_10845530681372@lid_ACF66A49A78571783E99C9C2A34A5723_out successfully saved to database with ID: 206","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.195Z"}
+{"level":"info","message":"Loading messages from chat: 200558380101759@lid (+62 851-9943-4344)","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.195Z"}
+{"level":"info","message":"Fetched 5 messages from chat 200558380101759@lid","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.219Z"}
+{"level":"info","message":"Saving new message true_200558380101759@lid_AC469561F1489FD90A85954CEB6933A7 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.220Z"}
+{"level":"info","message":"Message true_200558380101759@lid_AC469561F1489FD90A85954CEB6933A7 successfully saved to database with ID: 207","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.225Z"}
+{"level":"info","message":"Saving new message true_200558380101759@lid_3EB0313528CC1B51EAD9FE to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.226Z"}
+{"level":"info","message":"Message true_200558380101759@lid_3EB0313528CC1B51EAD9FE successfully saved to database with ID: 208","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.231Z"}
+{"level":"info","message":"Saving new message false_200558380101759@lid_3EB0CE76A3A78DAD32814B to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.232Z"}
+{"level":"info","message":"Message false_200558380101759@lid_3EB0CE76A3A78DAD32814B successfully saved to database with ID: 209","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.236Z"}
+{"level":"info","message":"Saving new message false_200558380101759@lid_3EB09E7CB93C2CABD724DC to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.237Z"}
+{"level":"info","message":"Message false_200558380101759@lid_3EB09E7CB93C2CABD724DC successfully saved to database with ID: 210","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.243Z"}
+{"level":"info","message":"Saving new message false_200558380101759@lid_3EB07B2F0C3A694C20FA6A to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.244Z"}
+{"level":"info","message":"Message false_200558380101759@lid_3EB07B2F0C3A694C20FA6A successfully saved to database with ID: 211","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.248Z"}
+{"level":"info","message":"Loading messages from chat: 105218612158556@lid (+62 811-9007-4986)","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.248Z"}
+{"level":"info","message":"Fetched 3 messages from chat 105218612158556@lid","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.263Z"}
+{"level":"info","message":"Saving new message true_105218612158556@lid_AC4D4FAE7193997837C032BF8579976C to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.263Z"}
+{"level":"info","message":"Message true_105218612158556@lid_AC4D4FAE7193997837C032BF8579976C successfully saved to database with ID: 212","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.269Z"}
+{"level":"info","message":"Saving new message false_105218612158556@lid_504F0AEA2234182911 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.270Z"}
+{"level":"info","message":"Message false_105218612158556@lid_504F0AEA2234182911 successfully saved to database with ID: 213","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.276Z"}
+{"level":"info","message":"Saving new message false_105218612158556@lid_B5495EE15DB830CE77 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.277Z"}
+{"level":"info","message":"Message false_105218612158556@lid_B5495EE15DB830CE77 successfully saved to database with ID: 214","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.282Z"}
+{"level":"info","message":"Loading messages from chat: 36090878648473@lid (WhatsApp Support)","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.282Z"}
+{"level":"info","message":"Fetched 5 messages from chat 36090878648473@lid","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.317Z"}
+{"level":"info","message":"Saving new message false_36090878648473@lid_B1EE8A5A71D9076352 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.318Z"}
+{"level":"info","message":"Message false_36090878648473@lid_B1EE8A5A71D9076352 successfully saved to database with ID: 215","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.323Z"}
+{"level":"info","message":"Saving new message true_36090878648473@lid_AC67C72E0D7C081915EC8A8339724D2E to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.324Z"}
+{"level":"info","message":"Message true_36090878648473@lid_AC67C72E0D7C081915EC8A8339724D2E successfully saved to database with ID: 216","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.328Z"}
+{"level":"info","message":"Saving new message false_36090878648473@lid_4CA8EDC08F61F1B8E2 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.329Z"}
+{"level":"info","message":"Message false_36090878648473@lid_4CA8EDC08F61F1B8E2 successfully saved to database with ID: 217","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.334Z"}
+{"level":"info","message":"Saving new message false_36090878648473@lid_14014A33C5A9653EB5 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.335Z"}
+{"level":"info","message":"Message false_36090878648473@lid_14014A33C5A9653EB5 successfully saved to database with ID: 218","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.339Z"}
+{"level":"info","message":"Saving new message false_36090878648473@lid_75C0BCC2F2FD84E6F9 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.340Z"}
+{"level":"info","message":"Message false_36090878648473@lid_75C0BCC2F2FD84E6F9 successfully saved to database with ID: 219","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.346Z"}
+{"level":"info","message":"Successfully loaded 219 messages from WhatsApp (processed: 219, saved: 219)","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.346Z"}
+{"level":"info","message":"Completed loading 219 messages from WhatsApp history","service":"dashboard-app","timestamp":"2025-12-29T09:06:39.346Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T09:08:02.894Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-29T09:08:02.896Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:08:22.275Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:08:22.376Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:08:43.679Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:08:43.773Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T09:08:47.666Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-29T09:08:47.667Z"}
+{"level":"info","message":"Stopping WhatsApp client","service":"dashboard-app","timestamp":"2025-12-29T09:08:50.372Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T09:08:53.904Z"}
+{"level":"info","message":"WhatsApp not connected, starting initialization","service":"dashboard-app","timestamp":"2025-12-29T09:08:53.905Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-29T09:08:59.244Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T09:09:13.445Z"}
+{"level":"info","message":"WhatsApp already connected","service":"dashboard-app","timestamp":"2025-12-29T09:09:13.446Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:09:15.467Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:09:15.555Z"}
+{"level":"info","message":"Server is running on port 4000","service":"dashboard-app","timestamp":"2025-12-29T09:09:35.088Z"}
+{"level":"info","message":"Connected to SQLite database.","service":"dashboard-app","timestamp":"2025-12-29T09:09:35.093Z"}
+{"level":"info","message":"Logs table ready.","service":"dashboard-app","timestamp":"2025-12-29T09:09:35.097Z"}
+{"level":"info","message":"Messages table ready.","service":"dashboard-app","timestamp":"2025-12-29T09:09:35.098Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:09:37.225Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:09:38.378Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:09:38.456Z"}
+{"level":"info","message":"Checking session and starting if needed","service":"dashboard-app","timestamp":"2025-12-29T09:09:41.887Z"}
+{"level":"info","message":"WhatsApp not connected, starting initialization","service":"dashboard-app","timestamp":"2025-12-29T09:09:41.888Z"}
+{"level":"info","message":"WhatsApp client is ready","service":"dashboard-app","timestamp":"2025-12-29T09:09:46.613Z"}
+{"level":"info","message":"Setting up message handlers...","service":"dashboard-app","timestamp":"2025-12-29T09:09:46.615Z"}
+{"level":"info","message":"Message handlers set up successfully","service":"dashboard-app","timestamp":"2025-12-29T09:09:46.615Z"}
+{"level":"info","message":"WhatsApp ready - initiating message history load...","service":"dashboard-app","timestamp":"2025-12-29T09:09:49.617Z"}
+{"level":"info","message":"Loading messages from WhatsApp, limit: 100","service":"dashboard-app","timestamp":"2025-12-29T09:09:49.619Z"}
+{"level":"info","message":"Loading messages from all chats","service":"dashboard-app","timestamp":"2025-12-29T09:09:49.620Z"}
+{"level":"info","message":"Loading messages from chat: 120363420802971186@g.us (Loker Pasar Modal (5))","service":"dashboard-app","timestamp":"2025-12-29T09:09:49.688Z"}
+{"level":"info","message":"Fetched 100 messages from chat 120363420802971186@g.us","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.623Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_AC572BB3696B32A6C04F52EC6DED301E_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.626Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_AC572BB3696B32A6C04F52EC6DED301E_6285177290044@c.us successfully saved to database with ID: 1","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.635Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1521448058_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.637Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1521448058_6285177290044@c.us successfully saved to database with ID: 2","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.643Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0D505B9D38001A91537_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.645Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0D505B9D38001A91537_119688491208786@lid successfully saved to database with ID: 3","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.651Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB05AD89BC4BF6A760D75_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.652Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB05AD89BC4BF6A760D75_119688491208786@lid successfully saved to database with ID: 4","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.657Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1014951222_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.658Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1014951222_6285177290044@c.us successfully saved to database with ID: 5","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.664Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_AC72D23D3DB88F5487363DD5CF8F1B29_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.665Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_AC72D23D3DB88F5487363DD5CF8F1B29_6285177290044@c.us successfully saved to database with ID: 6","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.670Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_3855453201_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.671Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_3855453201_6285177290044@c.us successfully saved to database with ID: 7","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.675Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_AC441B3194C56C73DFD48101220A74F2_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.676Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_AC441B3194C56C73DFD48101220A74F2_6285177290044@c.us successfully saved to database with ID: 8","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.681Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1772556366_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.682Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1772556366_6285177290044@c.us successfully saved to database with ID: 9","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.687Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB00AC85F72DE2C4A0B0F_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.688Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB00AC85F72DE2C4A0B0F_119688491208786@lid successfully saved to database with ID: 10","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.693Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3A30533986D921D33285_2079418495090@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.694Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3A30533986D921D33285_2079418495090@lid successfully saved to database with ID: 11","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.699Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1481288522_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.700Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1481288522_6285177290044@c.us successfully saved to database with ID: 12","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.705Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1780960657_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.708Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1780960657_6285177290044@c.us successfully saved to database with ID: 13","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.712Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2633418872_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.714Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2633418872_6285177290044@c.us successfully saved to database with ID: 14","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.718Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1205374290_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.719Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1205374290_6285177290044@c.us successfully saved to database with ID: 15","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.724Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_598590425_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.727Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_598590425_6285177290044@c.us successfully saved to database with ID: 16","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.732Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0FB52D045A3E88F7027_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.733Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0FB52D045A3E88F7027_119688491208786@lid successfully saved to database with ID: 17","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.739Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0086A33FC2D1D2F55CE_161950482858117@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.740Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0086A33FC2D1D2F55CE_161950482858117@lid successfully saved to database with ID: 18","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.745Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB067E9A335CE7D58F71B_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.747Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB067E9A335CE7D58F71B_119688491208786@lid successfully saved to database with ID: 19","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.752Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_903665268_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.753Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_903665268_6285177290044@c.us successfully saved to database with ID: 20","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.759Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2716611934_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.759Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2716611934_6285177290044@c.us successfully saved to database with ID: 21","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.764Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0F88D17D1FD40327129_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.765Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0F88D17D1FD40327129_119688491208786@lid successfully saved to database with ID: 22","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.770Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0812EC1480264A040CF_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.771Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0812EC1480264A040CF_119688491208786@lid successfully saved to database with ID: 23","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.776Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_237117729_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.777Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_237117729_6285177290044@c.us successfully saved to database with ID: 24","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.782Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_3944451387_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.783Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_3944451387_6285177290044@c.us successfully saved to database with ID: 25","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.789Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_AC749C82D7794166F889B0DAE733B2D6_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.790Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_AC749C82D7794166F889B0DAE733B2D6_6285177290044@c.us successfully saved to database with ID: 26","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.794Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2577075585_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.795Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2577075585_6285177290044@c.us successfully saved to database with ID: 27","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.800Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_AC32BE44C2CBF76D15C2EBB5DB74F98C_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.801Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_AC32BE44C2CBF76D15C2EBB5DB74F98C_6285177290044@c.us successfully saved to database with ID: 28","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.806Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1170279082_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.807Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1170279082_6285177290044@c.us successfully saved to database with ID: 29","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.815Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB054CB084C9E08221B02_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.816Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB054CB084C9E08221B02_119688491208786@lid successfully saved to database with ID: 30","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.822Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_264144007_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.823Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_264144007_6285177290044@c.us successfully saved to database with ID: 31","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.830Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2501962259_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.832Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2501962259_6285177290044@c.us successfully saved to database with ID: 32","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.838Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_ACE232BF8762C05D4B7AE654AC6C3C7F_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.840Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_ACE232BF8762C05D4B7AE654AC6C3C7F_6285177290044@c.us successfully saved to database with ID: 33","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.845Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1431517106_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.846Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1431517106_6285177290044@c.us successfully saved to database with ID: 34","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.852Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_AC0BB80A5EB1BD5F9706B37EF441C578_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.853Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_AC0BB80A5EB1BD5F9706B37EF441C578_6285177290044@c.us successfully saved to database with ID: 35","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.858Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1861741529_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.859Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1861741529_6285177290044@c.us successfully saved to database with ID: 36","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.864Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2986904428_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.865Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2986904428_6285177290044@c.us successfully saved to database with ID: 37","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.871Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0C515422AA3FD42629D_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.872Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0C515422AA3FD42629D_119688491208786@lid successfully saved to database with ID: 38","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.879Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB053BFC7460E2E3B223F_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.880Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB053BFC7460E2E3B223F_119688491208786@lid successfully saved to database with ID: 39","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.887Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB02EF2B898F568566E35_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.888Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB02EF2B898F568566E35_119688491208786@lid successfully saved to database with ID: 40","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.893Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB007A7FD102C75114AAB_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.894Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB007A7FD102C75114AAB_119688491208786@lid successfully saved to database with ID: 41","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.901Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0B1E1E02C2DB77D1590_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.902Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0B1E1E02C2DB77D1590_119688491208786@lid successfully saved to database with ID: 42","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.908Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB025906B9C3744173843_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.909Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB025906B9C3744173843_119688491208786@lid successfully saved to database with ID: 43","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.914Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_3406010081_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.915Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_3406010081_6285177290044@c.us successfully saved to database with ID: 44","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.921Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_552879988_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.922Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_552879988_6285177290044@c.us successfully saved to database with ID: 45","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.927Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB09AD2439ECE6E1B4A9E_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.928Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB09AD2439ECE6E1B4A9E_119688491208786@lid successfully saved to database with ID: 46","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.933Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0163EA9138889BBD426_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.935Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0163EA9138889BBD426_119688491208786@lid successfully saved to database with ID: 47","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.940Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0AEA301293A4989FDFC_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.941Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0AEA301293A4989FDFC_119688491208786@lid successfully saved to database with ID: 48","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.946Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0D99BE267D43E86A006_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.947Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0D99BE267D43E86A006_119688491208786@lid successfully saved to database with ID: 49","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.953Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2631637753_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.954Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2631637753_6285177290044@c.us successfully saved to database with ID: 50","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.959Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2A9185A696002310BAEE_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.960Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2A9185A696002310BAEE_119688491208786@lid successfully saved to database with ID: 51","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.966Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2AFA6AFA67D9AB6742D1_109246888808534@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.967Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2AFA6AFA67D9AB6742D1_109246888808534@lid successfully saved to database with ID: 52","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.974Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2ABCFA6AE74177CD70AE_109246888808534@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.975Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2ABCFA6AE74177CD70AE_109246888808534@lid successfully saved to database with ID: 53","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.983Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3A992D37F6B9F0374EA7_109246888808534@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.985Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3A992D37F6B9F0374EA7_109246888808534@lid successfully saved to database with ID: 54","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.994Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2155695126_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:50.996Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2155695126_6285177290044@c.us successfully saved to database with ID: 55","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.005Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0D3A3965B0178F10ED4_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.006Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0D3A3965B0178F10ED4_119688491208786@lid successfully saved to database with ID: 56","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.012Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0064C60DE0E954CD455_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.013Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0064C60DE0E954CD455_119688491208786@lid successfully saved to database with ID: 57","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.020Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB029C54AB3BF2204B27B_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.021Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB029C54AB3BF2204B27B_119688491208786@lid successfully saved to database with ID: 58","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.027Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB07C6E779C7E62C45CC5_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.028Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB07C6E779C7E62C45CC5_119688491208786@lid successfully saved to database with ID: 59","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.033Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0F912E70388D6483A46_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.034Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0F912E70388D6483A46_119688491208786@lid successfully saved to database with ID: 60","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.041Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_1075732478_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.042Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_1075732478_6285177290044@c.us successfully saved to database with ID: 61","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.048Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_AC923A4BDA4D0B8639142DEBE1DED02F_152273938329816@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.049Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_AC923A4BDA4D0B8639142DEBE1DED02F_152273938329816@lid successfully saved to database with ID: 62","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.054Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2AC8F16F65286B8E10A8_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.055Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2AC8F16F65286B8E10A8_119688491208786@lid successfully saved to database with ID: 63","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.060Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2A126822838B86165987_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.060Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2A126822838B86165987_119688491208786@lid successfully saved to database with ID: 64","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.065Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2A27BE74C10041569837_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.066Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2A27BE74C10041569837_119688491208786@lid successfully saved to database with ID: 65","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.071Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0CF791717A876C752F5_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.072Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0CF791717A876C752F5_119688491208786@lid successfully saved to database with ID: 66","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.079Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0530D9EF12954C3103A_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.080Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0530D9EF12954C3103A_119688491208786@lid successfully saved to database with ID: 67","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.085Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB02A9F8DDDBCC3C749A1_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.086Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB02A9F8DDDBCC3C749A1_119688491208786@lid successfully saved to database with ID: 68","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.092Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB054707C79E5F479891D_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.093Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB054707C79E5F479891D_119688491208786@lid successfully saved to database with ID: 69","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.099Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0E627678288A39847CC_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.100Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0E627678288A39847CC_119688491208786@lid successfully saved to database with ID: 70","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.106Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB05804F2918EFB388DED_268555882877107@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.107Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB05804F2918EFB388DED_268555882877107@lid successfully saved to database with ID: 71","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.112Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB04CB92733FE195F0EFB_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.114Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB04CB92733FE195F0EFB_119688491208786@lid successfully saved to database with ID: 72","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.119Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0AFCAA059858F4EBEC4_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.120Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0AFCAA059858F4EBEC4_119688491208786@lid successfully saved to database with ID: 73","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.126Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB044EB52373ABBACCE99_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.127Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB044EB52373ABBACCE99_119688491208786@lid successfully saved to database with ID: 74","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.133Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB04A3E0FB48670B7C4B4_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.134Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB04A3E0FB48670B7C4B4_119688491208786@lid successfully saved to database with ID: 75","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.142Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB03E68598F4479EA7C95_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.144Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB03E68598F4479EA7C95_119688491208786@lid successfully saved to database with ID: 76","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.153Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0D2792BA98BF2DA5F6F_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.156Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0D2792BA98BF2DA5F6F_119688491208786@lid successfully saved to database with ID: 77","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.164Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0FB368C284A93A67851_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.166Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0FB368C284A93A67851_119688491208786@lid successfully saved to database with ID: 78","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.174Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB06ED0A5185085D80767_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.176Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB06ED0A5185085D80767_119688491208786@lid successfully saved to database with ID: 79","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.182Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB09AF98B33816487F091_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.183Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB09AF98B33816487F091_119688491208786@lid successfully saved to database with ID: 80","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.193Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_ACBACD6692FF0491200863C87C958C53_161950482858117@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.194Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_ACBACD6692FF0491200863C87C958C53_161950482858117@lid successfully saved to database with ID: 81","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.203Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0CA95EE24A3959F01FC_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.204Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0CA95EE24A3959F01FC_119688491208786@lid successfully saved to database with ID: 82","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.209Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0489C3CF9A07A7F1EA3_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.210Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0489C3CF9A07A7F1EA3_119688491208786@lid successfully saved to database with ID: 83","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.215Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB09F9A298BC98F165658_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.216Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB09F9A298BC98F165658_119688491208786@lid successfully saved to database with ID: 84","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.222Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2AAB3D0A72E86E309D73_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.223Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2AAB3D0A72E86E309D73_119688491208786@lid successfully saved to database with ID: 85","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.227Z"}
+{"level":"info","message":"Saving new message true_120363420802971186@g.us_2604986319_6285177290044@c.us to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.228Z"}
+{"level":"info","message":"Message true_120363420802971186@g.us_2604986319_6285177290044@c.us successfully saved to database with ID: 86","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.233Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB056422CA93B4DFF1AF3_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.234Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB056422CA93B4DFF1AF3_119688491208786@lid successfully saved to database with ID: 87","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.240Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0FA13209B101C9C4973_178696560353452@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.241Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0FA13209B101C9C4973_178696560353452@lid successfully saved to database with ID: 88","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.246Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB03FF26DE14ED02ADDE4_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.247Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB03FF26DE14ED02ADDE4_119688491208786@lid successfully saved to database with ID: 89","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.253Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0D0987ADB00FE888AB7_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.254Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0D0987ADB00FE888AB7_119688491208786@lid successfully saved to database with ID: 90","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.259Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0A956ED176A0B4CF58C_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.260Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0A956ED176A0B4CF58C_119688491208786@lid successfully saved to database with ID: 91","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.266Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2A840A291EBF103C4DAB_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.267Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2A840A291EBF103C4DAB_119688491208786@lid successfully saved to database with ID: 92","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.272Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_2A4E8734B569438E1A54_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.273Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_2A4E8734B569438E1A54_119688491208786@lid successfully saved to database with ID: 93","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.278Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0E817D8C5B961CEC9BD_161950482858117@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.278Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0E817D8C5B961CEC9BD_161950482858117@lid successfully saved to database with ID: 94","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.284Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB08EE566F204A24BFDFF_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.285Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB08EE566F204A24BFDFF_119688491208786@lid successfully saved to database with ID: 95","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.290Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB014957E6C16427B7A to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.291Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB014957E6C16427B7A successfully saved to database with ID: 96","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.297Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB0BA82575DEFBA82EEB4_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.298Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB0BA82575DEFBA82EEB4_119688491208786@lid successfully saved to database with ID: 97","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.304Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3090524041766979636_8817685332187@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.304Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3090524041766979636_8817685332187@lid successfully saved to database with ID: 98","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.309Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB07DB40A90ED71717693_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.310Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB07DB40A90ED71717693_119688491208786@lid successfully saved to database with ID: 99","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.315Z"}
+{"level":"info","message":"Saving new message false_120363420802971186@g.us_3EB01AF7B9C7B332F16D30_119688491208786@lid to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.316Z"}
+{"level":"info","message":"Message false_120363420802971186@g.us_3EB01AF7B9C7B332F16D30_119688491208786@lid successfully saved to database with ID: 100","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.322Z"}
+{"level":"info","message":"Loading messages from chat: 255516311855224@lid (imran)","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.323Z"}
+{"level":"info","message":"Fetched 100 messages from chat 255516311855224@lid","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.722Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0B6ED6AC391FEA5F1F0 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.723Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0B6ED6AC391FEA5F1F0 successfully saved to database with ID: 101","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.736Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB01D9BB973B8802A0CD6 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.737Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB01D9BB973B8802A0CD6 successfully saved to database with ID: 102","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.742Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0B6FF644D9CCD956ED6 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.743Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0B6FF644D9CCD956ED6 successfully saved to database with ID: 103","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.751Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0F4B332FF106498E6C5 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.752Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0F4B332FF106498E6C5 successfully saved to database with ID: 104","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.759Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0DC6D273E4A76567ADC to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.760Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0DC6D273E4A76567ADC successfully saved to database with ID: 105","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.781Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0BA54FE1A0DD19592C8 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.782Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0BA54FE1A0DD19592C8 successfully saved to database with ID: 106","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.789Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB003001ACACA6312352B to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.790Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB003001ACACA6312352B successfully saved to database with ID: 107","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.795Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0B67034B0A5FB703718 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.796Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0B67034B0A5FB703718 successfully saved to database with ID: 108","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.804Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB04F48D0CCB0D11E3F06 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.805Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB04F48D0CCB0D11E3F06 successfully saved to database with ID: 109","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.810Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0E2B6C86EB8E06054FD to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.811Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0E2B6C86EB8E06054FD successfully saved to database with ID: 110","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.820Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0F028A08C314C7ABB17 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.822Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0F028A08C314C7ABB17 successfully saved to database with ID: 111","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.830Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB08B1FEE23AB130E6666 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.831Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB08B1FEE23AB130E6666 successfully saved to database with ID: 112","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.839Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB027EBAA8243E973A03C to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.840Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB027EBAA8243E973A03C successfully saved to database with ID: 113","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.850Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB01982D38F98BA5B2F36 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.851Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB01982D38F98BA5B2F36 successfully saved to database with ID: 114","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.858Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB06111FE19D9C3677B5D to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.859Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB06111FE19D9C3677B5D successfully saved to database with ID: 115","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.864Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0F944DB2B089D86EC8A to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.865Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0F944DB2B089D86EC8A successfully saved to database with ID: 116","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.870Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0FC882E186E43951F69 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.871Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0FC882E186E43951F69 successfully saved to database with ID: 117","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.876Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB086065551DC59687837 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.877Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB086065551DC59687837 successfully saved to database with ID: 118","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.883Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0BD98200344C134385E to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.884Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0BD98200344C134385E successfully saved to database with ID: 119","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.889Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0100AF5C0E499EE578B to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.890Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0100AF5C0E499EE578B successfully saved to database with ID: 120","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.904Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB053C31CAC09D7648B29 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.905Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB053C31CAC09D7648B29 successfully saved to database with ID: 121","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.912Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0541006CE71A216DBA3 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.912Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0541006CE71A216DBA3 successfully saved to database with ID: 122","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.918Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0A97652D1F14AC74FEC to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.919Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0A97652D1F14AC74FEC successfully saved to database with ID: 123","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.927Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB03909E2291E2D2C65E3 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.928Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB03909E2291E2D2C65E3 successfully saved to database with ID: 124","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.934Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB097BA95E5D2DA1BF3FE to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.935Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB097BA95E5D2DA1BF3FE successfully saved to database with ID: 125","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.940Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0D905CF73A304DB1BA2 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.941Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0D905CF73A304DB1BA2 successfully saved to database with ID: 126","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.947Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB042D3B1DE745B14759D to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.948Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB042D3B1DE745B14759D successfully saved to database with ID: 127","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.953Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0040F2AFD1CD77DD084 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.954Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0040F2AFD1CD77DD084 successfully saved to database with ID: 128","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.959Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0D1DE14C8BDCDD84C79 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.965Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0D1DE14C8BDCDD84C79 successfully saved to database with ID: 129","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.985Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB04499D4234321F0A477 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.986Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB04499D4234321F0A477 successfully saved to database with ID: 130","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.998Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0FAF50E349B9239CBA3 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:51.999Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0FAF50E349B9239CBA3 successfully saved to database with ID: 131","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.003Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0880D3B93D67E50B472 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.004Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0880D3B93D67E50B472 successfully saved to database with ID: 132","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.008Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0CA18BB0ECE710D6EDB to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.009Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0CA18BB0ECE710D6EDB successfully saved to database with ID: 133","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.014Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0C0F298F1A687828CA6 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.015Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0C0F298F1A687828CA6 successfully saved to database with ID: 134","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.021Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0EA0C64A963DDA705BB to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.022Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0EA0C64A963DDA705BB successfully saved to database with ID: 135","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.026Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB07D829EE7C207C990D9 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.027Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB07D829EE7C207C990D9 successfully saved to database with ID: 136","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.032Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB02468D594357F158E2E to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.033Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB02468D594357F158E2E successfully saved to database with ID: 137","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.038Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB06B9570E5B1C9E70C01 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.038Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB06B9570E5B1C9E70C01 successfully saved to database with ID: 138","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.043Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0BE33E731BE076E6917 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.044Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0BE33E731BE076E6917 successfully saved to database with ID: 139","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.049Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB011C567EDFC31773131 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.050Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB011C567EDFC31773131 successfully saved to database with ID: 140","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.058Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB03CE692DAB8995134EF to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.058Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB03CE692DAB8995134EF successfully saved to database with ID: 141","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.064Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB03A5EC627A1EA67AE8B to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.065Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB03A5EC627A1EA67AE8B successfully saved to database with ID: 142","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.070Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0E3675E7662E4D9612D to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.070Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0E3675E7662E4D9612D successfully saved to database with ID: 143","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.075Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB022BB39596501624814 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.076Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB022BB39596501624814 successfully saved to database with ID: 144","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.080Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0F2CB9164441D89BE9E to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.081Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0F2CB9164441D89BE9E successfully saved to database with ID: 145","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.086Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB01752A110D1B9F1B8EC to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.087Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB01752A110D1B9F1B8EC successfully saved to database with ID: 146","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.092Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB015D1705C9C3D791662 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.093Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB015D1705C9C3D791662 successfully saved to database with ID: 147","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.098Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB01C3660C37E46C4BE6A to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.099Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB01C3660C37E46C4BE6A successfully saved to database with ID: 148","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.107Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0062ABBAC726AB62DF4 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.109Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0062ABBAC726AB62DF4 successfully saved to database with ID: 149","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.116Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0A6A4549AE58DCE8228 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.118Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0A6A4549AE58DCE8228 successfully saved to database with ID: 150","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.127Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0B54CCF557D0C1A1737 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.130Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0B54CCF557D0C1A1737 successfully saved to database with ID: 151","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.137Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0458A8F08045D3BC55A to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.139Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0458A8F08045D3BC55A successfully saved to database with ID: 152","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.145Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0C46A74C4273948A245 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.146Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0C46A74C4273948A245 successfully saved to database with ID: 153","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.152Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB05954EBD25BB613C09D to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.153Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB05954EBD25BB613C09D successfully saved to database with ID: 154","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.158Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0EDBCEBF88B2EE89F18 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.159Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0EDBCEBF88B2EE89F18 successfully saved to database with ID: 155","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.164Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB01F5E2E9A01F9F9E967 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.164Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB01F5E2E9A01F9F9E967 successfully saved to database with ID: 156","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.169Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB00E36B4A088E8A45C99 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.170Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB00E36B4A088E8A45C99 successfully saved to database with ID: 157","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.175Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0D45B03C4D1DAB4B994 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.176Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0D45B03C4D1DAB4B994 successfully saved to database with ID: 158","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.181Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB06E994BBF62407696D1 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.182Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB06E994BBF62407696D1 successfully saved to database with ID: 159","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.188Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0679CEC864DCE350F72 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.189Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0679CEC864DCE350F72 successfully saved to database with ID: 160","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.197Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB092B140EC9A3B0D2C63 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.198Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB092B140EC9A3B0D2C63 successfully saved to database with ID: 161","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.206Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0D4DD739872ECC4CEF1 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.208Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0D4DD739872ECC4CEF1 successfully saved to database with ID: 162","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.219Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0DEA16303E3EC1048F1 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.221Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0DEA16303E3EC1048F1 successfully saved to database with ID: 163","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.234Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0E6A92A680A923EFF6B to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.235Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0E6A92A680A923EFF6B successfully saved to database with ID: 164","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.240Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_3EB0C52C028BB7868A4D79 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.241Z"}
+{"level":"info","message":"Message false_255516311855224@lid_3EB0C52C028BB7868A4D79 successfully saved to database with ID: 165","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.249Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_3EB0ACAE259627EE7B3323 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.250Z"}
+{"level":"info","message":"Message false_255516311855224@lid_3EB0ACAE259627EE7B3323 successfully saved to database with ID: 166","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.255Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB045870CF49559A9FED4 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.256Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB045870CF49559A9FED4 successfully saved to database with ID: 167","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.261Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0786EC7EB9AE8B0A166 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.261Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0786EC7EB9AE8B0A166 successfully saved to database with ID: 168","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.266Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB01E082105F72281C2DC to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.267Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB01E082105F72281C2DC successfully saved to database with ID: 169","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.273Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0E2C002649FAB8FD406 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.274Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0E2C002649FAB8FD406 successfully saved to database with ID: 170","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.279Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0DAA1526B0475078BA3 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.280Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0DAA1526B0475078BA3 successfully saved to database with ID: 171","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.284Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_3EB09DA7E8572C195B7C58 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.285Z"}
+{"level":"info","message":"Message false_255516311855224@lid_3EB09DA7E8572C195B7C58 successfully saved to database with ID: 172","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.290Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_3EB0AE1D63427C0E4C4084 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.291Z"}
+{"level":"info","message":"Message false_255516311855224@lid_3EB0AE1D63427C0E4C4084 successfully saved to database with ID: 173","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.295Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0E2F5C307871ACD14E8 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.296Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0E2F5C307871ACD14E8 successfully saved to database with ID: 174","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.302Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB06370E62F23C83C1786 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.302Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB06370E62F23C83C1786 successfully saved to database with ID: 175","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.307Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0D186B879EB6F3DE600 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.307Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0D186B879EB6F3DE600 successfully saved to database with ID: 176","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.312Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB035739F59FDD4E74A1D to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.313Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB035739F59FDD4E74A1D successfully saved to database with ID: 177","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.317Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB02C3201E6A7226D11F7 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.318Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB02C3201E6A7226D11F7 successfully saved to database with ID: 178","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.322Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0E4609AC416DF240737 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.323Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0E4609AC416DF240737 successfully saved to database with ID: 179","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.328Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0CF69E586148149B84A to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.329Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0CF69E586148149B84A successfully saved to database with ID: 180","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.333Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB074FAC084AB71312CD4 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.334Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB074FAC084AB71312CD4 successfully saved to database with ID: 181","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.338Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0B397575562E82EC6C2 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.339Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0B397575562E82EC6C2 successfully saved to database with ID: 182","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.344Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB06389B0EE10C935446D to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.344Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB06389B0EE10C935446D successfully saved to database with ID: 183","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.349Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0954CD2982CE2ADAA21 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.350Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0954CD2982CE2ADAA21 successfully saved to database with ID: 184","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.356Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0ED9B562AA371FE565C to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.356Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0ED9B562AA371FE565C successfully saved to database with ID: 185","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.361Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB040C69AAC0664D92624 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.362Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB040C69AAC0664D92624 successfully saved to database with ID: 186","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.367Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_3EB0503BE09698622D17FD to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.368Z"}
+{"level":"info","message":"Message true_255516311855224@lid_3EB0503BE09698622D17FD successfully saved to database with ID: 187","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.372Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_AC54B6A22B6D59EBCAC095F361FBA898 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.373Z"}
+{"level":"info","message":"Message true_255516311855224@lid_AC54B6A22B6D59EBCAC095F361FBA898 successfully saved to database with ID: 188","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.378Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_ACB7C574EBF5AC3620E8B6FDAF925524 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.379Z"}
+{"level":"info","message":"Message false_255516311855224@lid_ACB7C574EBF5AC3620E8B6FDAF925524 successfully saved to database with ID: 189","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.385Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_AC80CC777FD93DABC8F45A91D57EAC47 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.386Z"}
+{"level":"info","message":"Message false_255516311855224@lid_AC80CC777FD93DABC8F45A91D57EAC47 successfully saved to database with ID: 190","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.391Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_ACE2AB44BC813AF072FCCAAA9FD2D8FD to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.392Z"}
+{"level":"info","message":"Message false_255516311855224@lid_ACE2AB44BC813AF072FCCAAA9FD2D8FD successfully saved to database with ID: 191","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.397Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_ACF63DB8E6D1229C391F920C705A18EA to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.398Z"}
+{"level":"info","message":"Message false_255516311855224@lid_ACF63DB8E6D1229C391F920C705A18EA successfully saved to database with ID: 192","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.403Z"}
+{"level":"info","message":"Saving new message true_255516311855224@lid_AC5B23E007290D335EED32448CAF1C7E to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.403Z"}
+{"level":"info","message":"Message true_255516311855224@lid_AC5B23E007290D335EED32448CAF1C7E successfully saved to database with ID: 193","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.408Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_AC7699A1FADCCF03F611C63A594DE019 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.409Z"}
+{"level":"info","message":"Message false_255516311855224@lid_AC7699A1FADCCF03F611C63A594DE019 successfully saved to database with ID: 194","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.413Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_ACAD958B5563A331417536FF80D192C1 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.414Z"}
+{"level":"info","message":"Message false_255516311855224@lid_ACAD958B5563A331417536FF80D192C1 successfully saved to database with ID: 195","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.419Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_AC375829455C0D8BE5691C3E80B45688 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.420Z"}
+{"level":"info","message":"Message false_255516311855224@lid_AC375829455C0D8BE5691C3E80B45688 successfully saved to database with ID: 196","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.425Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_AC90FD4FFF8FC3BA34DC140435B75C83 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.425Z"}
+{"level":"info","message":"Message false_255516311855224@lid_AC90FD4FFF8FC3BA34DC140435B75C83 successfully saved to database with ID: 197","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.430Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_AC544E782511BB9E921FE4C605C91D56 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.431Z"}
+{"level":"info","message":"Message false_255516311855224@lid_AC544E782511BB9E921FE4C605C91D56 successfully saved to database with ID: 198","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.436Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_3EB0D486E1ADAB246C872F to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.437Z"}
+{"level":"info","message":"Message false_255516311855224@lid_3EB0D486E1ADAB246C872F successfully saved to database with ID: 199","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.442Z"}
+{"level":"info","message":"Saving new message false_255516311855224@lid_3EB00D9009BEC69CE3A7B4 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.443Z"}
+{"level":"info","message":"Message false_255516311855224@lid_3EB00D9009BEC69CE3A7B4 successfully saved to database with ID: 200","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.448Z"}
+{"level":"info","message":"Loading messages from chat: 277137344962784@lid (Ahmad Tukang)","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.448Z"}
+{"level":"info","message":"Fetched 3 messages from chat 277137344962784@lid","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.467Z"}
+{"level":"info","message":"Saving new message true_277137344962784@lid_AC97708B97A564D85BD418F77C805F2E to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.468Z"}
+{"level":"info","message":"Message true_277137344962784@lid_AC97708B97A564D85BD418F77C805F2E successfully saved to database with ID: 201","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.474Z"}
+{"level":"info","message":"Saving new message true_277137344962784@lid_AC87708D4EB75A6115731F97790FBDD9 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.475Z"}
+{"level":"info","message":"Message true_277137344962784@lid_AC87708D4EB75A6115731F97790FBDD9 successfully saved to database with ID: 202","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.480Z"}
+{"level":"info","message":"Saving new message true_277137344962784@lid_ACA2B8F57D390750F998626B80A0C9C4 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.481Z"}
+{"level":"info","message":"Message true_277137344962784@lid_ACA2B8F57D390750F998626B80A0C9C4 successfully saved to database with ID: 203","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.486Z"}
+{"level":"info","message":"Loading messages from chat: 10845530681372@lid (+62 851-7729-0044)","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.486Z"}
+{"level":"info","message":"Fetched 3 messages from chat 10845530681372@lid","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.502Z"}
+{"level":"info","message":"Saving new message true_10845530681372@lid_ACFD3B8A0A017A31F37AEB6FF7CA17F7_out to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.503Z"}
+{"level":"info","message":"Message true_10845530681372@lid_ACFD3B8A0A017A31F37AEB6FF7CA17F7_out successfully saved to database with ID: 204","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.518Z"}
+{"level":"info","message":"Saving new message true_10845530681372@lid_3EB0C95029CC8DCEBEF871_out to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.519Z"}
+{"level":"info","message":"Message true_10845530681372@lid_3EB0C95029CC8DCEBEF871_out successfully saved to database with ID: 205","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.524Z"}
+{"level":"info","message":"Saving new message true_10845530681372@lid_ACF66A49A78571783E99C9C2A34A5723_out to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.525Z"}
+{"level":"info","message":"Message true_10845530681372@lid_ACF66A49A78571783E99C9C2A34A5723_out successfully saved to database with ID: 206","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.530Z"}
+{"level":"info","message":"Loading messages from chat: 200558380101759@lid (+62 851-9943-4344)","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.530Z"}
+{"level":"info","message":"Fetched 5 messages from chat 200558380101759@lid","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.558Z"}
+{"level":"info","message":"Saving new message true_200558380101759@lid_AC469561F1489FD90A85954CEB6933A7 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.559Z"}
+{"level":"info","message":"Message true_200558380101759@lid_AC469561F1489FD90A85954CEB6933A7 successfully saved to database with ID: 207","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.564Z"}
+{"level":"info","message":"Saving new message true_200558380101759@lid_3EB0313528CC1B51EAD9FE to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.565Z"}
+{"level":"info","message":"Message true_200558380101759@lid_3EB0313528CC1B51EAD9FE successfully saved to database with ID: 208","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.570Z"}
+{"level":"info","message":"Saving new message false_200558380101759@lid_3EB0CE76A3A78DAD32814B to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.571Z"}
+{"level":"info","message":"Message false_200558380101759@lid_3EB0CE76A3A78DAD32814B successfully saved to database with ID: 209","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.576Z"}
+{"level":"info","message":"Saving new message false_200558380101759@lid_3EB09E7CB93C2CABD724DC to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.577Z"}
+{"level":"info","message":"Message false_200558380101759@lid_3EB09E7CB93C2CABD724DC successfully saved to database with ID: 210","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.582Z"}
+{"level":"info","message":"Saving new message false_200558380101759@lid_3EB07B2F0C3A694C20FA6A to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.583Z"}
+{"level":"info","message":"Message false_200558380101759@lid_3EB07B2F0C3A694C20FA6A successfully saved to database with ID: 211","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.589Z"}
+{"level":"info","message":"Loading messages from chat: 105218612158556@lid (+62 811-9007-4986)","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.589Z"}
+{"level":"info","message":"Fetched 3 messages from chat 105218612158556@lid","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.604Z"}
+{"level":"info","message":"Saving new message true_105218612158556@lid_AC4D4FAE7193997837C032BF8579976C to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.605Z"}
+{"level":"info","message":"Message true_105218612158556@lid_AC4D4FAE7193997837C032BF8579976C successfully saved to database with ID: 212","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.610Z"}
+{"level":"info","message":"Saving new message false_105218612158556@lid_504F0AEA2234182911 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.611Z"}
+{"level":"info","message":"Message false_105218612158556@lid_504F0AEA2234182911 successfully saved to database with ID: 213","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.616Z"}
+{"level":"info","message":"Saving new message false_105218612158556@lid_B5495EE15DB830CE77 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.617Z"}
+{"level":"info","message":"Message false_105218612158556@lid_B5495EE15DB830CE77 successfully saved to database with ID: 214","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.621Z"}
+{"level":"info","message":"Loading messages from chat: 36090878648473@lid (WhatsApp Support)","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.621Z"}
+{"level":"info","message":"Fetched 5 messages from chat 36090878648473@lid","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.653Z"}
+{"level":"info","message":"Saving new message false_36090878648473@lid_B1EE8A5A71D9076352 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.653Z"}
+{"level":"info","message":"Message false_36090878648473@lid_B1EE8A5A71D9076352 successfully saved to database with ID: 215","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.658Z"}
+{"level":"info","message":"Saving new message true_36090878648473@lid_AC67C72E0D7C081915EC8A8339724D2E to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.659Z"}
+{"level":"info","message":"Message true_36090878648473@lid_AC67C72E0D7C081915EC8A8339724D2E successfully saved to database with ID: 216","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.664Z"}
+{"level":"info","message":"Saving new message false_36090878648473@lid_4CA8EDC08F61F1B8E2 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.665Z"}
+{"level":"info","message":"Message false_36090878648473@lid_4CA8EDC08F61F1B8E2 successfully saved to database with ID: 217","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.670Z"}
+{"level":"info","message":"Saving new message false_36090878648473@lid_14014A33C5A9653EB5 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.671Z"}
+{"level":"info","message":"Message false_36090878648473@lid_14014A33C5A9653EB5 successfully saved to database with ID: 218","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.677Z"}
+{"level":"info","message":"Saving new message false_36090878648473@lid_75C0BCC2F2FD84E6F9 to database...","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.677Z"}
+{"level":"info","message":"Message false_36090878648473@lid_75C0BCC2F2FD84E6F9 successfully saved to database with ID: 219","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.682Z"}
+{"level":"info","message":"Successfully loaded 219 messages from WhatsApp (processed: 219, saved: 219)","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.682Z"}
+{"level":"info","message":"Completed loading 219 messages from WhatsApp history","service":"dashboard-app","timestamp":"2025-12-29T09:09:52.682Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:37:43.332Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:37:43.433Z"}
+{"level":"info","message":"Client disconnected from Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:45:07.621Z"}
+{"level":"info","message":"New client connected via Socket.IO","service":"dashboard-app","timestamp":"2025-12-29T09:45:07.734Z"}
