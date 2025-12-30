@@ -159,8 +159,65 @@ function setupMessageHandlers() {
   });
 
   // Event handler untuk pesan yang sedang diproses
-  whatsappClient.on('message_ack', (message, ack) => {
+  whatsappClient.on('message_ack', async (message, ack) => {
     logger.debug(`Message ack received: ${message.id._serialized}, ack: ${ack}`);
+
+    // Update status pesan di database berdasarkan ACK
+    try {
+      let updateFields = [];
+      let params = [];
+
+      switch(ack) {
+        case 1: // Message SENT
+          updateFields.push('is_sent = 1');
+          break;
+        case 2: // Message DELIVERED
+          updateFields.push('is_sent = 1', 'is_delivered = 1');
+          break;
+        case 3: // Message READ
+          updateFields.push('is_sent = 1', 'is_delivered = 1', 'is_read = 1');
+          break;
+      }
+
+      if (updateFields.length > 0) {
+        const updateQuery = `UPDATE messages SET ${updateFields.join(', ')}, updated_at = CURRENT_TIMESTAMP WHERE id_message = ?`;
+        params.push(message.id._serialized);
+
+        db.run(updateQuery, params, function(err) {
+          if (err) {
+            if (err.message.includes('has no column named')) {
+              logger.warn(`Table structure mismatch in message_ack: ${err.message}, attempting to update table...`);
+
+              // Tambahkan kolom-kolom yang hilang
+              addMissingColumns();
+
+              // Coba update dengan kolom dasar
+              let basicUpdateFields = [];
+              if (ack >= 1) basicUpdateFields.push('is_sent = 1'); // SENT
+              if (ack >= 2) basicUpdateFields.push('is_delivered = 1'); // DELIVERED
+              if (ack >= 3) basicUpdateFields.push('is_read = 1'); // READ
+
+              if (basicUpdateFields.length > 0) {
+                const basicUpdateQuery = `UPDATE messages SET ${basicUpdateFields.join(', ')} WHERE id_message = ?`;
+                db.run(basicUpdateQuery, [message.id._serialized], function(basicErr) {
+                  if (basicErr) {
+                    logger.error('Error updating message status (basic query):', basicErr.message);
+                  } else {
+                    logger.info(`Message ${message.id._serialized} status updated to ack: ${ack} (using basic query)`);
+                  }
+                });
+              }
+            } else {
+              logger.error('Error updating message status:', err.message);
+            }
+          } else {
+            logger.info(`Message ${message.id._serialized} status updated to ack: ${ack}`);
+          }
+        });
+      }
+    } catch (error) {
+      logger.error('Error handling message ack:', error.message);
+    }
   });
 
   // Event handler untuk pesan yang dikirim
@@ -244,16 +301,19 @@ async function saveMessageToDatabase(message) {
       let mediaUrl = null;
       let mediaType = null;
       let mediaFilename = null;
+      let mediaSize = null;
+      let mediaCaption = null;
       let hasMedia = false;
 
-      if (message.hasMedia && message._data.mediaKey) {
+      if (message.hasMedia) {
         hasMedia = true;
-        // Untuk saat ini, kita simpan informasi media yang tersedia
         mediaType = message.type;
         mediaFilename = message.filename || null;
+        mediaSize = message.size || null;
+        mediaCaption = message.caption || message.body || null;
       }
 
-      // Simpan pesan ke database
+      // Coba simpan pesan ke database dengan semua kolom
       const insertQuery = `
         INSERT INTO messages (
           id_message,
@@ -261,15 +321,23 @@ async function saveMessageToDatabase(message) {
           to_number,
           body,
           type,
+          subtype,
           timestamp,
           is_read,
+          is_from_me,
           is_sent,
+          is_delivered,
+          is_composing,
+          is_played,
           has_media,
           media_url,
           media_type,
           media_filename,
-          device_id
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          media_size,
+          media_caption,
+          device_id,
+          source
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       `;
 
       const stmt = db.prepare(insertQuery);
@@ -279,18 +347,104 @@ async function saveMessageToDatabase(message) {
         message.to,
         message.body || '',
         message.type,
+        message.subtype || null, // subtype untuk pesan seperti quoted message
         new Date(message.timestamp * 1000).toISOString(), // Konversi timestamp Unix ke ISO
         message.isRead ? 1 : 0,
         message.fromMe ? 1 : 0,
+        message.isSent ? 1 : 0,
+        message.isDelivered ? 1 : 0,
+        message.isComposing ? 1 : 0,
+        message.isPlayed ? 1 : 0,
         hasMedia ? 1 : 0,
         mediaUrl,
         mediaType,
         mediaFilename,
-        message.id.device
+        mediaSize,
+        mediaCaption,
+        message.id.device,
+        'whatsapp'
       ], function(err) {
         if (err) {
-          logger.error('Error inserting message into database:', err.message);
-          reject(err);
+          // Jika error karena kolom tidak ditemukan, coba dengan query yang lebih sederhana
+          if (err.message.includes('has no column named')) {
+            logger.warn('Table structure mismatch detected, attempting to update table and retry...');
+
+            // Tambahkan kolom-kolom yang hilang
+            addMissingColumns();
+
+            // Tunggu sebentar agar kolom selesai ditambahkan, lalu coba lagi
+            setTimeout(() => {
+              // Gunakan query yang lebih sederhana tanpa kolom tambahan
+              const simpleInsertQuery = `
+                INSERT INTO messages (
+                  id_message,
+                  from_number,
+                  to_number,
+                  body,
+                  type,
+                  timestamp,
+                  is_read,
+                  is_from_me,
+                  is_sent,
+                  has_media,
+                  media_url,
+                  media_type,
+                  media_filename,
+                  device_id,
+                  source
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+              `;
+
+              const simpleStmt = db.prepare(simpleInsertQuery);
+              simpleStmt.run([
+                message.id._serialized,
+                message.from,
+                message.to,
+                message.body || '',
+                message.type,
+                new Date(message.timestamp * 1000).toISOString(), // Konversi timestamp Unix ke ISO
+                message.isRead ? 1 : 0,
+                message.fromMe ? 1 : 0,
+                message.isSent ? 1 : 0,
+                hasMedia ? 1 : 0,
+                mediaUrl,
+                mediaType,
+                mediaFilename,
+                message.id.device,
+                'whatsapp'
+              ], function(simpleErr) {
+                if (simpleErr) {
+                  logger.error('Error inserting message into database (simple query):', simpleErr.message);
+                  reject(simpleErr);
+                } else {
+                  logger.info(`Message ${message.id._serialized} successfully saved to database with ID: ${this.lastID} (using simple query)`);
+
+                  // Kirim pesan ke semua klien socket setelah berhasil disimpan
+                  io.emit('new_message', {
+                    id: message.id._serialized,
+                    from: message.from,
+                    to: message.to,
+                    body: message.body,
+                    type: message.type,
+                    subtype: message.subtype || null,
+                    timestamp: message.timestamp,
+                    fromMe: message.fromMe,
+                    isFromMe: message.fromMe,
+                    isRead: message.isRead,
+                    isSent: message.isSent,
+                    isDelivered: message.isDelivered,
+                    hasMedia: message.hasMedia || false
+                  });
+
+                  resolve();
+                }
+              });
+              simpleStmt.finalize();
+            }, 1000); // Tunggu 1 detik agar kolom ditambahkan
+          } else {
+            logger.error('Error inserting message into database:', err.message);
+            reject(err);
+          }
         } else {
           logger.info(`Message ${message.id._serialized} successfully saved to database with ID: ${this.lastID}`);
 
@@ -301,9 +455,13 @@ async function saveMessageToDatabase(message) {
             to: message.to,
             body: message.body,
             type: message.type,
+            subtype: message.subtype || null,
             timestamp: message.timestamp,
             fromMe: message.fromMe,
-            is_sent: message.fromMe ? 1 : 0,
+            isFromMe: message.fromMe,
+            isRead: message.isRead,
+            isSent: message.isSent,
+            isDelivered: message.isDelivered,
             hasMedia: message.hasMedia || false
           });
 
@@ -376,7 +534,7 @@ async function loadMessagesFromWhatsApp(chatId = null, limit = 100) {
 
         for (const message of messages) {
           processedCount++;
-          logger.debug(`Processing message ${processedCount}: ${message.id._serialized} from ${message.from}`);
+          logger.debug(`Processing message ${processedCount}: ${message.id._serialized} from ${message.from} (type: ${message.type})`);
 
           // Simpan pesan ke database jika belum ada
           try {
@@ -435,23 +593,61 @@ const db = new sqlite3.Database(dbPath, (err) => {
               to_number TEXT,
               body TEXT,
               type TEXT,
+              subtype TEXT,
               timestamp DATETIME,
               is_read BOOLEAN DEFAULT 0,
+              is_from_me BOOLEAN DEFAULT 0,
               is_sent BOOLEAN DEFAULT 0,
+              is_delivered BOOLEAN DEFAULT 0,
+              is_composing BOOLEAN DEFAULT 0,
+              is_played BOOLEAN DEFAULT 0,
               has_media BOOLEAN DEFAULT 0,
               media_url TEXT,
               media_type TEXT,
               media_filename TEXT,
+              media_size INTEGER,
+              media_caption TEXT,
               device_id TEXT,
               source TEXT DEFAULT 'whatsapp',
-              created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+              created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+              updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
             )`, (err) => {
       if (err) {
         logger.error('Error creating messages table:', err.message);
       } else {
         logger.info('Messages table ready.');
+
+        // Cek dan tambahkan kolom-kolom yang mungkin hilang di tabel yang sudah ada
+        addMissingColumns();
       }
     });
+
+    // Fungsi untuk menambahkan kolom-kolom yang hilang
+    function addMissingColumns() {
+      const columnsToAdd = [
+        { name: 'subtype', type: 'TEXT' },
+        { name: 'is_from_me', type: 'BOOLEAN DEFAULT 0' },
+        { name: 'is_delivered', type: 'BOOLEAN DEFAULT 0' },
+        { name: 'is_composing', type: 'BOOLEAN DEFAULT 0' },
+        { name: 'is_played', type: 'BOOLEAN DEFAULT 0' },
+        { name: 'media_size', type: 'INTEGER' },
+        { name: 'media_caption', type: 'TEXT' },
+        { name: 'updated_at', type: 'DATETIME DEFAULT CURRENT_TIMESTAMP' }
+      ];
+
+      columnsToAdd.forEach(column => {
+        db.run(`ALTER TABLE messages ADD COLUMN ${column.name} ${column.type}`, (err) => {
+          if (err && err.message.includes('duplicate column name')) {
+            // Kolom sudah ada, tidak apa-apa
+            logger.debug(`Column ${column.name} already exists in messages table`);
+          } else if (err) {
+            logger.warn(`Error adding column ${column.name} to messages table:`, err.message);
+          } else {
+            logger.info(`Column ${column.name} added to messages table`);
+          }
+        });
+      });
+    }
   }
 });
 
@@ -502,6 +698,8 @@ app.get('/api/messages', (req, res) => {
   const limit = parseInt(req.query.limit) || 50;
   const offset = parseInt(req.query.offset) || 0;
   const from = req.query.from || null;
+  const to = req.query.to || null;
+  const type = req.query.type || null;
 
   let query = 'SELECT * FROM messages';
   let params = [];
@@ -510,6 +708,16 @@ app.get('/api/messages', (req, res) => {
   if (from) {
     whereClause.push('from_number = ?');
     params.push(from);
+  }
+
+  if (to) {
+    whereClause.push('to_number = ?');
+    params.push(to);
+  }
+
+  if (type) {
+    whereClause.push('type = ?');
+    params.push(type);
   }
 
   if (whereClause.length > 0) {
