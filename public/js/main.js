@@ -1,9 +1,33 @@
 // File: public/js/main.js
+console.log('Main.js loaded - starting initialization');
+
 // Buat socket connection
 const socket = io();
+console.log('Socket connection created:', socket ? 'SUCCESS' : 'FAILED');
 
 // Array untuk menyimpan log yang diterima sebelum DOM siap
 let pendingLogs = [];
+console.log('Pending logs array initialized');
+
+// Check if DOM is already loaded
+console.log('Document ready state:', document.readyState);
+if (document.readyState === 'loading') {
+    console.log('Document still loading, waiting for DOMContentLoaded');
+} else {
+    console.log('Document already loaded, calling initialization directly');
+    // Jika document sudah siap, panggil langsung
+    initializeApp();
+}
+
+// Fungsi untuk inisialisasi aplikasi
+function initializeApp() {
+    console.log('initializeApp called');
+    // Muat pesan-pesan dari database saat halaman dimuat
+    setTimeout(() => {
+        console.log('Loading all messages from database from initializeApp...');
+        loadAllMessagesFromDatabase();
+    }, 1000); // Delay 1 detik untuk memastikan koneksi socket sudah siap
+}
 
 // Tambahkan listener segera, tapi simpan data ke array sementara jika DOM belum siap
 socket.on('new_log', (logData) => {
@@ -702,7 +726,7 @@ function updateModalUI(connected = false, initializing = false) {
 // Tunggu DOM selesai dimuat sebelum menginisialisasi elemen log
 document.addEventListener('DOMContentLoaded', function() {
     const logContainer = document.getElementById('log-output');
-
+    console.log('|checking if dom loaded when refresh page|');
     if (logContainer) {
         // Kirim log bahwa client terhubung
         socket.emit('log_event', { level: 'info', message: 'Client connected and loaded page.' });

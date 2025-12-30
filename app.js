@@ -2,9 +2,9 @@ const express = require('express');
 const http = require('http');
 const socketIo = require('socket.io');
 const path = require('path');
-const sqlite3 = require('sqlite3').verbose();
 const winston = require('winston');
 const { Client, LocalAuth } = require('whatsapp-web.js');
+const PostgreSQLManager = require('./config/database');
 
 // Setup Winston Logger
 const logger = winston.createLogger({
@@ -169,51 +169,21 @@ function setupMessageHandlers() {
 
       switch(ack) {
         case 1: // Message SENT
-          updateFields.push('is_sent = 1');
+          updateFields.push('is_sent = true');
           break;
         case 2: // Message DELIVERED
-          updateFields.push('is_sent = 1', 'is_delivered = 1');
+          updateFields.push('is_sent = true', 'is_delivered = true');
           break;
         case 3: // Message READ
-          updateFields.push('is_sent = 1', 'is_delivered = 1', 'is_read = 1');
+          updateFields.push('is_sent = true', 'is_delivered = true', 'is_read = true');
           break;
       }
 
       if (updateFields.length > 0) {
-        const updateQuery = `UPDATE messages SET ${updateFields.join(', ')}, updated_at = CURRENT_TIMESTAMP WHERE id_message = ?`;
-        params.push(message.id._serialized);
+        const updateQuery = `UPDATE messages SET ${updateFields.join(', ')}, updated_at = CURRENT_TIMESTAMP WHERE id_message = $1`;
 
-        db.run(updateQuery, params, function(err) {
-          if (err) {
-            if (err.message.includes('has no column named')) {
-              logger.warn(`Table structure mismatch in message_ack: ${err.message}, attempting to update table...`);
-
-              // Tambahkan kolom-kolom yang hilang
-              addMissingColumns();
-
-              // Coba update dengan kolom dasar
-              let basicUpdateFields = [];
-              if (ack >= 1) basicUpdateFields.push('is_sent = 1'); // SENT
-              if (ack >= 2) basicUpdateFields.push('is_delivered = 1'); // DELIVERED
-              if (ack >= 3) basicUpdateFields.push('is_read = 1'); // READ
-
-              if (basicUpdateFields.length > 0) {
-                const basicUpdateQuery = `UPDATE messages SET ${basicUpdateFields.join(', ')} WHERE id_message = ?`;
-                db.run(basicUpdateQuery, [message.id._serialized], function(basicErr) {
-                  if (basicErr) {
-                    logger.error('Error updating message status (basic query):', basicErr.message);
-                  } else {
-                    logger.info(`Message ${message.id._serialized} status updated to ack: ${ack} (using basic query)`);
-                  }
-                });
-              }
-            } else {
-              logger.error('Error updating message status:', err.message);
-            }
-          } else {
-            logger.info(`Message ${message.id._serialized} status updated to ack: ${ack}`);
-          }
-        });
+        await dbManager.run(updateQuery, [message.id._serialized]);
+        logger.info(`Message ${message.id._serialized} status updated to ack: ${ack}`);
       }
     } catch (error) {
       logger.error('Error handling message ack:', error.message);
@@ -276,284 +246,182 @@ function setupMessageHandlers() {
 
 // Fungsi untuk menyimpan pesan ke database
 async function saveMessageToDatabase(message) {
-  return new Promise((resolve, reject) => {
+  try {
     logger.debug(`Checking if message ${message.id._serialized} exists in database...`);
 
     // Cek apakah pesan sudah ada di database
-    const checkQuery = 'SELECT id_message FROM messages WHERE id_message = ?';
-    db.get(checkQuery, [message.id._serialized], (err, row) => {
-      if (err) {
-        logger.error('Error checking message existence:', err.message);
-        reject(err);
-        return;
-      }
+    const checkQuery = 'SELECT id_message FROM messages WHERE id_message = $1';
+    const row = await dbManager.get(checkQuery, [message.id._serialized]);
 
-      if (row) {
-        // Pesan sudah ada, tidak perlu disimpan lagi
-        logger.info(`Message with id ${message.id._serialized} already exists in database, skipping save`);
-        resolve();
-        return;
-      }
+    if (row) {
+      // Pesan sudah ada, tidak perlu disimpan lagi
+      logger.info(`Message with id ${message.id._serialized} already exists in database, skipping save`);
+      return;
+    }
 
-      logger.info(`Saving new message ${message.id._serialized} to database...`);
+    logger.info(`Saving new message ${message.id._serialized} to database...`);
 
-      // Ambil informasi media jika ada
-      let mediaUrl = null;
-      let mediaType = null;
-      let mediaFilename = null;
-      let mediaSize = null;
-      let mediaCaption = null;
-      let hasMedia = false;
+    // Ambil informasi media jika ada
+    let mediaUrl = null;
+    let mediaType = null;
+    let mediaFilename = null;
+    let mediaSize = null;
+    let mediaCaption = null;
+    let hasMedia = false;
 
-      if (message.hasMedia) {
-        hasMedia = true;
-        mediaType = message.type;
-        mediaFilename = message.filename || null;
-        mediaSize = message.size || null;
-        mediaCaption = message.caption || message.body || null;
-      }
+    if (message.hasMedia) {
+      hasMedia = true;
+      mediaType = message.type;
+      mediaFilename = message.filename || null;
+      mediaSize = message.size || null;
+      mediaCaption = message.caption || message.body || null;
+    }
 
-      // Coba simpan pesan ke database dengan semua kolom
-      const insertQuery = `
-        INSERT INTO messages (
-          id_message,
-          from_number,
-          to_number,
-          body,
-          type,
-          subtype,
-          timestamp,
-          is_read,
-          is_from_me,
-          is_sent,
-          is_delivered,
-          is_composing,
-          is_played,
-          has_media,
-          media_url,
-          media_type,
-          media_filename,
-          media_size,
-          media_caption,
-          device_id,
-          source
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-      `;
+    // Simpan pesan ke database
+    const insertQuery = `INSERT INTO messages (
+        id_message,
+        from_number,
+        to_number,
+        body,
+        type,
+        subtype,
+        timestamp,
+        is_read,
+        is_from_me,
+        is_sent,
+        is_delivered,
+        is_composing,
+        is_played,
+        has_media,
+        media_url,
+        media_type,
+        media_filename,
+        media_size,
+        media_caption,
+        device_id,
+        source
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21)`;
 
-      const stmt = db.prepare(insertQuery);
-      stmt.run([
-        message.id._serialized,
-        message.from,
-        message.to,
-        message.body || '',
-        message.type,
-        message.subtype || null, // subtype untuk pesan seperti quoted message
-        new Date(message.timestamp * 1000).toISOString(), // Konversi timestamp Unix ke ISO
-        message.isRead ? 1 : 0,
-        message.fromMe ? 1 : 0,
-        message.isSent ? 1 : 0,
-        message.isDelivered ? 1 : 0,
-        message.isComposing ? 1 : 0,
-        message.isPlayed ? 1 : 0,
-        hasMedia ? 1 : 0,
-        mediaUrl,
-        mediaType,
-        mediaFilename,
-        mediaSize,
-        mediaCaption,
-        message.id.device,
-        'whatsapp'
-      ], function(err) {
-        if (err) {
-          // Jika error karena kolom tidak ditemukan, coba dengan query yang lebih sederhana
-          if (err.message.includes('has no column named')) {
-            logger.warn('Table structure mismatch detected, attempting to update table and retry...');
+    const result = await dbManager.run(insertQuery, [
+      message.id._serialized,
+      message.from,
+      message.to,
+      message.body || '',
+      message.type,
+      message.subtype || null, // subtype untuk pesan seperti quoted message
+      new Date(message.timestamp * 1000).toISOString(), // Konversi timestamp Unix ke ISO
+      message.isRead ? true : false,
+      message.fromMe ? true : false,
+      message.isSent ? true : false,
+      message.isDelivered ? true : false,
+      message.isComposing ? true : false,
+      message.isPlayed ? true : false,
+      hasMedia ? true : false,
+      mediaUrl,
+      mediaType,
+      mediaFilename,
+      mediaSize,
+      mediaCaption,
+      message.id.device,
+      'whatsapp'
+    ]);
 
-            // Tambahkan kolom-kolom yang hilang
-            addMissingColumns();
+    logger.info(`Message ${message.id._serialized} successfully saved to database`);
 
-            // Tunggu sebentar agar kolom selesai ditambahkan, lalu coba lagi
-            setTimeout(() => {
-              // Gunakan query yang lebih sederhana tanpa kolom tambahan
-              const simpleInsertQuery = `
-                INSERT INTO messages (
-                  id_message,
-                  from_number,
-                  to_number,
-                  body,
-                  type,
-                  timestamp,
-                  is_read,
-                  is_from_me,
-                  is_sent,
-                  has_media,
-                  media_url,
-                  media_type,
-                  media_filename,
-                  device_id,
-                  source
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-              `;
-
-              const simpleStmt = db.prepare(simpleInsertQuery);
-              simpleStmt.run([
-                message.id._serialized,
-                message.from,
-                message.to,
-                message.body || '',
-                message.type,
-                new Date(message.timestamp * 1000).toISOString(), // Konversi timestamp Unix ke ISO
-                message.isRead ? 1 : 0,
-                message.fromMe ? 1 : 0,
-                message.isSent ? 1 : 0,
-                hasMedia ? 1 : 0,
-                mediaUrl,
-                mediaType,
-                mediaFilename,
-                message.id.device,
-                'whatsapp'
-              ], function(simpleErr) {
-                if (simpleErr) {
-                  logger.error('Error inserting message into database (simple query):', simpleErr.message);
-                  reject(simpleErr);
-                } else {
-                  logger.info(`Message ${message.id._serialized} successfully saved to database with ID: ${this.lastID} (using simple query)`);
-
-                  // Kirim pesan ke semua klien socket setelah berhasil disimpan
-                  io.emit('new_message', {
-                    id: message.id._serialized,
-                    from: message.from,
-                    to: message.to,
-                    body: message.body,
-                    type: message.type,
-                    subtype: message.subtype || null,
-                    timestamp: message.timestamp,
-                    fromMe: message.fromMe,
-                    isFromMe: message.fromMe,
-                    isRead: message.isRead,
-                    isSent: message.isSent,
-                    isDelivered: message.isDelivered,
-                    hasMedia: message.hasMedia || false
-                  });
-
-                  resolve();
-                }
-              });
-              simpleStmt.finalize();
-            }, 1000); // Tunggu 1 detik agar kolom ditambahkan
-          } else {
-            logger.error('Error inserting message into database:', err.message);
-            reject(err);
-          }
-        } else {
-          logger.info(`Message ${message.id._serialized} successfully saved to database with ID: ${this.lastID}`);
-
-          // Kirim pesan ke semua klien socket setelah berhasil disimpan
-          io.emit('new_message', {
-            id: message.id._serialized,
-            from: message.from,
-            to: message.to,
-            body: message.body,
-            type: message.type,
-            subtype: message.subtype || null,
-            timestamp: message.timestamp,
-            fromMe: message.fromMe,
-            isFromMe: message.fromMe,
-            isRead: message.isRead,
-            isSent: message.isSent,
-            isDelivered: message.isDelivered,
-            hasMedia: message.hasMedia || false
-          });
-
-          resolve();
-        }
-      });
-      stmt.finalize();
+    // Kirim pesan ke semua klien socket setelah berhasil disimpan
+    io.emit('new_message', {
+      id: message.id._serialized,
+      from: message.from,
+      to: message.to,
+      body: message.body,
+      type: message.type,
+      subtype: message.subtype || null,
+      timestamp: message.timestamp,
+      fromMe: message.fromMe,
+      isFromMe: message.fromMe,
+      isRead: message.isRead,
+      isSent: message.isSent,
+      isDelivered: message.isDelivered,
+      hasMedia: message.hasMedia || false
     });
-  });
+  } catch (error) {
+    logger.error('Error saving message to database:', error.message);
+    throw error;
+  }
 }
 
 // Fungsi untuk menandai pesan sebagai dihapus
 async function markMessageAsDeleted(messageId) {
-  return new Promise((resolve, reject) => {
-    const updateQuery = `
-      UPDATE messages
-      SET body = '[pesan dihapus]',
-          media_url = NULL,
-          media_filename = NULL,
-          has_media = 0
-      WHERE id_message = ?
-    `;
+  try {
+    const updateQuery = `UPDATE messages
+       SET body = '[pesan dihapus]',
+           media_url = NULL,
+           media_filename = NULL,
+           has_media = false
+       WHERE id_message = $1`;
 
-    db.run(updateQuery, [messageId], function(err) {
-      if (err) {
-        logger.error('Error marking message as deleted:', err.message);
-        reject(err);
-      } else {
-        logger.info(`Message ${messageId} marked as deleted in database`);
-        resolve();
-      }
-    });
-  });
+    await dbManager.run(updateQuery, [messageId]);
+    logger.info(`Message ${messageId} marked as deleted in database`);
+  } catch (error) {
+    logger.error('Error marking message as deleted:', error.message);
+    throw error;
+  }
 }
 
 // Fungsi untuk mengambil/memuat pesan dari WhatsApp
 async function loadMessagesFromWhatsApp(chatId = null, limit = 100) {
-  return new Promise(async (resolve, reject) => {
-    try {
-      logger.info(`Loading messages from WhatsApp${chatId ? ` for chat ${chatId}` : ''}, limit: ${limit}`);
+  try {
+    logger.info(`Loading messages from WhatsApp${chatId ? ` for chat ${chatId}` : ''}, limit: ${limit}`);
 
-      if (!whatsappConnected) {
-        logger.warn('WhatsApp not connected, cannot load messages');
-        reject(new Error('WhatsApp not connected'));
-        return;
-      }
+    if (!whatsappConnected) {
+      logger.warn('WhatsApp not connected, cannot load messages');
+      throw new Error('WhatsApp not connected');
+    }
 
-      let chats;
-      if (chatId) {
-        logger.info(`Loading messages from specific chat: ${chatId}`);
-        // Ambil pesan dari chat tertentu
-        const chat = await whatsappClient.getChatById(chatId);
-        chats = [chat];
-      } else {
-        logger.info('Loading messages from all chats');
-        // Ambil semua chat
-        chats = await whatsappClient.getChats();
-      }
+    let chats;
+    if (chatId) {
+      logger.info(`Loading messages from specific chat: ${chatId}`);
+      // Ambil pesan dari chat tertentu
+      const chat = await whatsappClient.getChatById(chatId);
+      chats = [chat];
+    } else {
+      logger.info('Loading messages from all chats');
+      // Ambil semua chat
+      chats = await whatsappClient.getChats();
+    }
 
-      let allMessages = [];
-      let processedCount = 0;
-      let savedCount = 0;
+    let allMessages = [];
+    let processedCount = 0;
+    let savedCount = 0;
 
-      for (const chat of chats) {
-        logger.info(`Loading messages from chat: ${chat.id._serialized} (${chat.name || 'Unknown'})`);
+    for (const chat of chats) {
+      logger.info(`Loading messages from chat: ${chat.id._serialized} (${chat.name || 'Unknown'})`);
 
-        // Ambil pesan dari chat
-        const messages = await chat.fetchMessages({ limit: limit });
-        logger.info(`Fetched ${messages.length} messages from chat ${chat.id._serialized}`);
+      // Ambil pesan dari chat
+      const messages = await chat.fetchMessages({ limit: limit });
+      logger.info(`Fetched ${messages.length} messages from chat ${chat.id._serialized}`);
 
-        for (const message of messages) {
-          processedCount++;
-          logger.debug(`Processing message ${processedCount}: ${message.id._serialized} from ${message.from} (type: ${message.type})`);
+      for (const message of messages) {
+        processedCount++;
+        logger.debug(`Processing message ${processedCount}: ${message.id._serialized} from ${message.from} (type: ${message.type})`);
 
-          // Simpan pesan ke database jika belum ada
-          try {
-            await saveMessageToDatabase(message);
-            allMessages.push(message);
-            savedCount++;
-          } catch (saveError) {
-            logger.error(`Error saving message ${message.id._serialized}:`, saveError.message);
-          }
+        // Simpan pesan ke database jika belum ada
+        try {
+          await saveMessageToDatabase(message);
+          allMessages.push(message);
+          savedCount++;
+        } catch (saveError) {
+          logger.error(`Error saving message ${message.id._serialized}:`, saveError.message);
         }
       }
-
-      logger.info(`Successfully loaded ${allMessages.length} messages from WhatsApp (processed: ${processedCount}, saved: ${savedCount})`);
-      resolve(allMessages);
-    } catch (error) {
-      logger.error('Error loading messages from WhatsApp:', error.message);
-      reject(error);
     }
-  });
+
+    logger.info(`Successfully loaded ${allMessages.length} messages from WhatsApp (processed: ${processedCount}, saved: ${savedCount})`);
+    return allMessages;
+  } catch (error) {
+    logger.error('Error loading messages from WhatsApp:', error.message);
+    throw error;
+  }
 }
 
 
@@ -565,91 +433,17 @@ app.get('/favicon.ico', (req, res) => {
 // Middleware
 app.use(express.static(path.join(__dirname, 'public')));
 
-// SQLite Setup
-const dbPath = path.join(__dirname, 'data', 'db.sqlite');
-const db = new sqlite3.Database(dbPath, (err) => {
-  if (err) {
-    logger.error('Could not connect to SQLite database:', err.message);
-  } else {
-    logger.info('Connected to SQLite database.');
-    // Buat tabel contoh jika belum ada
-    db.run(`CREATE TABLE IF NOT EXISTS logs (
-              id INTEGER PRIMARY KEY AUTOINCREMENT,
-              level TEXT,
-              message TEXT,
-              timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
-            )`, (err) => {
-      if (err) {
-        logger.error('Error creating logs table:', err.message);
-      } else {
-        logger.info('Logs table ready.');
-      }
-    });
+// Initialize PostgreSQL Manager
+const dbManager = new PostgreSQLManager();
 
-    // Buat tabel messages jika belum ada
-    db.run(`CREATE TABLE IF NOT EXISTS messages (
-              id_message TEXT PRIMARY KEY,
-              from_number TEXT,
-              to_number TEXT,
-              body TEXT,
-              type TEXT,
-              subtype TEXT,
-              timestamp DATETIME,
-              is_read BOOLEAN DEFAULT 0,
-              is_from_me BOOLEAN DEFAULT 0,
-              is_sent BOOLEAN DEFAULT 0,
-              is_delivered BOOLEAN DEFAULT 0,
-              is_composing BOOLEAN DEFAULT 0,
-              is_played BOOLEAN DEFAULT 0,
-              has_media BOOLEAN DEFAULT 0,
-              media_url TEXT,
-              media_type TEXT,
-              media_filename TEXT,
-              media_size INTEGER,
-              media_caption TEXT,
-              device_id TEXT,
-              source TEXT DEFAULT 'whatsapp',
-              created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-              updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
-            )`, (err) => {
-      if (err) {
-        logger.error('Error creating messages table:', err.message);
-      } else {
-        logger.info('Messages table ready.');
-
-        // Cek dan tambahkan kolom-kolom yang mungkin hilang di tabel yang sudah ada
-        addMissingColumns();
-      }
-    });
-
-    // Fungsi untuk menambahkan kolom-kolom yang hilang
-    function addMissingColumns() {
-      const columnsToAdd = [
-        { name: 'subtype', type: 'TEXT' },
-        { name: 'is_from_me', type: 'BOOLEAN DEFAULT 0' },
-        { name: 'is_delivered', type: 'BOOLEAN DEFAULT 0' },
-        { name: 'is_composing', type: 'BOOLEAN DEFAULT 0' },
-        { name: 'is_played', type: 'BOOLEAN DEFAULT 0' },
-        { name: 'media_size', type: 'INTEGER' },
-        { name: 'media_caption', type: 'TEXT' },
-        { name: 'updated_at', type: 'DATETIME DEFAULT CURRENT_TIMESTAMP' }
-      ];
-
-      columnsToAdd.forEach(column => {
-        db.run(`ALTER TABLE messages ADD COLUMN ${column.name} ${column.type}`, (err) => {
-          if (err && err.message.includes('duplicate column name')) {
-            // Kolom sudah ada, tidak apa-apa
-            logger.debug(`Column ${column.name} already exists in messages table`);
-          } else if (err) {
-            logger.warn(`Error adding column ${column.name} to messages table:`, err.message);
-          } else {
-            logger.info(`Column ${column.name} added to messages table`);
-          }
-        });
-      });
-    }
-  }
-});
+// Initialize database connection
+dbManager.initialize()
+  .then(() => {
+    logger.info('Connected to PostgreSQL database.');
+  })
+  .catch(err => {
+    logger.error('Could not connect to PostgreSQL database:', err.message);
+  });
 
 // Routes
 app.get('/', (req, res) => {
@@ -694,52 +488,54 @@ app.get('/api/messages/load', async (req, res) => {
 });
 
 // API endpoint untuk mengambil pesan dari database
-app.get('/api/messages', (req, res) => {
-  const limit = parseInt(req.query.limit) || 50;
-  const offset = parseInt(req.query.offset) || 0;
-  const from = req.query.from || null;
-  const to = req.query.to || null;
-  const type = req.query.type || null;
+app.get('/api/messages', async (req, res) => {
+  try {
+    const limit = parseInt(req.query.limit) || 50;
+    const offset = parseInt(req.query.offset) || 0;
+    const from = req.query.from || null;
+    const to = req.query.to || null;
+    const type = req.query.type || null;
 
-  let query = 'SELECT * FROM messages';
-  let params = [];
-  let whereClause = [];
+    let query = 'SELECT * FROM messages';
+    let params = [];
+    let whereClause = [];
 
-  if (from) {
-    whereClause.push('from_number = ?');
-    params.push(from);
-  }
-
-  if (to) {
-    whereClause.push('to_number = ?');
-    params.push(to);
-  }
-
-  if (type) {
-    whereClause.push('type = ?');
-    params.push(type);
-  }
-
-  if (whereClause.length > 0) {
-    query += ' WHERE ' + whereClause.join(' AND ');
-  }
-
-  query += ' ORDER BY timestamp DESC LIMIT ? OFFSET ?';
-  params.push(limit, offset);
-
-  db.all(query, params, (err, rows) => {
-    if (err) {
-      logger.error('Error fetching messages from database:', err.message);
-      res.status(500).json({ success: false, error: err.message });
-      return;
+    if (from) {
+      whereClause.push('from_number = $1');
+      params.push(from);
     }
+
+    if (to) {
+      const paramIndex = whereClause.length + 1;
+      whereClause.push(`to_number = $${paramIndex}`);
+      params.push(to);
+    }
+
+    if (type) {
+      const paramIndex = whereClause.length + 1;
+      whereClause.push(`type = $${paramIndex}`);
+      params.push(type);
+    }
+
+    if (whereClause.length > 0) {
+      query += ' WHERE ' + whereClause.join(' AND ');
+    }
+
+    const orderLimitOffsetIndex = whereClause.length + 1;
+    query += ` ORDER BY timestamp DESC LIMIT $${orderLimitOffsetIndex} OFFSET $${orderLimitOffsetIndex + 1}`;
+    params.push(limit, offset);
+
+    const result = await dbManager.query(query, params);
 
     res.json({
       success: true,
-      count: rows.length,
-      messages: rows
+      count: result.rows.length,
+      messages: result.rows
     });
-  });
+  } catch (error) {
+    logger.error('Error fetching messages from database:', error.message);
+    res.status(500).json({ success: false, error: error.message });
+  }
 });
 
 // 404 Error Handler - harus ditempatkan setelah semua routes
@@ -919,21 +715,22 @@ io.on('connection', (socket) => {
   });
 
   // Contoh event untuk logging dari client-side
-  socket.on('log_event', (data) => {
+  socket.on('log_event', async (data) => {
     const { level, message } = data;
     logger.log(level, message);
-    // Tambahkan log ke database SQLite
-    const stmt = db.prepare('INSERT INTO logs (level, message) VALUES (?, ?)');
-    stmt.run([level, message], function(err) {
-      if (err) {
-        logger.error('Error inserting log into DB:', err.message);
-      } else {
-        logger.info(`Log inserted into DB with ID ${this.lastID}`);
-        // Broadcast log baru ke semua klien
-        io.emit('new_log', { id: this.lastID, level, message, timestamp: new Date().toISOString() });
-      }
-    });
-    stmt.finalize();
+    try {
+      // Tambahkan log ke database
+      const insertQuery = 'INSERT INTO logs (level, message) VALUES ($1, $2) RETURNING id';
+
+      const result = await dbManager.run(insertQuery, [level, message]);
+      const logId = result.rows[0].id;
+
+      logger.info(`Log inserted into DB with ID ${logId}`);
+      // Broadcast log baru ke semua klien
+      io.emit('new_log', { id: logId, level, message, timestamp: new Date().toISOString() });
+    } catch (err) {
+      logger.error('Error inserting log into DB:', err.message);
+    }
   });
 
   // Event untuk memuat pesan dari WhatsApp
