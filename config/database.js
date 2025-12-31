@@ -74,6 +74,17 @@ class PostgreSQLManager {
             END IF;
           END $$;
         `);
+
+        // Cek dan tambahkan kolom profile_pic_url jika belum ada
+        await this.pool.query(`
+          DO $$
+          BEGIN
+            IF NOT EXISTS (SELECT 1 FROM information_schema.columns
+                           WHERE table_name='messages' AND column_name='profile_pic_url') THEN
+              ALTER TABLE messages ADD COLUMN profile_pic_url TEXT;
+            END IF;
+          END $$;
+        `);
       } catch (err) {
         console.error('Error checking/adding columns:', err.stack);
       }

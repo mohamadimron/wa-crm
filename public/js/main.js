@@ -316,7 +316,9 @@ function updateChatListWithNewMessage(message) {
             // Juga update avatar dengan nama yang baru
             const avatarElement = existingChatItem.querySelector('.avatar');
             if (avatarElement) {
-                avatarElement.style.backgroundImage = `url(https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0D8ABC&color=fff&size=32)`;
+                // Gunakan profile picture URL jika tersedia, jika tidak gunakan UI Avatars
+                const profilePicUrl = message.profilePicUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0D8ABC&color=fff&size=32`;
+                avatarElement.style.backgroundImage = `url('${profilePicUrl}')`;
             }
         }
 
@@ -403,6 +405,9 @@ function createNewChatListItem(message) {
     console.log('Formatted number:', formattedNumber);
     console.log('Display name:', displayName);
 
+    // Gunakan profile picture URL jika tersedia, jika tidak gunakan UI Avatars
+    const profilePicUrl = message.profilePicUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0D8ABC&color=fff&size=32`;
+
     // Format timestamp - handle both Unix timestamp (number) and ISO string
     let timestamp;
     if (typeof message.timestamp === 'number') {
@@ -424,7 +429,7 @@ function createNewChatListItem(message) {
     chatItem.innerHTML = `
         <div class="row align-items-center">
             <div class="col-auto position-relative">
-                <span class="avatar avatar-sm" style="background-image: url(https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0D8ABC&color=fff&size=32)"></span>
+                <span class="avatar avatar-sm" style="background-image: url('${profilePicUrl}')"></span>
                 <span class="badge badge-outline text-green position-absolute top-0 start-100 translate-middle rounded-pill unread-count">0</span>
             </div>
             <div class="col">
@@ -471,7 +476,7 @@ function showChatDetails(chatId, chatName) {
         chatHeader.innerHTML = `
             <div class="row align-items-center">
                 <div class="col-auto">
-                    <span class="avatar avatar-sm me-2" style="background-image: url(https://ui-avatars.com/api/?name=${encodeURIComponent(chatName)}&background=0D8ABC&color=fff)"></span>
+                    <span class="avatar avatar-sm me-2" style="background-image: url(https://ui-avatars.com/api/?name=${encodeURIComponent(chatName)}&background=0D8ABC&color=fff&size=32)"></span>
                 </div>
                 <div class="col">
                     <h3 class="card-title m-0">${chatName}</h3>
@@ -1046,6 +1051,9 @@ function displayAllMessages(messages) {
             }
             const timeString = timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
+            // Gunakan profile picture URL jika tersedia, jika tidak gunakan UI Avatars
+            const profilePicUrl = lastMessage.profilePicUrl || `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0D8ABC&color=fff&size=32`;
+
             // Buat elemen chat list item sesuai dengan struktur UI yang ada
             const chatItem = document.createElement('div');
             chatItem.className = 'chat-list-item';
@@ -1054,7 +1062,7 @@ function displayAllMessages(messages) {
             chatItem.innerHTML = `
                 <div class="row align-items-center">
                     <div class="col-auto position-relative">
-                        <span class="avatar avatar-sm" style="background-image: url(https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0D8ABC&color=fff&size=32)"></span>
+                        <span class="avatar avatar-sm" style="background-image: url('${profilePicUrl}')"></span>
                         <span class="badge badge-outline text-green position-absolute top-0 start-100 translate-middle rounded-pill unread-count">0</span>
                     </div>
                     <div class="col">

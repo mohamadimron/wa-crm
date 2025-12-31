@@ -148,6 +148,19 @@ function setupMessageHandlers() {
         message.contactName = chat?.name || null;
       }
 
+      // Ambil profile picture URL jika tersedia
+      try {
+        // Tambahkan timeout untuk mencegah hanging
+        const profilePicUrl = await Promise.race([
+          chat.getProfilePicUrl(),
+          new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout getting profile picture')), 5000))
+        ]);
+        message.profilePicUrl = profilePicUrl || null;
+      } catch (picError) {
+        logger.warn(`Could not get profile picture for ${message.from}:`, picError.message);
+        message.profilePicUrl = null;
+      }
+
       // Simpan pesan ke database (ini akan mengirim ke klien socket)
       await saveMessageToDatabase(message);
       logger.debug(`Message ${message.id._serialized} saved to database`);
@@ -205,6 +218,19 @@ function setupMessageHandlers() {
             message.groupName = chat.name;
           } else {
             message.contactName = chat?.name || null;
+          }
+
+          // Ambil profile picture URL jika tersedia
+          try {
+            // Tambahkan timeout untuk mencegah hanging
+            const profilePicUrl = await Promise.race([
+              chat.getProfilePicUrl(),
+              new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout getting profile picture')), 5000))
+            ]);
+            message.profilePicUrl = profilePicUrl || null;
+          } catch (picError) {
+            logger.warn(`Could not get profile picture for ${message.to}:`, picError.message);
+            message.profilePicUrl = null;
           }
         } catch (error) {
           logger.error('Error getting chat info for sent message:', error.message);
@@ -301,6 +327,7 @@ async function saveMessageToDatabase(message) {
         to_number,
         contact_name,
         group_name,
+        profile_pic_url,
         body,
         type,
         subtype,
@@ -319,7 +346,7 @@ async function saveMessageToDatabase(message) {
         media_caption,
         device_id,
         source
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23)`;
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24)`;
 
     const result = await dbManager.run(insertQuery, [
       message.id._serialized,
@@ -327,6 +354,7 @@ async function saveMessageToDatabase(message) {
       message.to,
       contactName,
       groupName,
+      message.profilePicUrl || null, // Add profile picture URL
       message.body || '',
       message.type,
       message.subtype || null, // subtype untuk pesan seperti quoted message
@@ -357,6 +385,7 @@ async function saveMessageToDatabase(message) {
       to: message.to,
       contactName: contactName,
       groupName: groupName,
+      profilePicUrl: message.profilePicUrl || null,
       body: message.body,
       type: message.type,
       subtype: message.subtype || null,
@@ -439,6 +468,19 @@ async function loadMessagesFromWhatsApp(chatId = null, limit = 100) {
           message.groupName = chat.name;
         } else {
           message.contactName = chat.name;
+        }
+
+        // Ambil profile picture URL jika tersedia
+        try {
+          // Tambahkan timeout untuk mencegah hanging
+          const profilePicUrl = await Promise.race([
+            chat.getProfilePicUrl(),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout getting profile picture')), 5000))
+          ]);
+          message.profilePicUrl = profilePicUrl || null;
+        } catch (picError) {
+          logger.warn(`Could not get profile picture for ${chat.id._serialized}:`, picError.message);
+          message.profilePicUrl = null;
         }
 
         // Simpan pesan ke database jika belum ada
@@ -571,10 +613,16 @@ app.get('/api/messages', async (req, res) => {
 
     const result = await dbManager.query(query, params);
 
+    // Ensure profile_pic_url is included in the response
+    const messagesWithProfilePic = result.rows.map(row => ({
+      ...row,
+      profilePicUrl: row.profile_pic_url || null
+    }));
+
     res.json({
       success: true,
-      count: result.rows.length,
-      messages: result.rows
+      count: messagesWithProfilePic.length,
+      messages: messagesWithProfilePic
     });
   } catch (error) {
     logger.error('Error fetching messages from database:', error.message);
