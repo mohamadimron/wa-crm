@@ -124,27 +124,58 @@ function updateChatListFromMessages(messages) {
         return timeB - timeA;
     });
 
-    // Buat daftar chat unik
+    // Buat daftar chat unik dengan logika yang konsisten dengan displayAllMessages
     const uniqueChats = new Map();
     messages.forEach(message => {
-        const chatId = message.from || message.from_number;
-        if (!uniqueChats.has(chatId)) {
-            uniqueChats.set(chatId, message);
+        // Tentukan nomor kontak terkait (dari from_number atau to_number)
+        let contactNumber = message.from_number || message.from;
+        let otherNumber = message.to_number || message.to;
+
+        // Gunakan nomor yang bukan dari kita sebagai identifier chat
+        let chatIdentifier;
+        if (message.is_from_me || message.isFromMe || message.fromMe) {
+            chatIdentifier = otherNumber;
+        } else {
+            chatIdentifier = contactNumber;
+        }
+
+        // Jika chatIdentifier tidak valid, coba gunakan fallback
+        if (!chatIdentifier) {
+            chatIdentifier = contactNumber || otherNumber;
+        }
+
+        if (!uniqueChats.has(chatIdentifier)) {
+            uniqueChats.set(chatIdentifier, {
+                message: message,
+                contactName: message.contact_name || null
+            });
+        } else {
+            // Update jika pesan ini lebih baru
+            const currentMessage = uniqueChats.get(chatIdentifier).message;
+            const currentTime = typeof currentMessage.timestamp === 'number' ? currentMessage.timestamp : new Date(currentMessage.timestamp).getTime() / 1000;
+            const newTime = typeof message.timestamp === 'number' ? message.timestamp : new Date(message.timestamp).getTime() / 1000;
+
+            if (newTime > currentTime) {
+                uniqueChats.set(chatIdentifier, {
+                    message: message,
+                    contactName: message.contact_name || uniqueChats.get(chatIdentifier).contactName
+                });
+            }
         }
     });
 
-    console.log('Unique chats found-1:', uniqueChats.size);
+    console.log('Unique chats found:', uniqueChats.size);
 
     // Tampilkan chat list
     const chatListContainer = document.querySelector('.chat-column');
     if (chatListContainer) {
         console.log('Found chat list container, checking for existing items...');
         // Tambahkan setiap chat ke list jika belum ada
-        uniqueChats.forEach((message, chatId) => {
+        uniqueChats.forEach((chatData, chatId) => {
             const existingItem = document.querySelector(`[data-chat-number="${chatId}"]`);
             if (!existingItem) {
                 console.log('Creating new chat list item for:', chatId);
-                createNewChatListItem(message);
+                createNewChatListItem(chatData.message);
             } else {
                 console.log('Chat list item already exists for:', chatId);
             }
@@ -233,9 +264,24 @@ function addMessageToChat(message) {
 function updateChatListWithNewMessage(message) {
     console.log('Updating chat list with new message:', message);
 
-    // Dapatkan nomor pengirim - gunakan from atau from_number tergantung sumber datanya
-    const senderNumber = message.from || message.from_number;
-    console.log('Sender number:', senderNumber);
+    // Tentukan nomor kontak terkait (dari from_number atau to_number)
+    let contactNumber = message.from_number || message.from;
+    let otherNumber = message.to_number || message.to;
+
+    // Gunakan nomor yang bukan dari kita sebagai identifier chat
+    let chatIdentifier;
+    if (message.is_from_me || message.isFromMe || message.fromMe) {
+        chatIdentifier = otherNumber;
+    } else {
+        chatIdentifier = contactNumber;
+    }
+
+    // Jika chatIdentifier tidak valid, coba gunakan fallback
+    if (!chatIdentifier) {
+        chatIdentifier = contactNumber || otherNumber;
+    }
+
+    console.log('Chat identifier:', chatIdentifier);
 
     const chatListItems = document.querySelectorAll('.chat-list-item');
     console.log('Found', chatListItems.length, 'existing chat list items');
@@ -245,9 +291,9 @@ function updateChatListWithNewMessage(message) {
     for (const item of chatListItems) {
         const itemNumber = item.getAttribute('data-chat-number');
         console.log('Checking item with number:', itemNumber);
-        if (itemNumber === senderNumber) {
+        if (itemNumber === chatIdentifier) {
             existingChatItem = item;
-            console.log('Found existing chat item for:', senderNumber);
+            console.log('Found existing chat item for:', chatIdentifier);
             break;
         }
     }
@@ -305,7 +351,7 @@ function updateChatListWithNewMessage(message) {
             console.log('Moved chat item to top');
         }
     } else {
-        console.log('Creating new chat list item for:', senderNumber);
+        console.log('Creating new chat list item for:', chatIdentifier);
         // Buat item chat baru di list
         createNewChatListItem(message);
     }
@@ -321,13 +367,28 @@ function createNewChatListItem(message) {
         return;
     }
 
+    // Tentukan nomor kontak terkait (dari from_number atau to_number)
+    let contactNumber = message.from_number || message.from;
+    let otherNumber = message.to_number || message.to;
+
+    // Gunakan nomor yang bukan dari kita sebagai identifier chat
+    let chatIdentifier;
+    if (message.is_from_me || message.isFromMe || message.fromMe) {
+        chatIdentifier = otherNumber;
+    } else {
+        chatIdentifier = contactNumber;
+    }
+
+    // Jika chatIdentifier tidak valid, coba gunakan fallback
+    if (!chatIdentifier) {
+        chatIdentifier = contactNumber || otherNumber;
+    }
+
     // Gunakan informasi nama kontak/grup jika tersedia, jika tidak gunakan nomor
-    let displayName = message.contactName || message.groupName || message.from || message.from_number;
+    let displayName = message.contactName || message.groupName || chatIdentifier;
 
     // Format nomor WhatsApp (hapus kode negara dan tambahkan +)
-    // Gunakan from atau from_number tergantung sumber datanya
-    let senderNumber = message.from || message.from_number;
-    let formattedNumber = senderNumber;
+    let formattedNumber = chatIdentifier;
     if (formattedNumber.startsWith('62')) {
         formattedNumber = '+' + formattedNumber;
     } else if (formattedNumber.startsWith('0')) {
@@ -358,7 +419,7 @@ function createNewChatListItem(message) {
     // Buat elemen chat list item sesuai dengan struktur UI yang ada
     const chatItem = document.createElement('div');
     chatItem.className = 'chat-list-item';
-    chatItem.setAttribute('data-chat-number', senderNumber);
+    chatItem.setAttribute('data-chat-number', chatIdentifier);
 
     chatItem.innerHTML = `
         <div class="row align-items-center">
@@ -378,7 +439,7 @@ function createNewChatListItem(message) {
 
     // Tambahkan event listener untuk klik
     chatItem.addEventListener('click', function() {
-        console.log('Chat item clicked, sender:', senderNumber);
+        console.log('Chat item clicked, sender:', chatIdentifier);
         // Hapus kelas active dari semua item
         document.querySelectorAll('.chat-list-item').forEach(item => {
             item.classList.remove('active');
@@ -388,10 +449,10 @@ function createNewChatListItem(message) {
         this.classList.add('active');
 
         // Tampilkan detail chat di tengah
-        showChatDetails(senderNumber, displayName);
+        showChatDetails(chatIdentifier, displayName);
 
         // Load messages untuk chat ini (clear dulu sebelum load data baru)
-        loadMessagesForChat(senderNumber);
+        loadMessagesForChat(chatIdentifier);
     });
 
     // Tambahkan ke awal dari container
@@ -445,8 +506,8 @@ function loadMessagesForChat(chatId) {
         chatContainer.innerHTML = '<div class="text-center text-muted p-3"><div class="spinner-border spinner-border-sm me-2" role="status"></div> Memuat pesan...</div>';
     }
 
-    // Load messages dari database untuk chat tertentu
-    fetch(`/api/messages?from=${encodeURIComponent(chatId)}&limit=50`)
+    // Load messages dari database untuk chat tertentu - ambil pesan dari dan ke nomor ini
+    fetch(`/api/messages?chat=${encodeURIComponent(chatId)}&limit=50`)
         .then(response => {
             console.log('API response for chat messages:', response.status);
             return response.json();
@@ -455,7 +516,15 @@ function loadMessagesForChat(chatId) {
             console.log('Messages data for chat:', data);
             if (data.success) {
                 console.log('Displaying', data.messages.length, 'messages in chat');
-                displayMessagesInChat(data.messages);
+
+                // Urutkan pesan berdasarkan timestamp secara kronologis (lama ke baru)
+                const sortedMessages = [...data.messages].sort((a, b) => {
+                    const timeA = typeof a.timestamp === 'number' ? a.timestamp : new Date(a.timestamp).getTime() / 1000;
+                    const timeB = typeof b.timestamp === 'number' ? b.timestamp : new Date(b.timestamp).getTime() / 1000;
+                    return timeA - timeB; // Urutkan dari lama ke baru (kronologis)
+                });
+
+                displayMessagesInChat(sortedMessages);
             } else {
                 console.error('Error loading messages:', data.error);
                 // Tampilkan pesan kosong jika tidak ada pesan
@@ -876,16 +945,63 @@ function displayAllMessages(messages) {
         return timeB - timeA;
     });
 
-    // Buat daftar chat unik
-    const uniqueChats = new Map();
+    // Kelompokkan pesan berdasarkan nomor HP unik (baik dari from_number maupun to_number)
+    const groupedChats = new Map();
     messages.forEach(message => {
-        const chatId = message.from_number;
-        if (!uniqueChats.has(chatId)) {
-            uniqueChats.set(chatId, message);
+        // Tentukan nomor kontak terkait (dari from_number atau to_number)
+        let contactNumber = message.from_number || message.from;
+        let otherNumber = message.to_number || message.to;
+
+        // Gunakan nomor yang bukan dari kita sebagai identifier chat
+        // Jika pesan dari kita, maka kontaknya adalah to_number
+        // Jika pesan ke kita, maka kontaknya adalah from_number
+        let chatIdentifier;
+        if (message.is_from_me || message.isFromMe || message.fromMe) {
+            chatIdentifier = otherNumber;
+        } else {
+            chatIdentifier = contactNumber;
+        }
+
+        // Jika chatIdentifier tidak valid, coba gunakan fallback
+        if (!chatIdentifier) {
+            chatIdentifier = contactNumber || otherNumber;
+        }
+
+        if (!groupedChats.has(chatIdentifier)) {
+            groupedChats.set(chatIdentifier, {
+                messages: [],
+                lastMessage: null,
+                contactName: null
+            });
+        }
+
+        // Tambahkan pesan ke grup
+        groupedChats.get(chatIdentifier).messages.push(message);
+
+        // Update last message jika pesan ini lebih baru
+        const currentLast = groupedChats.get(chatIdentifier).lastMessage;
+        if (!currentLast ||
+            (typeof message.timestamp === 'number' ? message.timestamp : new Date(message.timestamp).getTime() / 1000) >
+            (typeof currentLast.timestamp === 'number' ? currentLast.timestamp : new Date(currentLast.timestamp).getTime() / 1000)) {
+            groupedChats.get(chatIdentifier).lastMessage = message;
+        }
+
+        // Update contact name jika tersedia
+        if (message.contact_name && !groupedChats.get(chatIdentifier).contactName) {
+            groupedChats.get(chatIdentifier).contactName = message.contact_name;
         }
     });
 
-    console.log('Unique chats found-2:', uniqueChats.size);
+    console.log('Grouped chats found:', groupedChats.size);
+
+    // Konversi map ke array dan urutkan berdasarkan contact_name
+    const sortedChats = Array.from(groupedChats.entries()).sort((a, b) => {
+        const nameA = a[1].contactName || a[0]; // Gunakan identifier jika contact_name tidak ada
+        const nameB = b[1].contactName || b[0];
+        return nameA.localeCompare(nameB);
+    });
+
+    console.log('Sorted chats by contact name:', sortedChats);
 
     // Tampilkan chat list
     const chatListContainer = document.querySelector('.chat-column');
@@ -895,33 +1011,24 @@ function displayAllMessages(messages) {
         chatListContainer.innerHTML = '';
 
         // Tambahkan setiap chat ke list
-        uniqueChats.forEach((message, chatId) => {
-            console.log('Adding chat to list:', chatId);
-            // Format nomor WhatsApp
-            let formattedNumber = chatId;
-            if (formattedNumber.startsWith('62')) {
-                formattedNumber = '+' + formattedNumber;
-            } else if (formattedNumber.startsWith('0')) {
-                formattedNumber = '+62' + formattedNumber.substring(1);
-            }
+        sortedChats.forEach(([chatIdentifier, chatData]) => {
+            console.log('Adding chat to list:', chatIdentifier);
 
-            // Ambil pesan terakhir dari chat ini
-            const filteredMessages = messages.filter(msg => msg.from_number === chatId);
-            if (filteredMessages.length === 0) return; // Skip jika tidak ada pesan
+            const lastMessage = chatData.lastMessage;
+            const contactName = chatData.contactName;
 
-            const lastMessage = filteredMessages
-                .sort((a, b) => {
-                    const timeA = typeof a.timestamp === 'number' ? a.timestamp : new Date(a.timestamp).getTime() / 1000;
-                    const timeB = typeof b.timestamp === 'number' ? b.timestamp : new Date(b.timestamp).getTime() / 1000;
-                    return timeB - timeA;
-                })[0];
+            // Gunakan contact_name jika tersedia, jika tidak gunakan nomor
+            let displayName = contactName || chatIdentifier;
 
-            // Gunakan nama kontak atau grup jika tersedia, jika tidak gunakan nomor
-            let displayName = lastMessage.contact_name || lastMessage.group_name || formattedNumber;
-
-            // Jika ini grup, gunakan nama grup sebagai display name
-            if (lastMessage.group_name) {
-                displayName = lastMessage.group_name;
+            // Format nomor WhatsApp jika displayName adalah nomor
+            let formattedNumber = displayName;
+            if (!contactName && typeof displayName === 'string') {
+                if (formattedNumber.startsWith('62')) {
+                    formattedNumber = '+' + formattedNumber;
+                } else if (formattedNumber.startsWith('0')) {
+                    formattedNumber = '+62' + formattedNumber.substring(1);
+                }
+                displayName = formattedNumber;
             }
 
             // Format timestamp
@@ -938,7 +1045,7 @@ function displayAllMessages(messages) {
             // Buat elemen chat list item sesuai dengan struktur UI yang ada
             const chatItem = document.createElement('div');
             chatItem.className = 'chat-list-item';
-            chatItem.setAttribute('data-chat-number', chatId);
+            chatItem.setAttribute('data-chat-number', chatIdentifier);
 
             chatItem.innerHTML = `
                 <div class="row align-items-center">
@@ -949,7 +1056,6 @@ function displayAllMessages(messages) {
                     <div class="col">
                         <div class="d-flex align-items-center">
                             <strong>${displayName}</strong>
-                            <span class="badge badge-outline text-red ms-2" style="font-size: 0.6rem;">Baru</span>
                             <span class="float-end text-muted" style="font-size: 0.8rem;">${timeString}</span>
                         </div>
                         <div class="text-truncate text-muted" style="font-size: 0.85rem;">${lastMessage.body.substring(0, 50) + (lastMessage.body.length > 50 ? '...' : '')}</div>
@@ -959,7 +1065,7 @@ function displayAllMessages(messages) {
 
             // Tambahkan event listener untuk klik
             chatItem.addEventListener('click', function() {
-                console.log('Chat item clicked:', chatId);
+                console.log('Chat item clicked:', chatIdentifier);
                 // Hapus kelas active dari semua item
                 document.querySelectorAll('.chat-list-item').forEach(item => {
                     item.classList.remove('active');
@@ -969,10 +1075,10 @@ function displayAllMessages(messages) {
                 this.classList.add('active');
 
                 // Tampilkan detail chat di tengah
-                showChatDetails(chatId, formattedNumber);
+                showChatDetails(chatIdentifier, displayName);
 
-                // Load messages untuk chat ini
-                loadMessagesForChat(chatId);
+                // Load messages untuk chat ini (ambil pesan dari dan ke nomor ini)
+                loadMessagesForChat(chatIdentifier);
             });
 
             // Tambahkan ke container

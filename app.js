@@ -366,7 +366,11 @@ async function saveMessageToDatabase(message) {
       isRead: message.isRead,
       isSent: message.isSent,
       isDelivered: message.isDelivered,
-      hasMedia: message.hasMedia || false
+      hasMedia: message.hasMedia || false,
+      is_from_me: message.fromMe ? 1 : 0,  // Field tambahan untuk UI
+      is_sent: message.isSent ? 1 : 0,
+      is_delivered: message.isDelivered ? 1 : 0,
+      is_read: message.isRead ? 1 : 0
     });
   } catch (error) {
     logger.error('Error saving message to database:', error.message);
@@ -526,21 +530,29 @@ app.get('/api/messages', async (req, res) => {
     const offset = parseInt(req.query.offset) || 0;
     const from = req.query.from || null;
     const to = req.query.to || null;
+    const chat = req.query.chat || null; // New parameter to get messages for a specific chat (either from or to)
     const type = req.query.type || null;
 
     let query = 'SELECT * FROM messages';
     let params = [];
     let whereClause = [];
 
-    if (from) {
-      whereClause.push('from_number = $1');
-      params.push(from);
-    }
+    if (chat) {
+      // Jika parameter chat disediakan, ambil pesan dari atau ke nomor tersebut
+      whereClause.push('(from_number = $1 OR to_number = $1)');
+      params.push(chat);
+    } else {
+      // Jika tidak ada parameter chat, gunakan logika lama
+      if (from) {
+        whereClause.push('from_number = $1');
+        params.push(from);
+      }
 
-    if (to) {
-      const paramIndex = whereClause.length + 1;
-      whereClause.push(`to_number = $${paramIndex}`);
-      params.push(to);
+      if (to) {
+        const paramIndex = whereClause.length + 1;
+        whereClause.push(`to_number = $${paramIndex}`);
+        params.push(to);
+      }
     }
 
     if (type) {
