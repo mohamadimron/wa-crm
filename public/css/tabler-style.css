@@ -11,3 +11,118 @@ body {
     padding-top: 2rem;
     padding-bottom: 2rem;
 }
+
+/* Improved chat list item styling */
+.chat-list-item {
+    border-bottom: 1px solid var(--tblr-border-color);
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border-left: 3px solid transparent;
+    text-decoration: none;
+}
+
+.chat-list-item:hover {
+    background-color: var(--tblr-gray-100);
+}
+
+.chat-list-item.active {
+    background-color: var(--tblr-blue-50);
+    border-left: 3px solid #25D366;
+}
+
+.chat-list-item .avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    line-height: 1;
+    border-radius: 50%;
+    display: inline-block;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.chat-list-item .unread-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #25D366;
+    color: white;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    padding: 0 4px;
+}
+
+.chat-list-item .contact-name {
+    font-weight: 500;
+    color: var(--tblr-gray-900);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-list-item .last-message {
+    font-size: 0.85rem;
+    color: var(--tblr-gray-600);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.chat-list-item .timestamp {
+    font-size: 0.75rem;
+    color: var(--tblr-gray-500);
+    white-space: nowrap;
+}
+
+/* Improved message display styling */
+.message-received {
+    background-color: #ffffff;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px 8px 8px 0;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    max-width: 75%;
+    clear: both;
+    box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.message-sent {
+    background-color: #dcf8c6;
+    border-radius: 8px 8px 0 8px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    margin-left: auto;
+    max-width: 75%;
+    clear: both;
+    box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.message-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 4px;
+}
+
+.message-time {
+    font-size: 0.7rem;
+    color: var(--tblr-gray-500);
+    margin-right: 5px;
+}
+
+.message-status {
+    display: inline-block;
+    vertical-align: middle;
+}

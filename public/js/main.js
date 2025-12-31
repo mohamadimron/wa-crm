@@ -316,12 +316,12 @@ function updateChatListWithNewMessage(message) {
             // Juga update avatar dengan nama yang baru
             const avatarElement = existingChatItem.querySelector('.avatar');
             if (avatarElement) {
-                avatarElement.style.backgroundImage = `url(https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0D8ABC&color=fff)`;
+                avatarElement.style.backgroundImage = `url(https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0D8ABC&color=fff&size=32)`;
             }
         }
 
         // Update timestamp - handle both Unix timestamp (number) and ISO string
-        const timestampElement = existingChatItem.querySelector('.float-end.text-muted');
+        const timestampElement = existingChatItem.querySelector('.text-muted small');
         if (timestampElement) {
             let timestamp;
             if (typeof message.timestamp === 'number') {
@@ -424,15 +424,19 @@ function createNewChatListItem(message) {
     chatItem.innerHTML = `
         <div class="row align-items-center">
             <div class="col-auto position-relative">
-                <span class="avatar avatar-sm" style="background-image: url(https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0D8ABC&color=fff)"></span>
+                <span class="avatar avatar-sm" style="background-image: url(https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0D8ABC&color=fff&size=32)"></span>
                 <span class="badge badge-outline text-green position-absolute top-0 start-100 translate-middle rounded-pill unread-count">0</span>
             </div>
             <div class="col">
-                <div class="d-flex align-items-center">
-                    <strong>${displayName}</strong>
-                    <span class="float-end text-muted" style="font-size: 0.8rem;">${timeString}</span>
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex flex-column">
+                        <strong class="contact-name text-truncate" style="max-width: 200px;">${displayName}</strong>
+                        <div class="last-message text-truncate">${message.body.substring(0, 50) + (message.body.length > 50 ? '...' : '')}</div>
+                    </div>
+                    <div class="text-end">
+                        <small class="timestamp text-muted">${timeString}</small>
+                    </div>
                 </div>
-                <div class="text-truncate text-muted" style="font-size: 0.85rem;">${message.body.substring(0, 50) + (message.body.length > 50 ? '...' : '')}</div>
             </div>
         </div>
     `;
@@ -1050,15 +1054,19 @@ function displayAllMessages(messages) {
             chatItem.innerHTML = `
                 <div class="row align-items-center">
                     <div class="col-auto position-relative">
-                        <span class="avatar avatar-sm" style="background-image: url(https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0D8ABC&color=fff)"></span>
+                        <span class="avatar avatar-sm" style="background-image: url(https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0D8ABC&color=fff&size=32)"></span>
                         <span class="badge badge-outline text-green position-absolute top-0 start-100 translate-middle rounded-pill unread-count">0</span>
                     </div>
                     <div class="col">
-                        <div class="d-flex align-items-center">
-                            <strong>${displayName}</strong>
-                            <span class="float-end text-muted" style="font-size: 0.8rem;">${timeString}</span>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex flex-column">
+                                <strong class="contact-name text-truncate" style="max-width: 200px;">${displayName}</strong>
+                                <div class="last-message text-truncate">${lastMessage.body.substring(0, 50) + (lastMessage.body.length > 50 ? '...' : '')}</div>
+                            </div>
+                            <div class="text-end">
+                                <small class="timestamp text-muted">${timeString}</small>
+                            </div>
                         </div>
-                        <div class="text-truncate text-muted" style="font-size: 0.85rem;">${lastMessage.body.substring(0, 50) + (lastMessage.body.length > 50 ? '...' : '')}</div>
                     </div>
                 </div>
             `;
