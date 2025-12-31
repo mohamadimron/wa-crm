@@ -72,7 +72,7 @@ whatsappClient.on('ready', () => {
       try {
         logger.info('WhatsApp ready - initiating message history load...');
         const messages = await loadMessagesFromWhatsApp(null, 100);
-        logger.info(`Completed loading ${messages.length} messages from WhatsApp history`);
+        logger.info(`Completed loading ${messages.length} messages from WhatsApp history-1`);
 
         // Kirim event ke semua klien bahwa pesan telah dimuat
         io.emit('messages_loaded', {
@@ -138,21 +138,19 @@ function setupMessageHandlers() {
   whatsappClient.on('message', async (message) => {
     logger.info(`Received message from ${message.from}: ${message.body}`);
     try {
+      // Dapatkan informasi chat untuk menentukan nama kontak atau grup
+      const chat = await whatsappClient.getChatById(message.from);
+
+      // Tambahkan informasi kontak atau grup ke objek pesan
+      if (chat && chat.isGroup) {
+        message.groupName = chat.name;
+      } else {
+        message.contactName = chat?.name || null;
+      }
+
+      // Simpan pesan ke database (ini akan mengirim ke klien socket)
       await saveMessageToDatabase(message);
       logger.debug(`Message ${message.id._serialized} saved to database`);
-      // Broadcast pesan ke semua klien socket
-      io.emit('new_message', {
-        id: message.id._serialized,
-        from: message.from,
-        to: message.to,
-        body: message.body,
-        type: message.type,
-        timestamp: message.timestamp,
-        fromMe: message.fromMe,
-        is_sent: message.fromMe ? 1 : 0,
-        hasMedia: message.hasMedia || false
-      });
-      logger.info(`New message event emitted to all clients: ${message.id._serialized}`);
     } catch (error) {
       logger.error('Error handling received message:', error.message);
     }
@@ -191,26 +189,30 @@ function setupMessageHandlers() {
   });
 
   // Event handler untuk pesan yang dikirim
-  whatsappClient.on('message_create', (message) => {
+  whatsappClient.on('message_create', async (message) => {
     logger.debug(`Message created: ${message.body}`);
     try {
       // Simpan pesan yang dikirim oleh user
       if (message.fromMe) {
         logger.info(`Saving sent message from user: ${message.body}`);
-        saveMessageToDatabase(message);
 
-        // Kirim pesan ke klien
-        io.emit('new_message', {
-          id: message.id._serialized,
-          from: message.from,
-          to: message.to,
-          body: message.body,
-          type: message.type,
-          timestamp: message.timestamp,
-          fromMe: message.fromMe,
-          is_sent: message.fromMe ? 1 : 0,
-          hasMedia: message.hasMedia || false
-        });
+        // Dapatkan informasi chat untuk menentukan nama kontak atau grup
+        try {
+          const chat = await whatsappClient.getChatById(message.to);
+
+          // Tambahkan informasi kontak atau grup ke objek pesan
+          if (chat && chat.isGroup) {
+            message.groupName = chat.name;
+          } else {
+            message.contactName = chat?.name || null;
+          }
+        } catch (error) {
+          logger.error('Error getting chat info for sent message:', error.message);
+        }
+
+        // Simpan pesan ke database (ini akan mengirim ke klien socket)
+        await saveMessageToDatabase(message);
+        logger.debug(`Sent message ${message.id._serialized} saved to database`);
       }
     } catch (error) {
       logger.error('Error handling created message:', error.message);
@@ -277,11 +279,28 @@ async function saveMessageToDatabase(message) {
       mediaCaption = message.caption || message.body || null;
     }
 
+    // Ekstrak informasi kontak dan grup dari pesan
+    let contactName = message.contactName || null;
+    let groupName = message.groupName || null;
+
+    // Jika informasi kontak/grup belum ada, coba ekstrak dari data pesan
+    if (!contactName && !groupName) {
+      // Jika pesan dari grup, ambil nama grup
+      if (message.from && message.from.includes('@g.us')) {
+        groupName = message._data?.notifyName || message._data?.pushname || null;
+      } else {
+        // Jika pesan dari kontak individual, ambil nama kontak
+        contactName = message._data?.notifyName || message._data?.pushname || null;
+      }
+    }
+
     // Simpan pesan ke database
     const insertQuery = `INSERT INTO messages (
         id_message,
         from_number,
         to_number,
+        contact_name,
+        group_name,
         body,
         type,
         subtype,
@@ -300,12 +319,14 @@ async function saveMessageToDatabase(message) {
         media_caption,
         device_id,
         source
-      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21)`;
+      ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23)`;
 
     const result = await dbManager.run(insertQuery, [
       message.id._serialized,
       message.from,
       message.to,
+      contactName,
+      groupName,
       message.body || '',
       message.type,
       message.subtype || null, // subtype untuk pesan seperti quoted message
@@ -329,10 +350,13 @@ async function saveMessageToDatabase(message) {
     logger.info(`Message ${message.id._serialized} successfully saved to database`);
 
     // Kirim pesan ke semua klien socket setelah berhasil disimpan
+    // Hanya kirim dari sini untuk menghindari duplikasi
     io.emit('new_message', {
       id: message.id._serialized,
       from: message.from,
       to: message.to,
+      contactName: contactName,
+      groupName: groupName,
       body: message.body,
       type: message.type,
       subtype: message.subtype || null,
@@ -404,6 +428,14 @@ async function loadMessagesFromWhatsApp(chatId = null, limit = 100) {
       for (const message of messages) {
         processedCount++;
         logger.debug(`Processing message ${processedCount}: ${message.id._serialized} from ${message.from} (type: ${message.type})`);
+
+        // Tambahkan informasi kontak dan grup ke pesan sebelum menyimpan
+        // Jika ini pesan dari grup, tambahkan nama grup
+        if (chat.isGroup) {
+          message.groupName = chat.name;
+        } else {
+          message.contactName = chat.name;
+        }
 
         // Simpan pesan ke database jika belum ada
         try {
@@ -596,7 +628,7 @@ io.on('connection', (socket) => {
           try {
             logger.info('WhatsApp ready - initiating message history load...');
             const messages = await loadMessagesFromWhatsApp(null, 100);
-            logger.info(`Completed loading ${messages.length} messages from WhatsApp history`);
+            logger.info(`Completed loading ${messages.length} messages from WhatsApp history-2`);
           } catch (error) {
             logger.error('Error loading message history:', error.message);
           }
@@ -741,13 +773,16 @@ io.on('connection', (socket) => {
 
       const messages = await loadMessagesFromWhatsApp(chatId, limit);
 
-      socket.emit('messages_loaded', {
+      // Kirim pesan ke semua klien yang terhubung, bukan hanya ke pengirim
+      io.emit('messages_loaded', {
         success: true,
         count: messages.length,
         messages: messages.map(msg => ({
           id: msg.id._serialized,
           from: msg.from,
           to: msg.to,
+          contactName: msg.contactName || null,
+          groupName: msg.groupName || null,
           body: msg.body,
           type: msg.type,
           timestamp: msg.timestamp,

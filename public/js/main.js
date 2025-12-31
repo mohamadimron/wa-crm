@@ -133,7 +133,7 @@ function updateChatListFromMessages(messages) {
         }
     });
 
-    console.log('Unique chats found:', uniqueChats.size);
+    console.log('Unique chats found-1:', uniqueChats.size);
 
     // Tampilkan chat list
     const chatListContainer = document.querySelector('.chat-column');
@@ -261,6 +261,19 @@ function updateChatListWithNewMessage(message) {
             console.log('Updated last message text:', message.body.substring(0, 50) + (message.body.length > 50 ? '...' : ''));
         }
 
+        // Update nama kontak/grup jika informasi tersedia
+        const nameElement = existingChatItem.querySelector('strong');
+        if (nameElement && (message.contactName || message.groupName)) {
+            const displayName = message.groupName || message.contactName;
+            nameElement.textContent = displayName;
+
+            // Juga update avatar dengan nama yang baru
+            const avatarElement = existingChatItem.querySelector('.avatar');
+            if (avatarElement) {
+                avatarElement.style.backgroundImage = `url(https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0D8ABC&color=fff)`;
+            }
+        }
+
         // Update timestamp - handle both Unix timestamp (number) and ISO string
         const timestampElement = existingChatItem.querySelector('.float-end.text-muted');
         if (timestampElement) {
@@ -308,6 +321,9 @@ function createNewChatListItem(message) {
         return;
     }
 
+    // Gunakan informasi nama kontak/grup jika tersedia, jika tidak gunakan nomor
+    let displayName = message.contactName || message.groupName || message.from || message.from_number;
+
     // Format nomor WhatsApp (hapus kode negara dan tambahkan +)
     // Gunakan from atau from_number tergantung sumber datanya
     let senderNumber = message.from || message.from_number;
@@ -318,7 +334,13 @@ function createNewChatListItem(message) {
         formattedNumber = '+62' + formattedNumber.substring(1);
     }
 
+    // Jika ini grup, gunakan nama grup sebagai display name
+    if (message.groupName) {
+        displayName = message.groupName;
+    }
+
     console.log('Formatted number:', formattedNumber);
+    console.log('Display name:', displayName);
 
     // Format timestamp - handle both Unix timestamp (number) and ISO string
     let timestamp;
@@ -341,12 +363,12 @@ function createNewChatListItem(message) {
     chatItem.innerHTML = `
         <div class="row align-items-center">
             <div class="col-auto position-relative">
-                <span class="avatar avatar-sm" style="background-image: url(https://ui-avatars.com/api/?name=${encodeURIComponent(formattedNumber)}&background=0D8ABC&color=fff)"></span>
+                <span class="avatar avatar-sm" style="background-image: url(https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0D8ABC&color=fff)"></span>
                 <span class="badge badge-outline text-green position-absolute top-0 start-100 translate-middle rounded-pill unread-count">0</span>
             </div>
             <div class="col">
                 <div class="d-flex align-items-center">
-                    <strong>${formattedNumber}</strong>
+                    <strong>${displayName}</strong>
                     <span class="float-end text-muted" style="font-size: 0.8rem;">${timeString}</span>
                 </div>
                 <div class="text-truncate text-muted" style="font-size: 0.85rem;">${message.body.substring(0, 50) + (message.body.length > 50 ? '...' : '')}</div>
@@ -366,7 +388,7 @@ function createNewChatListItem(message) {
         this.classList.add('active');
 
         // Tampilkan detail chat di tengah
-        showChatDetails(senderNumber, formattedNumber);
+        showChatDetails(senderNumber, displayName);
 
         // Load messages untuk chat ini (clear dulu sebelum load data baru)
         loadMessagesForChat(senderNumber);
@@ -517,8 +539,38 @@ function displayMessagesInChat(messages) {
             }
         }
 
+        // Tampilkan pesan berdasarkan type-nya
+        let messageContent = '';
+        if (message.type === 'image' || message.type === 'video' || message.type === 'document' || message.type === 'ptt' || message.type === 'sticker') {
+            // Untuk pesan media, tampilkan informasi media
+            const mediaTypeLabel = message.type === 'image' ? '📷 Gambar' :
+                                  message.type === 'video' ? '🎬 Video' :
+                                  message.type === 'document' ? '📄 Dokumen' :
+                                  message.type === 'ptt' ? '🎤 Pesan Suara' :
+                                  message.type === 'sticker' ? '💟 Stiker' : '📎 Media';
+            messageContent = `
+                <div class="message-media">
+                    <div class="media-preview">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M15 8h.01" />
+                            <path d="M12 20h-5a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3h8a3 3 0 0 1 3 3v5" />
+                            <path d="M4 15l4 -4c.928 -.893 2.392 -.893 3.32 0l3 3" />
+                            <path d="M14 14l1 -1c.928 -.893 2.392 -.893 3.32 0l2 2" />
+                            <path d="M3 17l3 3l3 -3" />
+                        </svg>
+                        <div class="media-type">${mediaTypeLabel}</div>
+                    </div>
+                    <div class="media-caption">${message.body || ''}</div>
+                </div>
+            `;
+        } else {
+            // Untuk pesan teks biasa
+            messageContent = `<div class="message-text">${message.body}</div>`;
+        }
+
         messageElement.innerHTML = `
-            <div class="message-text">${message.body}</div>
+            ${messageContent}
             <div class="message-footer d-flex align-items-center">
                 <span class="message-time text-muted" style="font-size: 0.7rem;">${timeString}</span>
                 ${statusIcon}
@@ -741,10 +793,10 @@ document.addEventListener('DOMContentLoaded', function() {
 
     console.log('DOM loaded, initializing chat UI...');
 
-    // Muat pesan-pesan dari database saat halaman dimuat
+    // Muat pesan-pesan dari WhatsApp saat halaman dimuat (menggunakan metode yang sama seperti load dari WA)
     setTimeout(() => {
-        console.log('Loading all messages from database...');
-        loadAllMessagesFromDatabase();
+        console.log('Loading all messages from WhatsApp...');
+        socket.emit('load_messages_from_whatsapp', { limit: 100 });
     }, 1000); // Delay 1 detik untuk memastikan koneksi socket sudah siap
 
     // Tambahkan event listener untuk tombol connect
@@ -833,7 +885,7 @@ function displayAllMessages(messages) {
         }
     });
 
-    console.log('Unique chats found:', uniqueChats.size);
+    console.log('Unique chats found-2:', uniqueChats.size);
 
     // Tampilkan chat list
     const chatListContainer = document.querySelector('.chat-column');
@@ -854,13 +906,23 @@ function displayAllMessages(messages) {
             }
 
             // Ambil pesan terakhir dari chat ini
-            const lastMessage = messages
-                .filter(msg => msg.from_number === chatId)
+            const filteredMessages = messages.filter(msg => msg.from_number === chatId);
+            if (filteredMessages.length === 0) return; // Skip jika tidak ada pesan
+
+            const lastMessage = filteredMessages
                 .sort((a, b) => {
                     const timeA = typeof a.timestamp === 'number' ? a.timestamp : new Date(a.timestamp).getTime() / 1000;
                     const timeB = typeof b.timestamp === 'number' ? b.timestamp : new Date(b.timestamp).getTime() / 1000;
                     return timeB - timeA;
                 })[0];
+
+            // Gunakan nama kontak atau grup jika tersedia, jika tidak gunakan nomor
+            let displayName = lastMessage.contact_name || lastMessage.group_name || formattedNumber;
+
+            // Jika ini grup, gunakan nama grup sebagai display name
+            if (lastMessage.group_name) {
+                displayName = lastMessage.group_name;
+            }
 
             // Format timestamp
             let timestamp;
@@ -881,12 +943,12 @@ function displayAllMessages(messages) {
             chatItem.innerHTML = `
                 <div class="row align-items-center">
                     <div class="col-auto position-relative">
-                        <span class="avatar avatar-sm" style="background-image: url(https://ui-avatars.com/api/?name=${encodeURIComponent(formattedNumber)}&background=0D8ABC&color=fff)"></span>
+                        <span class="avatar avatar-sm" style="background-image: url(https://ui-avatars.com/api/?name=${encodeURIComponent(displayName)}&background=0D8ABC&color=fff)"></span>
                         <span class="badge badge-outline text-green position-absolute top-0 start-100 translate-middle rounded-pill unread-count">0</span>
                     </div>
                     <div class="col">
                         <div class="d-flex align-items-center">
-                            <strong>${formattedNumber}</strong>
+                            <strong>${displayName}</strong>
                             <span class="badge badge-outline text-red ms-2" style="font-size: 0.6rem;">Baru</span>
                             <span class="float-end text-muted" style="font-size: 0.8rem;">${timeString}</span>
                         </div>

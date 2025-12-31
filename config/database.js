@@ -26,6 +26,8 @@ class PostgreSQLManager {
           id_message TEXT PRIMARY KEY,
           from_number TEXT,
           to_number TEXT,
+          contact_name TEXT,
+          group_name TEXT,
           body TEXT,
           type TEXT,
           subtype TEXT,
@@ -48,6 +50,33 @@ class PostgreSQLManager {
           updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
       `);
+
+      // Pastikan kolom-kolom baru sudah ada di tabel
+      try {
+        // Cek dan tambahkan kolom contact_name jika belum ada
+        await this.pool.query(`
+          DO $$
+          BEGIN
+            IF NOT EXISTS (SELECT 1 FROM information_schema.columns
+                           WHERE table_name='messages' AND column_name='contact_name') THEN
+              ALTER TABLE messages ADD COLUMN contact_name TEXT;
+            END IF;
+          END $$;
+        `);
+
+        // Cek dan tambahkan kolom group_name jika belum ada
+        await this.pool.query(`
+          DO $$
+          BEGIN
+            IF NOT EXISTS (SELECT 1 FROM information_schema.columns
+                           WHERE table_name='messages' AND column_name='group_name') THEN
+              ALTER TABLE messages ADD COLUMN group_name TEXT;
+            END IF;
+          END $$;
+        `);
+      } catch (err) {
+        console.error('Error checking/adding columns:', err.stack);
+      }
       console.log('Messages table ready in PostgreSQL.');
 
       // Create logs table if not exists
