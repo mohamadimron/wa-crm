@@ -8,6 +8,9 @@ console.log('Socket connection created:', socket ? 'SUCCESS' : 'FAILED');
 // Flag untuk mencegah multiple initialization
 let isAppInitialized = false;
 
+// Track chat yang sedang aktif
+let activeChatId = null;
+
 // Array untuk menyimpan log yang diterima sebelum DOM siap
 let pendingLogs = [];
 console.log('Pending logs array initialized');
@@ -217,56 +220,73 @@ function addMessageToChat(message) {
         return;
     }
 
-    // Format timestamp - data dari socket menggunakan Unix timestamp, dari database menggunakan ISO string
-    let timestamp;
-    if (typeof message.timestamp === 'number') {
-        // Jika timestamp adalah number (dari socket), konversi dari Unix timestamp
-        timestamp = new Date(message.timestamp * 1000);
+    // Tentukan nomor kontak terkait (dari from_number atau to_number)
+    let contactNumber = message.from_number || message.from;
+    let otherNumber = message.to_number || message.to;
+
+    // Gunakan nomor yang bukan dari kita sebagai identifier chat
+    // Jika pesan dari kita, maka kontaknya adalah to_number
+    // Jika pesan ke kita, maka kontaknya adalah from_number
+    let messageChatIdentifier;
+    if (message.is_from_me || message.isFromMe || message.fromMe) {
+        messageChatIdentifier = otherNumber;
     } else {
-        // Jika timestamp adalah string (dari database), buat Date object langsung
-        timestamp = new Date(message.timestamp);
+        messageChatIdentifier = contactNumber;
     }
 
-    const timeString = timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-    // Buat elemen pesan sesuai dengan struktur UI
-    const messageElement = document.createElement('div');
-    // Gunakan is_from_me field dari database untuk menentukan kelas
-    const isFromMe = message.is_from_me === 1 || message.isFromMe === true || message.fromMe === true;
-    messageElement.className = isFromMe ? 'message-sent' : 'message-received';
-
-    // Tambahkan status centang ganda atau centang tunggal berdasarkan status pesan
-    let statusIcon = '';
-    if (isFromMe) {
-        // Tampilkan status berdasarkan apakah pesan terkirim, diterima, atau dibaca
-        if (message.is_read === 1 || message.isRead === true) {
-            // Dua centang biru (dibaca)
-            statusIcon = '<span class="message-status"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-filled text-primary" width="12" height="12" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 3a1 1 0 0 1 .117 1.993l-.117 .007h-12a1 1 0 0 1 -.117 -1.993l.117 -.007h12zm2 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14zm-7 4a1 1 0 0 1 .117 1.993l-.117 .007h-7a1 1 0 0 1 -.117 -1.993l.117 -.007h7zm7 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14zm-7 4a1 1 0 0 1 .117 1.993l-.117 .007h-7a1 1 0 0 1 -.117 -1.993l.117 -.007h7z" /></svg></span>';
-        } else if (message.is_delivered === 1 || message.isDelivered === true) {
-            // Dua centang abu-abu (terkirim)
-            statusIcon = '<span class="message-status"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-filled" width="12" height="12" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 3a1 1 0 0 1 .117 1.993l-.117 .007h-12a1 1 0 0 1 -.117 -1.993l.117 -.007h12zm2 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14zm-7 4a1 1 0 0 1 .117 1.993l-.117 .007h-7a1 1 0 0 1 -.117 -1.993l.117 -.007h7zm7 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14zm-7 4a1 1 0 0 1 .117 1.993l-.117 .007h-7a1 1 0 0 1 -.117 -1.993l.117 -.007h7z" /></svg></span>';
-        } else if (message.is_sent === 1 || message.isSent === true) {
-            // Satu centang abu-abu (terkirim ke server)
-            statusIcon = '<span class="message-status"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-filled" width="12" height="12" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 3a1 1 0 0 1 .117 1.993l-.117 .007h-12a1 1 0 0 1 -.117 -1.993l.117 -.007h12zm2 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14z" /></svg></span>';
+    // Hanya tambahkan pesan ke detail chat jika ini adalah chat yang sedang aktif
+    if (activeChatId && activeChatId === messageChatIdentifier) {
+        // Format timestamp - data dari socket menggunakan Unix timestamp, dari database menggunakan ISO string
+        let timestamp;
+        if (typeof message.timestamp === 'number') {
+            // Jika timestamp adalah number (dari socket), konversi dari Unix timestamp
+            timestamp = new Date(message.timestamp * 1000);
         } else {
-            // Centang kosong (belum terkirim)
-            statusIcon = '<span class="message-status"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="12" height="12" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 3a1 1 0 0 1 .117 1.993l-.117 .007h-12a1 1 0 0 1 -.117 -1.993l.117 -.007h12zm2 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14z" /></svg></span>';
+            // Jika timestamp adalah string (dari database), buat Date object langsung
+            timestamp = new Date(message.timestamp);
         }
+
+        const timeString = timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        // Buat elemen pesan sesuai dengan struktur UI
+        const messageElement = document.createElement('div');
+        // Gunakan is_from_me field dari database untuk menentukan kelas
+        const isFromMe = message.is_from_me === 1 || message.isFromMe === true || message.fromMe === true;
+        messageElement.className = isFromMe ? 'message-sent' : 'message-received';
+
+        // Tambahkan status centang ganda atau centang tunggal berdasarkan status pesan
+        let statusIcon = '';
+        if (isFromMe) {
+            // Tampilkan status berdasarkan apakah pesan terkirim, diterima, atau dibaca
+            if (message.is_read === 1 || message.isRead === true) {
+                // Dua centang biru (dibaca)
+                statusIcon = '<span class="message-status"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-filled text-primary" width="12" height="12" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 3a1 1 0 0 1 .117 1.993l-.117 .007h-12a1 1 0 0 1 -.117 -1.993l.117 -.007h12zm2 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14zm-7 4a1 1 0 0 1 .117 1.993l-.117 .007h-7a1 1 0 0 1 -.117 -1.993l.117 -.007h7zm7 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14zm-7 4a1 1 0 0 1 .117 1.993l-.117 .007h-7a1 1 0 0 1 -.117 -1.993l.117 -.007h7z" /></svg></span>';
+            } else if (message.is_delivered === 1 || message.isDelivered === true) {
+                // Dua centang abu-abu (terkirim)
+                statusIcon = '<span class="message-status"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-filled" width="12" height="12" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 3a1 1 0 0 1 .117 1.993l-.117 .007h-12a1 1 0 0 1 -.117 -1.993l.117 -.007h12zm2 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14zm-7 4a1 1 0 0 1 .117 1.993l-.117 .007h-7a1 1 0 0 1 -.117 -1.993l.117 -.007h7zm7 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14zm-7 4a1 1 0 0 1 .117 1.993l-.117 .007h-7a1 1 0 0 1 -.117 -1.993l.117 -.007h7z" /></svg></span>';
+            } else if (message.is_sent === 1 || message.isSent === true) {
+                // Satu centang abu-abu (terkirim ke server)
+                statusIcon = '<span class="message-status"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-filled" width="12" height="12" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 3a1 1 0 0 1 .117 1.993l-.117 .007h-12a1 1 0 0 1 -.117 -1.993l.117 -.007h12zm2 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14z" /></svg></span>';
+            } else {
+                // Centang kosong (belum terkirim)
+                statusIcon = '<span class="message-status"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="12" height="12" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 3a1 1 0 0 1 .117 1.993l-.117 .007h-12a1 1 0 0 1 -.117 -1.993l.117 -.007h12zm2 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14z" /></svg></span>';
+            }
+        }
+
+        messageElement.innerHTML = `
+            <div class="message-text">${message.body}</div>
+            <div class="message-footer d-flex align-items-center">
+                <span class="message-time text-muted" style="font-size: 0.7rem;">${timeString}</span>
+                ${statusIcon}
+            </div>
+        `;
+
+        // Tambahkan ke container
+        chatContainer.appendChild(messageElement);
+
+        // Scroll ke bawah
+        chatContainer.scrollTop = chatContainer.scrollHeight;
     }
-
-    messageElement.innerHTML = `
-        <div class="message-text">${message.body}</div>
-        <div class="message-footer d-flex align-items-center">
-            <span class="message-time text-muted" style="font-size: 0.7rem;">${timeString}</span>
-            ${statusIcon}
-        </div>
-    `;
-
-    // Tambahkan ke container
-    chatContainer.appendChild(messageElement);
-
-    // Scroll ke bawah
-    chatContainer.scrollTop = chatContainer.scrollHeight;
 }
 
 // Fungsi untuk memperbarui chat list dengan pesan baru
@@ -517,6 +537,9 @@ function showChatDetails(chatId, chatName) {
 // Fungsi untuk memuat pesan-pesan untuk chat tertentu
 function loadMessagesForChat(chatId) {
     console.log('Loading messages for chat:', chatId);
+
+    // Set active chat ID
+    activeChatId = chatId;
 
     // Clear dulu UI chat sebelum load data baru
     const chatContainer = document.getElementById('chat-container');
