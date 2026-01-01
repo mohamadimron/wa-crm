@@ -33,6 +33,9 @@ const io = socketIo(server);
 let whatsappConnected = false;
 let whatsappInitializing = false;
 
+// Import Profile Picture Manager
+const ProfilePictureManager = require('./utils/profilePictureManager');
+
 // Inisialisasi WhatsApp client
 const whatsappClient = new Client({
   authStrategy: new LocalAuth({
@@ -52,6 +55,9 @@ const whatsappClient = new Client({
     ]
   }
 });
+
+// Initialize Profile Picture Manager
+const profilePictureManager = new ProfilePictureManager(whatsappClient);
 
 // Flag untuk memastikan handler hanya di-setup sekali
 let messageHandlersSetup = false;
@@ -148,14 +154,12 @@ function setupMessageHandlers() {
         message.contactName = chat?.name || null;
       }
 
-      // Ambil profile picture URL jika tersedia
+      // Ambil profile picture URL menggunakan ProfilePictureManager
       try {
-        // Tambahkan timeout untuk mencegah hanging
-        const profilePicUrl = await Promise.race([
-          chat.getProfilePicUrl(),
-          new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout getting profile picture')), 5000))
-        ]);
-        message.profilePicUrl = profilePicUrl || null;
+        logger.info(`Attempting to get profile picture for ${message.from}`);
+        const profilePicUrl = await profilePictureManager.getProfilePicture(message.from);
+        logger.info(`Successfully got profile picture for ${message.from}: ${profilePicUrl}`);
+        message.profilePicUrl = profilePicUrl;
       } catch (picError) {
         logger.warn(`Could not get profile picture for ${message.from}:`, picError.message);
         message.profilePicUrl = null;
@@ -220,14 +224,12 @@ function setupMessageHandlers() {
             message.contactName = chat?.name || null;
           }
 
-          // Ambil profile picture URL jika tersedia
+          // Ambil profile picture URL menggunakan ProfilePictureManager
           try {
-            // Tambahkan timeout untuk mencegah hanging
-            const profilePicUrl = await Promise.race([
-              chat.getProfilePicUrl(),
-              new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout getting profile picture')), 5000))
-            ]);
-            message.profilePicUrl = profilePicUrl || null;
+            logger.info(`Attempting to get profile picture for ${message.to}`);
+            const profilePicUrl = await profilePictureManager.getProfilePicture(message.to);
+            logger.info(`Successfully got profile picture for ${message.to}: ${profilePicUrl}`);
+            message.profilePicUrl = profilePicUrl;
           } catch (picError) {
             logger.warn(`Could not get profile picture for ${message.to}:`, picError.message);
             message.profilePicUrl = null;
@@ -470,14 +472,12 @@ async function loadMessagesFromWhatsApp(chatId = null, limit = 100) {
           message.contactName = chat.name;
         }
 
-        // Ambil profile picture URL jika tersedia
+        // Ambil profile picture URL menggunakan ProfilePictureManager
         try {
-          // Tambahkan timeout untuk mencegah hanging
-          const profilePicUrl = await Promise.race([
-            chat.getProfilePicUrl(),
-            new Promise((_, reject) => setTimeout(() => reject(new Error('Timeout getting profile picture')), 5000))
-          ]);
-          message.profilePicUrl = profilePicUrl || null;
+          logger.info(`Attempting to get profile picture for ${chat.id._serialized}`);
+          const profilePicUrl = await profilePictureManager.getProfilePicture(chat.id._serialized);
+          logger.info(`Successfully got profile picture for ${chat.id._serialized}: ${profilePicUrl}`);
+          message.profilePicUrl = profilePicUrl;
         } catch (picError) {
           logger.warn(`Could not get profile picture for ${chat.id._serialized}:`, picError.message);
           message.profilePicUrl = null;
