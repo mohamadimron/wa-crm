@@ -1013,14 +1013,20 @@ function displayAllMessages(messages) {
 
     console.log('Grouped chats found:', groupedChats.size);
 
-    // Konversi map ke array dan urutkan berdasarkan contact_name
+    // Konversi map ke array dan urutkan berdasarkan timestamp pesan terakhir (terbaru dulu)
     const sortedChats = Array.from(groupedChats.entries()).sort((a, b) => {
-        const nameA = a[1].contactName || a[0]; // Gunakan identifier jika contact_name tidak ada
-        const nameB = b[1].contactName || b[0];
-        return nameA.localeCompare(nameB);
+        const lastMessageA = a[1].lastMessage;
+        const lastMessageB = b[1].lastMessage;
+
+        // Ambil timestamp dari masing-masing pesan terakhir
+        const timeA = lastMessageA ? (typeof lastMessageA.timestamp === 'number' ? lastMessageA.timestamp : new Date(lastMessageA.timestamp).getTime() / 1000) : 0;
+        const timeB = lastMessageB ? (typeof lastMessageB.timestamp === 'number' ? lastMessageB.timestamp : new Date(lastMessageB.timestamp).getTime() / 1000) : 0;
+
+        // Urutkan dari terbaru ke terlama (descending)
+        return timeB - timeA;
     });
 
-    console.log('Sorted chats by contact name:', sortedChats);
+    console.log('Sorted chats by latest message timestamp:', sortedChats);
 
     // Tampilkan chat list
     const chatListContainer = document.querySelector('.chat-column');

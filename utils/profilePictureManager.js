@@ -79,9 +79,12 @@ class ProfilePictureManager {
       }
     } catch (error) {
       // Handle specific errors related to browser context
-      if (error.message.includes('Runtime.callFunctionOn') || 
+      if (error.message.includes('Runtime.callFunctionOn') ||
           error.message.includes('Promise was collected') ||
-          error.message.includes('Cannot read properties')) {
+          error.message.includes('Cannot read properties') ||
+          error.message.includes('Execution context was destroyed') ||
+          error.message.includes('Target closed') ||
+          error.message.includes('Page closed')) {
         console.warn(`Browser context error getting profile picture for ${contactId}:`, error.message);
         return null;
       } else {
