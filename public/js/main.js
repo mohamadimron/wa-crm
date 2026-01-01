@@ -5,6 +5,9 @@ console.log('Main.js loaded - starting initialization');
 const socket = io();
 console.log('Socket connection created:', socket ? 'SUCCESS' : 'FAILED');
 
+// Flag untuk mencegah multiple initialization
+let isAppInitialized = false;
+
 // Array untuk menyimpan log yang diterima sebelum DOM siap
 let pendingLogs = [];
 console.log('Pending logs array initialized');
@@ -14,13 +17,19 @@ console.log('Document ready state:', document.readyState);
 if (document.readyState === 'loading') {
     console.log('Document still loading, waiting for DOMContentLoaded');
 } else {
-    console.log('Document already loaded, calling initialization directly');
-    // Jika document sudah siap, panggil langsung
-    initializeApp();
+    console.log('Document already loaded, initialization will happen in DOMContentLoaded');
+    // Jika document sudah siap, panggil langsung - TAPI KITA HINDARI DUPLIKASI
+    // initializeApp(); // Commented out to prevent duplicate calls with DOMContentLoaded
 }
 
 // Fungsi untuk inisialisasi aplikasi
 function initializeApp() {
+    if (isAppInitialized) {
+        console.log('App already initialized, skipping duplicate initialization');
+        return;
+    }
+
+    isAppInitialized = true;
     console.log('initializeApp called');
     // Muat pesan-pesan dari database saat halaman dimuat
     setTimeout(() => {
@@ -871,10 +880,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
     console.log('DOM loaded, initializing chat UI...');
 
-    // Muat pesan-pesan dari WhatsApp saat halaman dimuat (menggunakan metode yang sama seperti load dari WA)
+    // Muat pesan-pesan dari database saat halaman dimuat (menggunakan metode yang sama seperti load dari WA)
+    // Hanya load dari database untuk menghindari konflik dengan load dari WhatsApp
     setTimeout(() => {
-        console.log('Loading all messages from WhatsApp...');
-        socket.emit('load_messages_from_whatsapp', { limit: 100 });
+        console.log('Loading all messages from database...');
+        loadAllMessagesFromDatabase();
     }, 1000); // Delay 1 detik untuk memastikan koneksi socket sudah siap
 
     // Tambahkan event listener untuk tombol connect
