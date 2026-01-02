@@ -32,6 +32,8 @@ const io = socketIo(server);
 // Status koneksi WhatsApp
 let whatsappConnected = false;
 let whatsappInitializing = false;
+let messagesLoaded = false; // Flag to prevent duplicate message loading
+let whatsappClientInitializationPromise = null; // Promise to prevent multiple simultaneous initializations
 
 // Import Profile Picture Manager
 const ProfilePictureManager = require('./utils/profilePictureManager');
@@ -51,8 +53,11 @@ const whatsappClient = new Client({
       '--disable-accelerated-2d-canvas',
       '--no-first-run',
       '--no-zygote',
-      '--disable-gpu'
-    ]
+      '--disable-gpu',
+      '--disable-web-security',
+      '--disable-features=VizDisplayCompositor'
+    ],
+    executablePath: process.env.PUPPETEER_EXECUTABLE_PATH, // Use if you have a specific Chrome/Chromium path
   }
 });
 
@@ -74,37 +79,40 @@ whatsappClient.on('ready', () => {
     messageHandlersSetup = true;
 
     // Muat history pesan setelah handler siap
-    setTimeout(async () => {
-      try {
-        logger.info('WhatsApp ready - initiating message history load...');
-        const messages = await loadMessagesFromWhatsApp(null, 100);
-        logger.info(`Completed loading ${messages.length} messages from WhatsApp history-1`);
+    if (!messagesLoaded) {
+      setTimeout(async () => {
+        try {
+          logger.info('WhatsApp ready - initiating message history load...');
+          const messages = await loadMessagesFromWhatsApp(null, 100);
+          logger.info(`Completed loading ${messages.length} messages from WhatsApp history-1`);
+          messagesLoaded = true; // Set flag to prevent duplicate loading
 
-        // Kirim event ke semua klien bahwa pesan telah dimuat
-        io.emit('messages_loaded', {
-          success: true,
-          count: messages.length,
-          messages: messages.map(msg => ({
-            id: msg.id._serialized,
-            from: msg.from,
-            to: msg.to,
-            body: msg.body,
-            type: msg.type,
-            timestamp: msg.timestamp,
-            fromMe: msg.fromMe,
-            hasMedia: msg.hasMedia || false
-          }))
-        });
-      } catch (error) {
-        logger.error('Error loading message history:', error.message);
+          // Kirim event ke semua klien bahwa pesan telah dimuat
+          io.emit('messages_loaded', {
+            success: true,
+            count: messages.length,
+            messages: messages.map(msg => ({
+              id: msg.id._serialized,
+              from: msg.from,
+              to: msg.to,
+              body: msg.body,
+              type: msg.type,
+              timestamp: msg.timestamp,
+              fromMe: msg.fromMe,
+              hasMedia: msg.hasMedia || false
+            }))
+          });
+        } catch (error) {
+          logger.error('Error loading message history:', error.message);
 
-        // Kirim event error ke klien
-        io.emit('messages_loaded', {
-          success: false,
-          error: error.message
-        });
-      }
-    }, 3000); // Delay 3 detik untuk memastikan koneksi benar-benar siap
+          // Kirim event error ke klien
+          io.emit('messages_loaded', {
+            success: false,
+            error: error.message
+          });
+        }
+      }, 3000); // Delay 3 detik untuk memastikan koneksi benar-benar siap
+    }
   }
 });
 
@@ -127,6 +135,19 @@ whatsappClient.on('loading_screen', (percent) => {
 
 whatsappClient.on('change_state', (state) => {
   logger.info('WhatsApp client state changed:', state);
+});
+
+// Tambahkan error handling untuk mengatasi ProtocolError
+whatsappClient.on('error', (error) => {
+  logger.error('WhatsApp client error:', error);
+  if (error.message.includes('Protocol error') || error.message.includes('Execution context was destroyed')) {
+    logger.info('Attempting to reconnect WhatsApp client...');
+    setTimeout(() => {
+      if (!whatsappConnected && !whatsappInitializing) {
+        whatsappClient.initialize();
+      }
+    }, 5000); // Coba koneksi ulang setelah 5 detik
+  }
 });
 
 // Fungsi untuk setup handler event messages
@@ -404,8 +425,14 @@ async function saveMessageToDatabase(message) {
       is_read: message.isRead ? 1 : 0
     });
   } catch (error) {
-    logger.error('Error saving message to database:', error.message);
-    throw error;
+    // Log error but don't throw if it's a duplicate key violation (message already exists)
+    if (error.message.includes('duplicate key value violates unique constraint') || error.message.includes('UNIQUE constraint failed')) {
+      logger.info(`Message with id ${message.id._serialized} already exists in database (duplicate key), skipping save`);
+      return;
+    } else {
+      logger.error('Error saving message to database:', error.message);
+      throw error;
+    }
   }
 }
 
@@ -453,6 +480,18 @@ async function loadMessagesFromWhatsApp(chatId = null, limit = 100) {
     let processedCount = 0;
     let savedCount = 0;
 
+    // Ambil semua ID pesan yang sudah ada di database untuk mencegah duplikasi
+    const existingMessageIds = new Set();
+    try {
+      const existingMessages = await dbManager.query('SELECT id_message FROM messages');
+      existingMessages.rows.forEach(row => {
+        existingMessageIds.add(row.id_message);
+      });
+      logger.info(`Found ${existingMessageIds.size} existing messages in database to prevent duplicates`);
+    } catch (dbError) {
+      logger.warn('Could not fetch existing messages for duplicate check:', dbError.message);
+    }
+
     for (const chat of chats) {
       logger.info(`Loading messages from chat: ${chat.id._serialized} (${chat.name || 'Unknown'})`);
 
@@ -463,6 +502,12 @@ async function loadMessagesFromWhatsApp(chatId = null, limit = 100) {
       for (const message of messages) {
         processedCount++;
         logger.debug(`Processing message ${processedCount}: ${message.id._serialized} from ${message.from} (type: ${message.type})`);
+
+        // Cek apakah pesan sudah ada di database sebelum memproses
+        if (existingMessageIds.has(message.id._serialized)) {
+          logger.info(`Message ${message.id._serialized} already exists in database, skipping...`);
+          continue;
+        }
 
         // Tambahkan informasi kontak dan grup ke pesan sebelum menyimpan
         // Jika ini pesan dari grup, tambahkan nama grup
@@ -488,6 +533,8 @@ async function loadMessagesFromWhatsApp(chatId = null, limit = 100) {
           await saveMessageToDatabase(message);
           allMessages.push(message);
           savedCount++;
+          // Tambahkan ID pesan ke set untuk mencegah duplikasi dalam iterasi ini
+          existingMessageIds.add(message.id._serialized);
         } catch (saveError) {
           logger.error(`Error saving message ${message.id._serialized}:`, saveError.message);
         }
@@ -650,83 +697,139 @@ io.on('connection', (socket) => {
   });
 
   // Event untuk memulai proses login WhatsApp
-  socket.on('start_whatsapp_login', () => {
+  socket.on('start_whatsapp_login', async () => {
     if (whatsappConnected || whatsappInitializing) {
       logger.info('WhatsApp is already connected or initializing');
+      if (whatsappInitializing && whatsappClientInitializationPromise) {
+        // Wait for the current initialization to complete
+        await whatsappClientInitializationPromise.catch(() => {}); // Catch to prevent unhandled rejection
+      }
       return;
     }
 
-    logger.info('Starting WhatsApp login process');
-    whatsappInitializing = true;
+    // Create a promise to track the initialization
+    whatsappClientInitializationPromise = new Promise((resolve, reject) => {
+      logger.info('Starting WhatsApp login process');
+      whatsappInitializing = true;
 
-    // Kirim event ke client bahwa proses login dimulai
-    socket.emit('whatsapp_login_started');
+      // Kirim event ke client bahwa proses login dimulai
+      socket.emit('whatsapp_login_started');
 
-    // Hapus event listener sebelumnya untuk mencegah penumpukan
-    whatsappClient.removeAllListeners();
+      // Hapus event listener sebelumnya untuk mencegah penumpukan
+      whatsappClient.removeAllListeners();
 
-    // Event ketika QR code siap
-    whatsappClient.on('qr', (qr) => {
-      logger.info('QR Code received');
-      socket.emit('whatsapp_qr', qr);
-    });
+      // Event ketika QR code siap
+      whatsappClient.on('qr', (qr) => {
+        logger.info('QR Code received');
+        socket.emit('whatsapp_qr', qr);
+      });
 
-    // Event ketika client siap
-    whatsappClient.on('ready', () => {
-      logger.info('WhatsApp client is ready');
-      whatsappConnected = true;
-      whatsappInitializing = false;
-      socket.emit('whatsapp_connected');
+      // Event ketika client siap
+      whatsappClient.on('ready', () => {
+        logger.info('WhatsApp client is ready');
+        whatsappConnected = true;
+        whatsappInitializing = false;
+        whatsappClientInitializationPromise = null; // Clear the promise
+        socket.emit('whatsapp_connected');
 
-      // Setup message handlers hanya sekali
-      if (!messageHandlersSetup) {
-        setupMessageHandlers();
-        messageHandlersSetup = true;
+        // Setup message handlers hanya sekali
+        if (!messageHandlersSetup) {
+          setupMessageHandlers();
+          messageHandlersSetup = true;
 
-        // Muat history pesan setelah handler siap
-        setTimeout(async () => {
-          try {
-            logger.info('WhatsApp ready - initiating message history load...');
-            const messages = await loadMessagesFromWhatsApp(null, 100);
-            logger.info(`Completed loading ${messages.length} messages from WhatsApp history-2`);
-          } catch (error) {
-            logger.error('Error loading message history:', error.message);
+          // Muat history pesan setelah handler siap (hanya jika belum pernah dimuat sebelumnya)
+          if (!messagesLoaded) {
+            setTimeout(async () => {
+              try {
+                logger.info('WhatsApp ready - initiating message history load...');
+                const messages = await loadMessagesFromWhatsApp(null, 100);
+                logger.info(`Completed loading ${messages.length} messages from WhatsApp history-2`);
+                messagesLoaded = true; // Set flag to prevent duplicate loading
+                resolve(); // Resolve the promise
+              } catch (error) {
+                logger.error('Error loading message history:', error.message);
+                resolve(); // Still resolve to allow other operations
+              }
+            }, 3000); // Delay 3 detik untuk memastikan koneksi benar-benar siap
+          } else {
+            resolve(); // Resolve the promise if messages are already loaded
           }
-        }, 3000); // Delay 3 detik untuk memastikan koneksi benar-benar siap
-      }
+        } else {
+          resolve(); // Resolve the promise if handlers are already set up
+        }
+      });
+
+      // Event ketika autentikasi gagal
+      whatsappClient.on('auth_failure', (msg) => {
+        logger.error('WhatsApp authentication failed:', msg);
+        whatsappConnected = false;
+        whatsappInitializing = false;
+        whatsappClientInitializationPromise = null; // Clear the promise
+        messageHandlersSetup = false; // Reset handler setup flag
+        messagesLoaded = false; // Reset message loaded flag
+        socket.emit('whatsapp_auth_failure', msg);
+        reject(new Error(msg)); // Reject the promise
+      });
+
+      // Event ketika terputus
+      whatsappClient.on('disconnected', (reason) => {
+        logger.info('WhatsApp client disconnected:', reason);
+        whatsappConnected = false;
+        whatsappInitializing = false;
+        whatsappClientInitializationPromise = null; // Clear the promise
+        messageHandlersSetup = false; // Reset handler setup flag
+        messagesLoaded = false; // Reset message loaded flag
+        socket.emit('whatsapp_disconnected', reason);
+        reject(new Error(`Disconnected: ${reason}`)); // Reject the promise
+      });
+
+      // Event untuk error
+      whatsappClient.on('error', (error) => {
+        logger.error('WhatsApp client error during login:', error);
+        if (error.message.includes('Protocol error') || error.message.includes('Execution context was destroyed')) {
+          logger.info('Protocol error detected, resetting client state...');
+          whatsappConnected = false;
+          whatsappInitializing = false;
+          whatsappClientInitializationPromise = null; // Clear the promise
+          messageHandlersSetup = false;
+          messagesLoaded = false;
+          socket.emit('whatsapp_disconnected', 'Protocol error');
+          reject(error); // Reject the promise
+        }
+      });
+
+      // Mulai proses login
+      whatsappClient.initialize().catch(err => {
+        logger.error('Error initializing WhatsApp client:', err);
+        whatsappInitializing = false;
+        whatsappClientInitializationPromise = null; // Clear the promise
+        reject(err); // Reject the promise
+      });
     });
 
-    // Event ketika autentikasi gagal
-    whatsappClient.on('auth_failure', (msg) => {
-      logger.error('WhatsApp authentication failed:', msg);
-      whatsappConnected = false;
-      whatsappInitializing = false;
-      socket.emit('whatsapp_auth_failure', msg);
-    });
-
-    // Event ketika terputus
-    whatsappClient.on('disconnected', (reason) => {
-      logger.info('WhatsApp client disconnected:', reason);
-      whatsappConnected = false;
-      whatsappInitializing = false;
-      socket.emit('whatsapp_disconnected', reason);
-    });
-
-    // Mulai proses login
-    whatsappClient.initialize();
+    // Wait for the initialization to complete
+    try {
+      await whatsappClientInitializationPromise;
+    } catch (error) {
+      logger.error('WhatsApp initialization failed:', error.message);
+    }
   });
 
   // Event untuk menghentikan proses WhatsApp
-  socket.on('stop_whatsapp', () => {
+  socket.on('stop_whatsapp', async () => {
     logger.info('Stopping WhatsApp client');
-    whatsappClient.destroy();
+    await cleanupWhatsAppProcesses();
+
     whatsappConnected = false;
     whatsappInitializing = false;
+    messageHandlersSetup = false;
+    messagesLoaded = false;
+    whatsappClientInitializationPromise = null;
     socket.emit('whatsapp_stopped');
   });
 
   // Event untuk cek session dan mulai proses jika diperlukan
-  socket.on('check_session_and_start', () => {
+  socket.on('check_session_and_start', async () => {
     logger.info('Checking session and starting if needed');
 
     // Kirim status koneksi saat ini
@@ -757,6 +860,7 @@ io.on('connection', (socket) => {
         logger.info('WhatsApp client is ready');
         whatsappConnected = true;
         whatsappInitializing = false;
+        whatsappClientInitializationPromise = null; // Clear the promise
         socket.emit('whatsapp_connected');
 
         // Setup message handlers hanya sekali
@@ -764,16 +868,19 @@ io.on('connection', (socket) => {
           setupMessageHandlers();
           messageHandlersSetup = true;
 
-          // Muat history pesan setelah handler siap
-          setTimeout(async () => {
-            try {
-              logger.info('WhatsApp ready - initiating message history load...');
-              const messages = await loadMessagesFromWhatsApp(null, 100);
-              logger.info(`Completed loading ${messages.length} messages from WhatsApp history`);
-            } catch (error) {
-              logger.error('Error loading message history:', error.message);
-            }
-          }, 3000); // Delay 3 detik untuk memastikan koneksi benar-benar siap
+          // Muat history pesan setelah handler siap (hanya jika belum pernah dimuat sebelumnya)
+          if (!messagesLoaded) {
+            setTimeout(async () => {
+              try {
+                logger.info('WhatsApp ready - initiating message history load...');
+                const messages = await loadMessagesFromWhatsApp(null, 100);
+                logger.info(`Completed loading ${messages.length} messages from WhatsApp history`);
+                messagesLoaded = true; // Set flag to prevent duplicate loading
+              } catch (error) {
+                logger.error('Error loading message history:', error.message);
+              }
+            }, 3000); // Delay 3 detik untuk memastikan koneksi benar-benar siap
+          }
         }
       });
 
@@ -782,6 +889,9 @@ io.on('connection', (socket) => {
         logger.error('WhatsApp authentication failed:', msg);
         whatsappConnected = false;
         whatsappInitializing = false;
+        whatsappClientInitializationPromise = null; // Clear the promise
+        messageHandlersSetup = false; // Reset handler setup flag
+        messagesLoaded = false; // Reset message loaded flag
         socket.emit('whatsapp_auth_failure', msg);
       });
 
@@ -790,17 +900,42 @@ io.on('connection', (socket) => {
         logger.info('WhatsApp client disconnected:', reason);
         whatsappConnected = false;
         whatsappInitializing = false;
+        whatsappClientInitializationPromise = null; // Clear the promise
+        messageHandlersSetup = false; // Reset handler setup flag
+        messagesLoaded = false; // Reset message loaded flag
         socket.emit('whatsapp_disconnected', reason);
       });
 
+      // Event untuk error
+      whatsappClient.on('error', (error) => {
+        logger.error('WhatsApp client error during login:', error);
+        if (error.message.includes('Protocol error') || error.message.includes('Execution context was destroyed')) {
+          logger.info('Protocol error detected, resetting client state...');
+          whatsappConnected = false;
+          whatsappInitializing = false;
+          whatsappClientInitializationPromise = null; // Clear the promise
+          messageHandlersSetup = false;
+          messagesLoaded = false;
+          socket.emit('whatsapp_disconnected', 'Protocol error');
+        }
+      });
+
       // Mulai proses login
-      whatsappClient.initialize();
+      whatsappClient.initialize().catch(err => {
+        logger.error('Error initializing WhatsApp client:', err);
+        whatsappInitializing = false;
+        whatsappClientInitializationPromise = null; // Clear the promise
+      });
     } else if (whatsappConnected) {
       // Jika sudah terhubung, kirim status bahwa sudah terhubung
       logger.info('WhatsApp already connected');
       socket.emit('whatsapp_connected');
     } else if (whatsappInitializing) {
       // Jika sedang menginisialisasi, kirim status bahwa sedang menginisialisasi
+      if (whatsappClientInitializationPromise) {
+        // Wait for the current initialization to complete
+        await whatsappClientInitializationPromise.catch(() => {}); // Catch to prevent unhandled rejection
+      }
       logger.info('WhatsApp already initializing');
       socket.emit('whatsapp_login_started');
     }
@@ -859,6 +994,113 @@ io.on('connection', (socket) => {
     }
   });
 
+});
+
+// Function to ensure all WhatsApp-related processes are terminated
+async function cleanupWhatsAppProcesses() {
+  if (whatsappClient) {
+    try {
+      // Check if the client exists and has a destroy method
+      if (whatsappClient && typeof whatsappClient.destroy === 'function') {
+        // whatsapp-web.js destroy method might not always return a promise
+        const destroyResult = whatsappClient.destroy();
+        // If destroy returns a promise, await it
+        if (destroyResult && typeof destroyResult.then === 'function') {
+          await destroyResult;
+        }
+        logger.info('WhatsApp client destroyed');
+      }
+    } catch (error) {
+      logger.error('Error destroying WhatsApp client during shutdown:', error.message || error);
+    }
+  }
+
+  // Kill any remaining Chrome processes associated with our session
+  try {
+    const { exec } = require('child_process');
+    const sessionPath = 'session/session-wa_crm_session';
+
+    // Use a promise-based approach for exec
+    const execPromise = (command) => {
+      return new Promise((resolve, reject) => {
+        exec(command, (error, stdout, stderr) => {
+          if (error) {
+            reject(error);
+          } else {
+            resolve({ stdout, stderr });
+          }
+        });
+      });
+    };
+
+    // Find and kill Chrome processes using our session directory
+    const result = await execPromise(`pgrep -f "${sessionPath}"`);
+    if (result.stdout.trim()) {
+      const pids = result.stdout.trim().split('\n');
+      for (const pid of pids) {
+        if (pid) {
+          try {
+            process.kill(pid, 'SIGTERM');
+            logger.info(`Terminated Chrome process with PID: ${pid}`);
+          } catch (killError) {
+            logger.warn(`Could not terminate process ${pid}:`, killError.message);
+            // Try force kill if SIGTERM fails
+            try {
+              process.kill(pid, 'SIGKILL');
+              logger.info(`Force killed Chrome process with PID: ${pid}`);
+            } catch (forceKillError) {
+              logger.error(`Could not force kill process ${pid}:`, forceKillError.message);
+            }
+          }
+        }
+      }
+    }
+  } catch (execError) {
+    // It's OK if pgrep doesn't find any processes, just log if it's another error
+    if (execError.code !== 1) { // code 1 means no processes found
+      logger.warn('Error finding Chrome processes to terminate:', execError.message);
+    }
+  }
+}
+
+// Handle graceful shutdown
+process.on('SIGINT', async () => {
+  logger.info('Received SIGINT, shutting down gracefully...');
+  await cleanupWhatsAppProcesses();
+  if (dbManager) {
+    dbManager.close();
+    logger.info('Database connection closed');
+  }
+  // Give a brief moment for cleanup before exiting
+  setTimeout(() => {
+    process.exit(0);
+  }, 500);
+});
+
+process.on('SIGTERM', async () => {
+  logger.info('Received SIGTERM, shutting down gracefully...');
+  await cleanupWhatsAppProcesses();
+  if (dbManager) {
+    dbManager.close();
+    logger.info('Database connection closed');
+  }
+  // Give a brief moment for cleanup before exiting
+  setTimeout(() => {
+    process.exit(0);
+  }, 500);
+});
+
+// Handle uncaught exceptions and unhandled rejections to ensure cleanup
+process.on('uncaughtException', async (error) => {
+  logger.error('Uncaught Exception:', error);
+  await cleanupWhatsAppProcesses();
+  process.exit(1);
+});
+
+process.on('unhandledRejection', async (reason, promise) => {
+  logger.error('Unhandled Rejection at:', promise, 'reason:', reason);
+  await cleanupWhatsAppProcesses();
+  process.exit(1);
 });
 
 const PORT = process.env.PORT || 4000;

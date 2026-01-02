@@ -84,6 +84,13 @@ socket.on('whatsapp_qr', (qr) => {
 socket.on('whatsapp_connected', () => {
     updateWhatsAppStatus('Terhubung', 'text-green');
     updateModalUI(true); // Update UI modal untuk menunjukkan status terhubung
+
+    // Muat ulang pesan dari database setelah koneksi WhatsApp berhasil
+    // untuk memastikan UI menampilkan pesan terbaru
+    setTimeout(() => {
+        console.log('WhatsApp connected - reloading messages from database...');
+        loadAllMessagesFromDatabase();
+    }, 2000); // Delay 2 detik untuk memastikan proses sinkronisasi selesai
 });
 
 socket.on('whatsapp_auth_failure', (message) => {
@@ -119,6 +126,12 @@ socket.on('messages_loaded', (data) => {
         displayMessagesFromWhatsApp(data.messages);
         // Juga update chat list
         updateChatListFromMessages(data.messages);
+
+        // Muat ulang semua pesan dari database untuk memastikan UI menampilkan semua pesan terbaru
+        setTimeout(() => {
+            console.log('Reloading all messages from database after WhatsApp load...');
+            loadAllMessagesFromDatabase();
+        }, 1000); // Delay 1 detik untuk memastikan semua pesan telah disimpan
     } else {
         console.error('Error loading messages:', data.error);
     }
@@ -940,6 +953,10 @@ document.addEventListener('DOMContentLoaded', function() {
             socket.emit('check_session_and_start');
         });
     }
+
+    // Kirim event untuk cek status koneksi saat halaman dimuat
+    // Ini akan memastikan bahwa status koneksi ditampilkan dengan benar saat halaman di-refresh
+    socket.emit('check_session_and_start');
 
     // Pastikan tombol "Putuskan" disembunyikan secara default
     if (disconnectBtn) {
