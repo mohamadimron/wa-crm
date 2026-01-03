@@ -11,6 +11,12 @@ let isAppInitialized = false;
 // Track chat yang sedang aktif
 let activeChatId = null;
 
+// Track WhatsApp connection status
+let whatsappConnected = false;
+
+// Track if messages have been loaded from WhatsApp
+let messagesLoadedFromWhatsApp = false;
+
 // Array untuk menyimpan log yang diterima sebelum DOM siap
 let pendingLogs = [];
 console.log('Pending logs array initialized');
@@ -58,12 +64,15 @@ socket.on('whatsapp_connection_status', (status) => {
     if (status.connected) {
         updateWhatsAppStatus('Terhubung', 'text-green');
         updateModalUI(true); // Update UI modal untuk menunjukkan status terhubung
+        whatsappConnected = true; // Update global connection status
     } else if (status.initializing) {
         updateWhatsAppStatus('Menyiapkan login...', 'text-yellow');
         updateModalUI(false, true); // Update UI modal untuk menunjukkan sedang menginisialisasi
+        whatsappConnected = false; // Update global connection status
     } else {
         updateWhatsAppStatus('Tidak terhubung', 'text-red');
         updateModalUI(false); // Update UI modal untuk menunjukkan status tidak terhubung
+        whatsappConnected = false; // Update global connection status
     }
 });
 
@@ -84,28 +93,27 @@ socket.on('whatsapp_qr', (qr) => {
 socket.on('whatsapp_connected', () => {
     updateWhatsAppStatus('Terhubung', 'text-green');
     updateModalUI(true); // Update UI modal untuk menunjukkan status terhubung
+    whatsappConnected = true; // Update global connection status
 
-    // Muat ulang pesan dari database setelah koneksi WhatsApp berhasil
-    // untuk memastikan UI menampilkan pesan terbaru
-    setTimeout(() => {
-        console.log('WhatsApp connected - reloading messages from database...');
-        loadAllMessagesFromDatabase();
-    }, 2000); // Delay 2 detik untuk memastikan proses sinkronisasi selesai
+    console.log('WhatsApp connected - messages will be loaded via messages_loaded event');
 });
 
 socket.on('whatsapp_auth_failure', (message) => {
     updateWhatsAppStatus('Gagal login: ' + message, 'text-red');
     updateModalUI(false); // Update UI modal untuk menunjukkan status tidak terhubung
+    whatsappConnected = false; // Update global connection status
 });
 
 socket.on('whatsapp_disconnected', (reason) => {
     updateWhatsAppStatus('Terputus: ' + reason, 'text-red');
     updateModalUI(false); // Update UI modal untuk menunjukkan status tidak terhubung
+    whatsappConnected = false; // Update global connection status
 });
 
 socket.on('whatsapp_stopped', () => {
     updateWhatsAppStatus('Tidak terhubung', 'text-red');
     updateModalUI(false); // Update UI modal untuk menunjukkan status tidak terhubung
+    whatsappConnected = false; // Update global connection status
 });
 
 // Tambahkan listener untuk pesan baru dari WhatsApp
@@ -127,13 +135,17 @@ socket.on('messages_loaded', (data) => {
         // Juga update chat list
         updateChatListFromMessages(data.messages);
 
-        // Muat ulang semua pesan dari database untuk memastikan UI menampilkan semua pesan terbaru
-        setTimeout(() => {
-            console.log('Reloading all messages from database after WhatsApp load...');
-            loadAllMessagesFromDatabase();
-        }, 1000); // Delay 1 detik untuk memastikan semua pesan telah disimpan
+        // Set flag bahwa pesan telah dimuat dari WhatsApp
+        messagesLoadedFromWhatsApp = true;
+
+        // Tidak perlu muat ulang dari database karena pesan dari WhatsApp sudah disimpan ke database
+        // dan kita hanya ingin menampilkan pesan dari WhatsApp untuk keakuratan data
+        console.log('Messages from WhatsApp successfully loaded, saved to database, and displayed in UI');
     } else {
         console.error('Error loading messages:', data.error);
+        // Jika gagal load dari WhatsApp, coba load dari database sebagai fallback
+        console.log('Loading messages from database as fallback...');
+        loadAllMessagesFromDatabase();
     }
 });
 
@@ -711,7 +723,14 @@ function displayMessagesInChat(messages) {
 
 // Fungsi untuk menampilkan pesan-pesan dari WhatsApp
 function displayMessagesFromWhatsApp(messages) {
-    // Urutkan pesan berdasarkan timestamp
+    console.log('Displaying messages from WhatsApp. Total messages:', messages.length);
+
+    if (!messages || messages.length === 0) {
+        console.log('No messages to display');
+        return;
+    }
+
+    // Urutkan pesan berdasarkan timestamp (lama ke baru untuk tampilan kronologis)
     messages.sort((a, b) => {
         // Handle both Unix timestamp (number) and ISO string (from database)
         const timeA = typeof a.timestamp === 'number' ? a.timestamp : new Date(a.timestamp).getTime() / 1000;
@@ -729,6 +748,10 @@ function displayMessagesFromWhatsApp(messages) {
             processedChats.add(message.from);
         }
     });
+
+    // Tampilkan semua pesan di single view (all messages in main chat area)
+    displayAllMessagesInSingleView(messages);
+    console.log('Messages from WhatsApp processed and displayed in single view');
 }
 
 // Fungsi untuk menampilkan placeholder QR Code
@@ -916,12 +939,15 @@ document.addEventListener('DOMContentLoaded', function() {
 
     console.log('DOM loaded, initializing chat UI...');
 
-    // Muat pesan-pesan dari database saat halaman dimuat (menggunakan metode yang sama seperti load dari WA)
-    // Hanya load dari database untuk menghindari konflik dengan load dari WhatsApp
+    // Set timeout sebagai fallback jika messages_loaded event tidak diterima dalam waktu tertentu
+    // Ini menangani kasus ketika WhatsApp terhubung tetapi tidak ada pesan yang dimuat dari WhatsApp
+    // Loading dari WhatsApp bisa memakan waktu lama karena mengambil dari server WhatsApp
     setTimeout(() => {
-        console.log('Loading all messages from database...');
-        loadAllMessagesFromDatabase();
-    }, 1000); // Delay 1 detik untuk memastikan koneksi socket sudah siap
+        if (!messagesLoadedFromWhatsApp) {
+            console.log('Messages not loaded from WhatsApp within timeout (15 seconds), loading from database as fallback...');
+            loadAllMessagesFromDatabase();
+        }
+    }, 15000); // Increased timeout to 15 seconds to give more time for WhatsApp to load messages
 
     // Tambahkan event listener untuk tombol connect
     const connectBtn = document.getElementById('connectBtn');
@@ -967,7 +993,8 @@ document.addEventListener('DOMContentLoaded', function() {
 // Fungsi untuk memuat semua pesan dari database
 function loadAllMessagesFromDatabase() {
     console.log('Fetching messages from database API...');
-    fetch('/api/messages?limit=100')
+    // Increase the limit to fetch more messages (or remove limit to get all)
+    fetch('/api/messages?limit=1000')
         .then(response => {
             console.log('API response received:', response.status);
             return response.json();
@@ -1161,6 +1188,132 @@ function displayAllMessages(messages) {
     } else {
         console.error('Chat list container not found!');
     }
+
+    // Juga tampilkan semua pesan di chat container utama (untuk menampilkan semua pesan sekaligus)
+    displayAllMessagesInSingleView(messages);
+}
+
+// Fungsi untuk menampilkan semua pesan dalam satu tampilan (tanpa grouping)
+function displayAllMessagesInSingleView(messages) {
+    console.log('Displaying all messages in single view. Total messages:', messages.length);
+
+    if (!messages || messages.length === 0) {
+        console.log('No messages to display');
+        return;
+    }
+
+    // Urutkan pesan berdasarkan timestamp (lama ke baru untuk tampilan kronologis)
+    messages.sort((a, b) => {
+        // Handle both Unix timestamp (number) and ISO string (from database)
+        const timeA = typeof a.timestamp === 'number' ? a.timestamp : new Date(a.timestamp).getTime() / 1000;
+        const timeB = typeof b.timestamp === 'number' ? b.timestamp : new Date(b.timestamp).getTime() / 1000;
+        return timeA - timeB;
+    });
+
+    console.log('Sorted messages for single view:', messages);
+
+    // Tampilkan semua pesan di chat container utama
+    const chatContainer = document.getElementById('chat-container');
+    if (!chatContainer) {
+        console.error('Chat container not found');
+        return;
+    }
+
+    // Kosongkan container
+    chatContainer.innerHTML = '';
+
+    // Tambahkan setiap pesan ke container
+    messages.forEach(message => {
+        console.log('Processing message for single view:', message);
+        // Konversi timestamp dari format database ke Date object
+        let timestamp;
+        if (typeof message.timestamp === 'number') {
+            // Jika timestamp adalah number (dari socket), konversi dari Unix timestamp
+            timestamp = new Date(message.timestamp * 1000);
+        } else {
+            // Jika timestamp adalah string (dari database), buat Date object langsung
+            timestamp = new Date(message.timestamp);
+        }
+        const timeString = timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        const messageElement = document.createElement('div');
+        // Gunakan is_from_me field dari database untuk menentukan kelas
+        const isFromMe = message.is_from_me === 1 || message.isFromMe === true || message.fromMe === true;
+        messageElement.className = isFromMe ? 'message-sent' : 'message-received';
+
+        // Tambahkan informasi kontak di header pesan untuk mengetahui dari siapa pesan ini
+        const contactInfo = isFromMe ?
+            `Ke: ${message.to_number || message.to || 'Unknown'}` :
+            `Dari: ${message.from_number || message.from || 'Unknown'}`;
+
+        // Tambahkan status centang ganda atau centang tunggal berdasarkan status pesan
+        let statusIcon = '';
+        if (isFromMe) {
+            // Tampilkan status berdasarkan apakah pesan terkirim, diterima, atau dibaca
+            if (message.is_read === 1 || message.isRead === true) {
+                // Dua centang biru (dibaca)
+                statusIcon = '<span class="message-status"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-filled text-primary" width="12" height="12" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 3a1 1 0 0 1 .117 1.993l-.117 .007h-12a1 1 0 0 1 -.117 -1.993l.117 -.007h12zm2 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14zm-7 4a1 1 0 0 1 .117 1.993l-.117 .007h-7a1 1 0 0 1 -.117 -1.993l.117 -.007h7zm7 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14zm-7 4a1 1 0 0 1 .117 1.993l-.117 .007h-7a1 1 0 0 1 -.117 -1.993l.117 -.007h7z" /></svg></span>';
+            } else if (message.is_delivered === 1 || message.isDelivered === true) {
+                // Dua centang abu-abu (terkirim)
+                statusIcon = '<span class="message-status"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-filled" width="12" height="12" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 3a1 1 0 0 1 .117 1.993l-.117 .007h-12a1 1 0 0 1 -.117 -1.993l.117 -.007h12zm2 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14zm-7 4a1 1 0 0 1 .117 1.993l-.117 .007h-7a1 1 0 0 1 -.117 -1.993l.117 -.007h7zm7 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14zm-7 4a1 1 0 0 1 .117 1.993l-.117 .007h-7a1 1 0 0 1 -.117 -1.993l.117 -.007h7z" /></svg></span>';
+            } else if (message.is_sent === 1 || message.isSent === true) {
+                // Satu centang abu-abu (terkirim ke server)
+                statusIcon = '<span class="message-status"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-filled" width="12" height="12" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 3a1 1 0 0 1 .117 1.993l-.117 .007h-12a1 1 0 0 1 -.117 -1.993l.117 -.007h12zm2 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14z" /></svg></span>';
+            } else {
+                // Centang kosong (belum terkirim)
+                statusIcon = '<span class="message-status"><svg xmlns="http://www.w3.org/2000/svg" class="icon" width="12" height="12" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M17 3a1 1 0 0 1 .117 1.993l-.117 .007h-12a1 1 0 0 1 -.117 -1.993l.117 -.007h12zm2 4a1 1 0 0 1 .117 1.993l-.117 .007h-14a1 1 0 0 1 -.117 -1.993l.117 -.007h14z" /></svg></span>';
+            }
+        }
+
+        // Tampilkan pesan berdasarkan type-nya
+        let messageContent = '';
+        if (message.type === 'image' || message.type === 'video' || message.type === 'document' || message.type === 'ptt' || message.type === 'sticker') {
+            // Untuk pesan media, tampilkan informasi media
+            const mediaTypeLabel = message.type === 'image' ? '📷 Gambar' :
+                                  message.type === 'video' ? '🎬 Video' :
+                                  message.type === 'document' ? '📄 Dokumen' :
+                                  message.type === 'ptt' ? '🎤 Pesan Suara' :
+                                  message.type === 'sticker' ? '💟 Stiker' : '📎 Media';
+            messageContent = `
+                <div class="message-media">
+                    <div class="media-info" style="font-size: 0.8rem; font-weight: bold; margin-bottom: 5px; color: #6c757d;">${contactInfo}</div>
+                    <div class="media-preview">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                            <path d="M15 8h.01" />
+                            <path d="M12 20h-5a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3h8a3 3 0 0 1 3 3v5" />
+                            <path d="M4 15l4 -4c.928 -.893 2.392 -.893 3.32 0l3 3" />
+                            <path d="M14 14l1 -1c.928 -.893 2.392 -.893 3.32 0l2 2" />
+                            <path d="M3 17l3 3l3 -3" />
+                        </svg>
+                        <div class="media-type">${mediaTypeLabel}</div>
+                    </div>
+                    <div class="media-caption">${message.body || ''}</div>
+                </div>
+            `;
+        } else {
+            // Untuk pesan teks biasa
+            messageContent = `
+                <div class="message-contact-info" style="font-size: 0.8rem; font-weight: bold; margin-bottom: 5px; color: #6c757d;">${contactInfo}</div>
+                <div class="message-text">${message.body}</div>
+            `;
+        }
+
+        messageElement.innerHTML = `
+            ${messageContent}
+            <div class="message-footer d-flex align-items-center">
+                <span class="message-time text-muted" style="font-size: 0.7rem;">${timeString}</span>
+                ${statusIcon}
+            </div>
+        `;
+
+        chatContainer.appendChild(messageElement);
+        console.log('Added message element to single view container');
+    });
+
+    // Scroll ke bawah
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+    console.log('Scrolled to bottom of chat container in single view');
 }
 
 // Fungsi untuk menambahkan log secara aman
