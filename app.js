@@ -370,7 +370,7 @@ async function saveMessageToDatabase(message) {
         device_id,
         source
       ) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24)`;
-
+    const timestampConverted = new Date((message.timestamp * 1000) + (7 * 60 * 60 * 1000)).toISOString(); // Konversi timestamp Unix ke ISO + 7 jam untuk WIB (Jakarta)
     const result = await dbManager.run(insertQuery, [
       message.id._serialized,
       message.from,
@@ -381,7 +381,8 @@ async function saveMessageToDatabase(message) {
       message.body || '',
       message.type,
       message.subtype || null, // subtype untuk pesan seperti quoted message
-      new Date(message.timestamp * 1000).toISOString(), // Konversi timestamp Unix ke ISO
+      //new Date((message.timestamp * 1000) + (7 * 60 * 60 * 1000)).toISOString(), // Konversi timestamp Unix ke ISO + 7 jam untuk WIB (Jakarta)
+      timestampConverted,
       message.isRead ? true : false,
       message.fromMe ? true : false,
       message.isSent ? true : false,

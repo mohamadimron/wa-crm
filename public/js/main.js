@@ -269,7 +269,12 @@ function addMessageToChat(message) {
         timestamp = new Date(message.timestamp);
     }
 
-    const timeString = timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+     const timeString = timestamp.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true, // Mengaktifkan format 12 jam (AM/PM)
+                timeZone: 'Asia/Jakarta'
+            });
 
     // Buat elemen pesan sesuai dengan struktur UI
     const messageElement = document.createElement('div');
@@ -412,20 +417,28 @@ function updateChatListWithNewMessage(message) {
             }
         }
 
-        // Update timestamp - handle both Unix timestamp (number) and ISO string
-        const timestampElement = existingChatItem.querySelector('.text-muted small');
+        // Update timestamp - handle both Unix timestamp (number) and ISO string with better accuracy
+        const timestampElement = existingChatItem.querySelector('.text-muted');
         if (timestampElement) {
             let timestamp;
             if (typeof message.timestamp === 'number') {
                 // Jika timestamp adalah number (dari socket), konversi dari Unix timestamp
+                // Gunakan timezone lokal pengguna untuk akurasi waktu
                 timestamp = new Date(message.timestamp * 1000);
             } else {
                 // Jika timestamp adalah string (dari database), buat Date object langsung
                 timestamp = new Date(message.timestamp);
-            }
-            const timeString = timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }         
+
+            const timeString = timestamp.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true, // Mengaktifkan format 12 jam (AM/PM)
+                timeZone: 'Asia/Jakarta'
+            });
+
             timestampElement.textContent = timeString;
-            console.log('Updated timestamp:', timeString);
+            console.log('Updated timestamp:', timeString, 'for message at:', timestamp.toISOString());
         }
 
         // Update unread count badge
@@ -507,7 +520,11 @@ function createNewChatListItem(message) {
         // Jika timestamp adalah string (dari database), buat Date object langsung
         timestamp = new Date(message.timestamp);
     }
-    const timeString = timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    const timeString = timestamp.toLocaleTimeString('id-ID', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false  // Gunakan format 24 jam untuk konsistensi
+    });
 
     console.log('Formatted timestamp:', timeString);
 
@@ -684,7 +701,13 @@ function displayMessagesInChat(messages) {
             // Jika timestamp adalah string (dari database), buat Date object langsung
             timestamp = new Date(message.timestamp);
         }
-        const timeString = timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      
+        const timeString = timestamp.toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true // Mengaktifkan format 12 jam (AM/PM)
+            //timeZone: 'Asia/Jakarta'
+        });
 
         const messageElement = document.createElement('div');
         // Gunakan is_from_me field dari database untuk menentukan kelas
@@ -1270,7 +1293,12 @@ function displayAllMessagesInSingleView(messages) {
             // Jika timestamp adalah string (dari database), buat Date object langsung
             timestamp = new Date(message.timestamp);
         }
-        const timeString = timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const timeString = timestamp.toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true // Mengaktifkan format 12 jam (AM/PM)
+            //timeZone: 'Asia/Jakarta'
+        });
 
         const messageElement = document.createElement('div');
         // Gunakan is_from_me field dari database untuk menentukan kelas
