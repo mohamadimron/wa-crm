@@ -155,6 +155,13 @@ socket.on('messages_loaded', (data) => {
     }
 });
 
+// Tambahkan listener untuk pesan yang dihapus
+socket.on('message_deleted', (data) => {
+    console.log('Message deleted event received:', data);
+    // Update UI untuk menandai pesan sebagai dihapus
+    updateMessageAsDeleted(data.messageId);
+});
+
 // Fungsi untuk update chat list dari pesan-pesan
 function updateChatListFromMessages(messages) {
     console.log('Updating chat list from messages:', messages.length, 'messages');
@@ -287,6 +294,15 @@ function addMessageToChat(message) {
     // Gunakan is_from_me field dari database untuk menentukan kelas
     const isFromMe = message.is_from_me === 1 || message.isFromMe === true || message.fromMe === true;
     messageElement.className = isFromMe ? 'message-sent' : 'message-received';
+
+    // Tambahkan ID pesan untuk identifikasi saat penghapusan
+    if (message.id) {
+        messageElement.setAttribute('data-message-id', message.id);
+    } else if (message.id_message) {
+        messageElement.setAttribute('data-message-id', message.id_message);
+    } else if (message._serialized) {
+        messageElement.setAttribute('data-message-id', message._serialized);
+    }
 
     // Tambahkan informasi kontak di header pesan untuk mengetahui dari siapa pesan ini
     const contactInfo = isFromMe ?
@@ -707,7 +723,7 @@ function displayMessagesInChat(messages) {
             // Jika timestamp adalah string (dari database), buat Date object langsung
             timestamp = new Date(message.timestamp);
         }
-      
+
         const timeString = timestamp.toLocaleTimeString('en-US', {
             hour: '2-digit',
             minute: '2-digit',
@@ -719,6 +735,15 @@ function displayMessagesInChat(messages) {
         // Gunakan is_from_me field dari database untuk menentukan kelas
         const isFromMe = message.is_from_me === 1 || message.isFromMe === true || message.fromMe === true;
         messageElement.className = isFromMe ? 'message-sent' : 'message-received';
+
+        // Tambahkan ID pesan untuk identifikasi saat penghapusan
+        if (message.id) {
+            messageElement.setAttribute('data-message-id', message.id);
+        } else if (message.id_message) {
+            messageElement.setAttribute('data-message-id', message.id_message);
+        } else if (message._serialized) {
+            messageElement.setAttribute('data-message-id', message._serialized);
+        }
 
         // Tambahkan status centang ganda atau centang tunggal berdasarkan status pesan
         let statusIcon = '';
@@ -1369,6 +1394,15 @@ function displayAllMessagesInSingleView(messages) {
         const isFromMe = message.is_from_me === 1 || message.isFromMe === true || message.fromMe === true;
         messageElement.className = isFromMe ? 'message-sent' : 'message-received';
 
+        // Tambahkan ID pesan untuk identifikasi saat penghapusan
+        if (message.id) {
+            messageElement.setAttribute('data-message-id', message.id);
+        } else if (message.id_message) {
+            messageElement.setAttribute('data-message-id', message.id_message);
+        } else if (message._serialized) {
+            messageElement.setAttribute('data-message-id', message._serialized);
+        }
+
         // Tambahkan informasi kontak di header pesan untuk mengetahui dari siapa pesan ini
         const contactInfo = isFromMe ?
             `Ke: ${message.to_number || message.to || 'Unknown'}` :
@@ -1442,6 +1476,55 @@ function displayAllMessagesInSingleView(messages) {
     // Scroll ke bawah
     chatContainer.scrollTop = chatContainer.scrollHeight;
     console.log('Scrolled to bottom of chat container in single view');
+}
+
+// Fungsi untuk memperbarui pesan di UI sebagai pesan yang dihapus
+function updateMessageAsDeleted(messageId) {
+    console.log('Updating message as deleted in UI:', messageId);
+
+    // Cari elemen pesan di chat container utama
+    const chatContainer = document.getElementById('chat-container');
+    if (chatContainer) {
+        // Cari elemen pesan berdasarkan ID (kita perlu menyimpan ID pesan di elemen DOM)
+        // Karena saat ini ID pesan tidak disimpan di elemen DOM, kita perlu mencari dengan pendekatan lain
+        // Kita akan mencari elemen pesan dan menandainya sebagai dihapus
+
+        const messageElements = chatContainer.querySelectorAll('[data-message-id]');
+        messageElements.forEach(element => {
+            if (element.getAttribute('data-message-id') === messageId) {
+                // Tandai pesan sebagai dihapus
+                element.classList.add('message-deleted');
+                element.classList.add('text-muted');
+
+                // Update konten pesan
+                const messageTextElement = element.querySelector('.message-text');
+                if (messageTextElement) {
+                    messageTextElement.innerHTML = '<em>[pesan dihapus]</em>';
+                } else {
+                    // Jika tidak ada elemen message-text, cari elemen lain yang mungkin berisi teks
+                    const mediaCaptionElement = element.querySelector('.media-caption');
+                    if (mediaCaptionElement) {
+                        mediaCaptionElement.innerHTML = '<em>[pesan dihapus]</em>';
+                    } else {
+                        // Jika tidak ada elemen teks yang ditemukan, tambahkan elemen baru
+                        element.innerHTML = '<em>[pesan dihapus]</em>';
+                    }
+                }
+
+                // Hapus status centang jika ada
+                const statusElement = element.querySelector('.message-status');
+                if (statusElement) {
+                    statusElement.remove();
+                }
+
+                console.log('Message marked as deleted in UI:', messageId);
+            }
+        });
+    }
+
+    // Juga perbarui chat list jika pesan yang dihapus adalah pesan terakhir
+    // Kita perlu memeriksa apakah pesan yang dihapus adalah pesan terakhir dalam suatu chat
+    // Untuk sementara, kita bisa refresh chat list jika diperlukan
 }
 
 // Fungsi untuk menambahkan log secara aman

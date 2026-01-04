@@ -449,6 +449,12 @@ async function markMessageAsDeleted(messageId) {
 
     await dbManager.run(updateQuery, [messageId]);
     logger.info(`Message ${messageId} marked as deleted in database`);
+
+    // Kirim event ke semua klien bahwa pesan telah dihapus
+    io.emit('message_deleted', {
+      messageId: messageId,
+      timestamp: new Date().toISOString()
+    });
   } catch (error) {
     logger.error('Error marking message as deleted:', error.message);
     throw error;
