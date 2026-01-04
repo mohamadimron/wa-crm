@@ -96,6 +96,9 @@ socket.on('whatsapp_connected', () => {
     whatsappConnected = true; // Update global connection status
 
     console.log('WhatsApp connected - messages will be loaded via messages_loaded event');
+
+    // Tampilkan loading indicator untuk menunjukkan bahwa pesan sedang dimuat dari WhatsApp
+    showLoadingIndicator();
 });
 
 socket.on('whatsapp_auth_failure', (message) => {
@@ -137,6 +140,9 @@ socket.on('messages_loaded', (data) => {
 
         // Set flag bahwa pesan telah dimuat dari WhatsApp
         messagesLoadedFromWhatsApp = true;
+
+        // Sembunyikan loading indicator setelah pesan berhasil dimuat
+        hideLoadingIndicator();
 
         // Tidak perlu muat ulang dari database karena pesan dari WhatsApp sudah disimpan ke database
         // dan kita hanya ingin menampilkan pesan dari WhatsApp untuk keakuratan data
@@ -998,6 +1004,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     console.log('DOM loaded, initializing chat UI...');
 
+    // Tampilkan loading indicator saat halaman pertama kali dimuat
+    showLoadingIndicator();
+
     // Set timeout sebagai fallback jika messages_loaded event tidak diterima dalam waktu tertentu
     // Ini menangani kasus ketika WhatsApp terhubung tetapi tidak ada pesan yang dimuat dari WhatsApp
     // Loading dari WhatsApp bisa memakan waktu lama karena mengambil dari server WhatsApp
@@ -1052,6 +1061,10 @@ document.addEventListener('DOMContentLoaded', function() {
 // Fungsi untuk memuat semua pesan dari database
 function loadAllMessagesFromDatabase() {
     console.log('Fetching messages from database API...');
+
+    // Tampilkan loading indicator di chat list
+    showLoadingIndicator();
+
     // Increase the limit to fetch more messages (or remove limit to get all)
     fetch('/api/messages?limit=1000')
         .then(response => {
@@ -1066,11 +1079,62 @@ function loadAllMessagesFromDatabase() {
                 displayAllMessages(data.messages);
             } else {
                 console.error('Error loading messages from database:', data.error);
+                // Tampilkan pesan error
+                showErrorMessage('Gagal memuat pesan: ' + (data.error || 'Unknown error'));
             }
         })
         .catch(error => {
             console.error('Error fetching messages from database:', error);
+            // Tampilkan pesan error
+            showErrorMessage('Gagal memuat pesan: ' + error.message);
+        })
+        .finally(() => {
+            // Sembunyikan loading indicator setelah selesai
+            hideLoadingIndicator();
         });
+}
+
+// Fungsi untuk menampilkan loading indicator
+function showLoadingIndicator() {
+    const chatListContainer = document.querySelector('.chat-column');
+    if (chatListContainer) {
+        chatListContainer.innerHTML = `
+            <div class="text-center p-4">
+                <div class="spinner-border text-primary mb-3" role="status">
+                    <span class="visually-hidden">Memuat...</span>
+                </div>
+                <p class="text-muted mb-0">Memuat pesan...</p>
+            </div>
+        `;
+    }
+}
+
+// Fungsi untuk menyembunyikan loading indicator
+function hideLoadingIndicator() {
+    // Loading indicator akan diganti saat data dimuat, jadi tidak perlu disembunyikan secara eksplisit
+    // Kecuali jika kita ingin efek transisi
+}
+
+// Fungsi untuk menampilkan pesan error
+function showErrorMessage(message) {
+    const chatListContainer = document.querySelector('.chat-column');
+    if (chatListContainer) {
+        chatListContainer.innerHTML = `
+            <div class="text-center p-4">
+                <div class="mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-lg text-danger" width="48" height="48" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+                        <path d="M12 9v2m0 4v.01" />
+                        <path d="M5 19h14a2 2 0 0 0 1.84 -2.75l-7.1 -12.25a2 2 0 0 0 -3.5 0l-7.1 12.25a2 2 0 0 0 1.75 2.75" />
+                    </svg>
+                </div>
+                <p class="text-danger mb-0">${message}</p>
+                <button class="btn btn-outline-primary btn-sm mt-2" onclick="loadAllMessagesFromDatabase()">
+                    Coba Lagi
+                </button>
+            </div>
+        `;
+    }
 }
 
 // Fungsi untuk menampilkan semua pesan di UI
